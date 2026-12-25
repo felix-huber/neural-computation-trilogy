@@ -1,18 +1,12 @@
 === STEP 1: state_drift_bench & commutant guard unit suites ===
-Using CPython 3.14.6
-Creating virtual environment at: .venv
-   Building gblock @ file:///clean-clone/what-random-tests-miss
-      Built gblock @ file:///clean-clone/what-random-tests-miss
-Installed 34 packages in 341ms
-Installed 4 packages in 7ms
 .................                                                        [100%]
-17 passed in 12.12s
+17 passed in 10.92s
 === STEP 2: Gate #2B bit-exact 223-byte INT4 C11 + Lean 4.37.1 replay ===
 REPLAY_INT4_223B_OK seeds=5/5 lean_ok=True axioms=8/8 faults=18/18
 === REPLAY Gate #2A First-Order Commutant Expectation Lean 4.37.1 ===
-REPLAY_COMMUTANT_EXPECTATION_OK theorems=21 axiom_free=0 lean_s=80.44 faults=5/5 s4_max=0.0e+00 a5_max=1.1e-16 lean_sha256=89c495adaf6f99d6
+REPLAY_COMMUTANT_EXPECTATION_OK theorems=21 axiom_free=0 lean_s=59.04 faults=5/5 s4_max=0.0e+00 a5_max=1.1e-16 lean_sha256=89c495adaf6f99d6
 === REPLAY Gate #2C Exact-Inverse & Multiplicity Lean 4.37.1 ===
-REPLAY_EXACT_INVERSE_MULTIPLICITY_OK theorems=24 axiom_free=0 lean_s=63.22 faults=5/5 exact_inv_res=1.1e-16 a5_4d_m1=4.1e-17 sl23_err=2.2e-16 lean_sha256=3b467deb8a658e16
+REPLAY_EXACT_INVERSE_MULTIPLICITY_OK theorems=24 axiom_free=0 lean_s=62.39 faults=5/5 exact_inv_res=1.1e-16 a5_4d_m1=4.1e-17 sl23_err=2.2e-16 lean_sha256=3b467deb8a658e16
 === REPLAY Gate #1 5-Arch x 6-Group Commutant Drift Law ===
 REPLAY_COMMUTANT_DRIFT_V7_OK runs=90 n_lin_conv=36 rho=0.6273 c_idx=0.7161 prehash=af6e6651926c
 === REPLAY P0-4 Same-Checkpoint Cross-Scoring & Certified-Abstain Reconciliation ===

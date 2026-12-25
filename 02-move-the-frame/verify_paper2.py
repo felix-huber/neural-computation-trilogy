@@ -15,12 +15,12 @@ ROOT = Path(__file__).resolve().parent
 
 EXPECTED_RECEIPT_SHA256: dict[str, str] = {
     "receipts/final_int4_223b_binary_cert.json": "e66fbb517028ee574fa93333a1a12d21a1ee64bdfa28535f987b407d25c4fd47",
-    "receipts/paper2_a13_unprotected_birth_age_and_a18_chains.json": "26c1d2539b7c63e2f00b7bc1b0d23070aa7ecddc9b0b81726c045a2fd5737ed4",
-    "receipts/paper2_a18_closing_edge_and_a13_id_namespace.json": "816d3f0d87233a3420e260b53a2d361fbd0e942d43f8316d975fec1ad2bd435d",
-    "receipts/paper2_capacity_and_online_memory.json": "853a8910d7eaa048c13afc026cce10b6beb1a84af13b853c0bb7b2be8a4a63fc",
-    "receipts/paper2_scopes_alias_randomized_and_traces.json": "4f025dee80a03172c364f4766b343c5fa6024fabb03698d791abc57b292e7db5",
-    "receipts/paper2_sibling_call_twins_and_depth_bound.json": "1f39894b5092281b3ad36b894d21958d7d72c942ef7b7a1806d8886267f69185",
-    "receipts/paper2_unified_4096_1m_hidden_intervention.json": "b3bad55a99b99e207c18bbfd23b1202e3cdb14dfdc035dc36e0612e7f1f27144",
+    "receipts/paper2_a13_unprotected_birth_age_and_a18_chains.json": "0d56e4744b6b01658fa69a5bba1ddb6922fdf527fdd4994c14455b0868d4aec3",
+    "receipts/paper2_a18_closing_edge_and_a13_id_namespace.json": "71d12645a7887f9f358a9ea4873182c9f5de6564e63c12f954f5c62b165ce6d7",
+    "receipts/paper2_capacity_and_online_memory.json": "66c7dcc6d36092a8c3f9a14b8a9416331fdb1653aa3a93e1a912bc5689984643",
+    "receipts/paper2_scopes_alias_randomized_and_traces.json": "6ca7693ae758cd88eb2f1a11a6a05405bd37e7fef5547971a9a8531554bcfc0b",
+    "receipts/paper2_sibling_call_twins_and_depth_bound.json": "f14999ef2558fdf6fd785b68797d30135d9ec87390cfe4a119fb5f553b26acbe",
+    "receipts/paper2_unified_4096_1m_hidden_intervention.json": "71523dc71821ae29a6a4eea5a4f57d9c84b4a211c4d63ecfaeba383dcb277a8e",
 }
 
 STANDARD_AXIOMS: frozenset[str] = frozenset({"propext", "Classical.choice", "Quot.sound"})

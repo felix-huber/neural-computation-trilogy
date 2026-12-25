@@ -26,15 +26,15 @@
 \vspace{4pt}
 {\large When Drift Corrections Help Random Inputs and Hurt Repeated Ones\par}
 \vspace{5pt}
-Felix Huber
+Felix Huber\par\vspace{2pt}{\footnotesize\color{sea}\copyright\ 2026 Felix Huber\enspace$\cdot$\enspace MIT + No Capture 1.1\enspace$\cdot$\enspace LicenseRef-MITNC-1.1}
 \end{center}
 \begin{abstract}
-A weight edit can delay failure on random sequences while bringing it forward on repeated inputs. We studied one family of label-free drift corrections in small networks trained to track finite groups. On 42 development fits selected for short-sequence accuracy, the guarded edit extended the time to the first drop below 95\% random accuracy by a median factor of $2.42\times$. The median factor for the earliest failure across repeated moves was $1.00\times$. Among 33 random gains, 19 improved on repeats, two tied and 12 regressed. Five of the 12 lost at least 5\% and three lost at least 10\%. A prospective random test on 17 eligible transfer models gave a median factor of $2.26\times$. Retrospective repeat tests gave $1.00\times$, with six reversals among 14 gains. For alternating pairs of distinct moves, only 1 of 33 and 2 of 14 gains reversed. A four-state example shows how random and constant inputs can diverge. In learned models, stretch alone reproduces one reversal and rotation another. A distinct 24-state example certifies every finite word with projection after each step.
+An edit that delays failure on random inputs can hasten it on a repeated move. In 42 small recurrent networks trained to track finite groups, a guarded correction multiplied the time to the first drop below 95\% random accuracy by a median of 2.42. The median ratio for the earliest repeat failure was 1.00. Among 33 random gains, 19 improved on repeats, two tied and 12 regressed. On 17 transfer fits the corresponding medians were 2.26 and 1.00, with six retrospective reversals among 14 gains. Stretch alone retained 14 of the 18 reversals and rotation alone retained five. Replacing each matrix by its nearest orthogonal factor also produced reversals in 10 of 22 development gains. Separately, we prove all-word correctness for a 24-state model that snaps its state to the nearest center after each step.
 \end{abstract}
 \section{One edit, two answers}
 A weight edit delayed a recurrent network's first mistake across 128 random sequences from step 915 to step 11,169. Yet the same network failed earlier on every one of its four repeated moves. Its first repeat errors moved from $(1443,1539,1290,1293)$ to $(1217,1300,959,853)$ in the same move order. This was the largest relative repeat loss among the 33 models whose random accuracy stayed above the 95\% threshold longer.
 \begin{center}
-\includegraphics[width=.79\linewidth]{fig_paired.pdf}
+\includegraphics[width=.66\linewidth]{fig_paired.pdf}
 \end{center}
 \capline{Figure 1.}{Guarded edit on 42 checkpoints. The horizontal axis is logarithmic. Ratios above one mean later failures. Triangles mark earlier repeat failures despite random gains. Larger triangles mark repeat losses of at least 10\%. The callouts identify DeltaProduct on $A_5$ and Spin on $A_4\times C_5$ ($23\times$). Points can overlap.}
 \par
@@ -53,10 +53,10 @@ Let $G$ be a finite group, $S$ a generating set, and $R$ an orthogonal represent
 The commutant is the space of matrices that commute with every $R_h$. Conjugating the sum by any $R_g$ permutes its terms. Thus $\Pi(X)$ belongs to this space, and $\Pi$ fixes every member of it. Orthogonal conjugation preserves the Frobenius inner product, so this average is the orthogonal projection onto the commutant.
 
 \begin{prop}[Shared drift]
-For independent uniform moves, the projected first-order error in the ideal moving frame has expectation $nP$ for any fixed start. If $H_0$ is independently uniform on $G$, the unprojected first-order error also has expectation $nP$.
+For independent uniform moves, the projected first-order \emph{operator} error in the moving frame has expectation $nP$ for any fixed start. Acting on $v$, this gives $nPv$. If $H_0$ is independently uniform on $G$, the unprojected operator error also has expectation $nP$.
 \end{prop}
 \begin{proof}
-Replace $D_a$ by $sD_a$ and write $z_t=R_{H_t}^\top y_t$ for the learned state in moving coordinates. Its update is $I+sR_{H_t}^\top D_{a_t}R_{H_t}$. Differentiating the product at $s=0$ gives the sum of those conjugated defects. Projecting each summand removes the conjugation. With uniform $H_0$, the conditional law of $H_t$ given $a_t$ is uniform as well, so averaging that summand already performs the projection.
+Replace $D_a$ by $sD_a$ and put $z_t=R_{H_t}^\top y_t$ for the learned state in moving coordinates. Then $z_n=W_n(s)z_0$ with $W_n(s)=\prod_{t=n}^1(I+sR_{H_t}^\top D_{a_t}R_{H_t})$, later steps on the left. Differentiating $W_n$ at zero gives the sum of the conjugated defects. Projecting each summand removes the conjugation. With uniform $H_0$, the conditional law of $H_t$ given $a_t$ is uniform as well, so averaging that summand already performs the projection.
 \end{proof}
 \lead{The repeated test.} For a generator $g$ of order $m$, define
 \[
@@ -137,7 +137,7 @@ $\SL$ & $-0.989$ & $-1.963$ & $-1.016$ & $-2.028$ & $-2.028$\\
 
 \lead{How we obtain a reference for the forecast.} With a multiplication table we form products along paths from the identity. We search for active subspaces, align group-indexed matrices by averaging relative products and taking orthogonal polar factors, then check generator consistency on sampled elements. Candidate fits with little orbit variation or a large invariant component are discarded. We use the fitted action as an estimate. A small sampled residual does not prove a homomorphism. The table-assisted edit projects the mean local log defect onto this fitted commutant and exponentiates its negative. Individual defects far from identity or with failed logarithms use the chord instead.
 \clearpage
-\section{A label-free edit that can abstain}
+\linespread{1.00}\selectfont\section{A label-free edit that can abstain}
 The input to the editor is the set of learned update blocks and their initial vectors. It generates short trajectories from the weights. It never consults the correct state of a trajectory, the multiplication table or the evaluation tapes. It leaves the start and the readout fixed. Each accepted change can be folded into the original matrices before inference.
 
 \lead{1. Locate a subspace that actually moves.} For each block, sample 256 random words of length 16 and collect the initial and visited states. Skip a block if the largest coordinate standard deviation is at most $.02$. Center the orbit and retain left singular vectors of its column matrix whose singular values are at least $.08$ times the largest. With $U$ the resulting basis, require rank at least two and
@@ -156,13 +156,15 @@ Skip the block if a move has no such return or the logarithm fails. A near-retur
 $\norm{Q}_2\ge .25$ or $\max_a\norm{QA_a-A_aQ}_F>10^{-4}$.
 These are empirical tolerances on a numerical estimate.
 
-\lead{4. Limit expansion.} Lift $L=UQU^\top$ and propose $M'_a=\exp(-L)M_a$. Write $s,s'$ for the largest operator norms across moves before and after the edit. If $\max_a\norm{M_a^\top M_a-I}_2<.02$ and $s'>\max(1.005,s+.005)$, use only $(L-L^\top)/2$ in the exponential. Otherwise, when $s'>\max(1.02,s+.02)$, try the skew edit and skip the block if it still exceeds that limit.
+\lead{4. Limit expansion.} Lift $L=UQU^\top$ and propose $M'_a=\exp(-L)M_a$. Write $s,s'$ for the largest operator norms across moves before and after the edit. If $\max_a\norm{M_a^\top M_a-I}_2<.02$ and $s'>\max(1.005,s+.005)$, use only $(L-L^\top)/2$ in the exponential. Otherwise, when $s'>\max(1.02,s+.02)$, try the skew edit and recheck this limit. A skew exponential is orthogonal, so $s'=s$ under this fallback in exact arithmetic.
+
+\lead{What the proof covers.} Section 3 analyzes an inverse. For the exponential here, if $L$ commutes with the representation, averaging gives $P'=e^{-L}(I+P)-I$. Exact cancellation would require $e^L=I+P$. The estimated mean logarithm need not satisfy this identity.
 
 \lead{Decision rule.} A checkpoint is accepted if at least one block passes. Every skipped block retains its original update. With no accepted block the ratio is one by construction. The guard checks local numerical conditions. An accepted edit can still shorten the failure horizon.
 
 \lead{Earlier joint estimator.} For comparison we also test an earlier estimator. It pools coordinates across blocks, uses 64 walks of length 24 and searches powers two through 60 with a Frobenius tolerance of $.25$. If none qualifies it keeps the closest return. It applies the inverse of $I+\widehat P$ on the selected subspace. The comparison with the guarded rule therefore changes several choices together.
 \clearpage
-\section{Holding the checkpoints and inputs fixed}\label{sec:paired}
+\linespread{1.02}\selectfont\section{Holding the checkpoints and inputs fixed}\label{sec:paired}
 Of 54 linear fits, 42 were perfect on 2,048 length-16 examples. They comprise 15 two-factor DeltaProduct, 15 PaTH and 12 Spin models on $A_5$, $S_5$, $A_4\times C_5$, $S_4\times C_3$, $A_5\times C_3$ and $\SL$. The first two families adapt products of rank-one updates and Householder transformations to a fixed matrix per input symbol \citep{delta,path}. We compare the same trained checkpoint on identical inputs before and after each edit.
 
 \lead{Two scores on the same random words.} For 128 random words through step 65,536, let $c_{it}$ indicate that word $i$ is correct at step $t$. We use
@@ -286,7 +288,7 @@ Full guard & 38 & 2.418 & .670 & 0\\
 
 \lead{Test fixed before long evaluation.} For the transfer experiment we use fresh seeds, a new update family and two new groups. The training script writes the decisions, forecasts and weight digests before scoring long trajectories. It checks the prediction file's digest at evaluation. This records the order of operations in the supplied procedure. The digest supplies no independent timestamp or public preregistration. The next page reports every eligible fit, including the abstention.
 \clearpage
-\section{Prospective transfer}
+\linespread{.96}\selectfont\section{Prospective transfer}
 We cross two architectures, four groups and seeds 701--703. The withheld family composes three gated rank-one factors of the form $I-2\operatorname{sigmoid}(b)uu^\top$ for unit $u$. Spin uses Cayley updates. Both have two eight-dimensional blocks. We train with cross-entropy on length-16 walks using AdamW, initial learning rate $.008$, batch size 128 and at most 5,500 updates. We score each position, anneal the learning rate on a cosine schedule and clip the gradient norm at one. Seventeen of 24 fits reach perfect accuracy on 1,024 short walks. Seven fail that screen and receive no long-horizon score. The screen includes the 512 walks used for early stopping after 1,500 updates (perfect accuracy and loss below $.0002$). It selects fits for a separately seeded long test. The groups $S_4\times C_5$ and $A_5\times C_5$ are new. Eleven eligible fits use a new group or architecture (median ratio $2.165$). For six, only the seed is new.
 \begin{center}
 \small\renewcommand{\arraystretch}{1.01}
@@ -321,7 +323,7 @@ Spin & $A_5\times C_5$ & 703 & 315 & 2010 & 1982 & 6.292\\
 
 \lead{Comparators.} The median $T_{95}$ ratios are $6.3810$ for the table-assisted edit, $2.1181$ for its skew-only variant, $1.0000$ for scalar normalization and $0.9059$ for a random placebo. The table-assisted forecast ranks unedited $T_{95}$ with Spearman $\rho=0.8848$. The original evaluation used random words only.
 \clearpage
-\section{Do the reversals recur on the transfer models?}
+\linespread{1.02}\selectfont\section{Do the reversals recur on the transfer models?}
 We returned to all 17 eligible fits after seeing the development results. The original prediction records contain numerical weight digests. We retrained each eligible configuration and compared the transition blocks, normalized starting vector, readout weights and biases with those digests. All 17 matched on a Mac Studio. An initial partial refit on a different Mac produced different digests. The replay includes the matched arrays. We reconstructed the guarded edit, recovered all 34 unedited and edited random $T_{95}$ measurements in Table 3, then tested every move in isolation. Across 93 moves per condition, every constant input reached a first error within 16,384 steps.
 
 \begin{center}
@@ -423,25 +425,54 @@ The nearest center is unique. Projection therefore returns exactly the next tabl
 \toprule
 Object & Checked & Outside that check\\
 \midrule
-First-order algebra & 21 named Lean declarations on the expectation argument & Higher orders and trained readout errors\\[4pt]
-Inverse and structure & 24 on cancellation and representation witnesses & Accuracy of an estimated numerical correction\\[4pt]
-Packed controller & 8 on discrete execution from packed inputs & Compiler correctness and arbitrary neural controllers\\
+First-order algebra & Expectation argument & Higher orders and trained readout errors\\[4pt]
+Inverse and structure & Cancellation and representation witnesses & Accuracy of an estimated numerical correction\\[4pt]
+Seed 233 & All 72 transitions in the box of radius $2^{-17}$ & Unprojected dynamics, rounding and the 42 edited fits\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\capline{Table 4.}{The original replay checks 53 named declarations in Lean 4.37.1. The seed-233 certificate has its own build. The inventory counts of 287 externally rebuilt and 1,231 locally recorded declarations refer to separate scopes outside this replay.}
+\capline{Table 4.}{Lean 4.37.1 checks the algebra in the original archive. The seed-233 result has a separate build.}
 
-\lead{Separate runtime check.} The packed-controller row covers an auxiliary task with a discrete interpreter. The companion compares C11, Python and PyTorch on shared inputs.
+\lead{Archive scope.} The original archive also checks a separate four-register interpreter against Python and C implementations. Its packed controllers play no role in the drift experiments.
 
 \lead{A boundary on transfer.} A probe of eight heads in a frozen 1.5-billion-parameter RWKV-7 model, with four held-out 64-token windows per head and fixed upstream activations, gives mean held-out $R^2=0.0041$ for the skew target and $0.4084$ for the radial target. The weak skew fit gives us no basis to recommend this edit for a pretrained language model. The derivation relies on a fixed linear map per symbol and a specified finite action.
 
-\lead{Conclusion.} A random walk and a repeated instruction preserve different parts of the same error. A common correction can remove the shared part exactly in the idealized model. For learned updates, evaluate both kinds of input on the same weights, keep abstentions in the denominator and report the worst regression alongside the median.
 \clearpage
 \linespread{1.01}\selectfont
+\section{Do other weight edits produce reversals?}
+The guarded correction targets a shared error. A simpler intervention treats each move separately. If reversals required coupling the moves, they should disappear under such an edit.
+
+\lead{Two controls on the same weights.} For each original update matrix $M=U\Sigma V^\top$, replace it by its nearest orthogonal factor $UV^\top$ or normalize it to $M/\sigma_{\max}(M)$. The first removes all singular-value variation. The second scales every direction equally. Both leave the initial vector and decoder fixed. We compute each singular value decomposition in float64 and replay in float32. These are retrospective, post-training tests.
+
+\lead{Pairing.} We reused all 128 random words per fit and the full set of constant inputs (210 development and 93 transfer). The unedited replay recovered the archived crossings and move-specific first errors. Each ratio below divides an edited horizon by its unedited counterpart. A reversal requires a strictly later $T_{95}$ and a strictly earlier first error on the weakest repeated move, which may change after editing.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Panel and edit & Fits & Median $T_{95}$ ratio & Median repeat ratio & Reversals/gains\\
+\midrule
+Development, guarded &42&2.418&1.000&12/33\\
+Orthogonal projection&42&1.015&1.000&10/22\\
+Spectral normalization&42&1.000&1.000&---\\
+\midrule
+Transfer, guarded&17&2.261&1.000&6/14\\
+Orthogonal projection&17&1.000&1.000&2/5\\
+Spectral normalization&17&1.000&1.000&---\\
+\bottomrule
+\end{tabular}\end{center}
+\capline{Table 5.}{All eligible fits enter the medians. A dash means no random gains. The conditional reversal fraction is then undefined.}
+
+\lead{The size of the loss.} Orthogonal projection shortened repeat horizons by at least 10\% in five of its ten development reversals. The worst repeat ratio among them was 0.594. Its random gains were less frequent than those of the guarded edit. These data establish that the reversal can occur under two different operations. They give little precision about the relative frequency.
+
+\lead{Resolution.} The descriptive 95\% Wilson intervals among gains are 22--53\% and 21--67\% for the guarded edit, and 27--65\% and 12--77\% for projection, in development and transfer order. For projection, a paired percentile bootstrap of 20,000 draws of development fits gives $[1.000,1.164]$ for the random median ratio and $[0.984,1.000]$ for the repeat median ratio. Shared tasks and words limit population interpretations.
+
+\lead{Why normalization is uninformative here.} All development spectral norms were within $4.6\times10^{-7}$ of one. Although 209 of 210 matrices changed in float32, all 42 random horizons tied. Transfer gave 16 ties and one loss. This control says little about spectral regularization during training.
+\lead{Conclusion.} A random walk and a repeated instruction preserve different parts of the same error. Both the shared correction and per-matrix projection exhibit reversals. A common correction can remove the shared part exactly in the idealized model. For learned updates, evaluate both kinds of input on the same weights, keep abstentions in the denominator and report the worst regression alongside the median.
+\clearpage
 \section*{Reproduction notes}
 \lead{Private repository.} \url{https://github.com/felix-huber/neural-computation-trilogy}
 
-The private link is a placeholder. The three companion archives supply the evidence. The proposed licensing terms grant no rights by themselves.
+The archives supply the measurements. For Section 15, run \texttt{python3 controls/standard.py} beside the extracted \texttt{repeats/} with NumPy and PyTorch installed.
 
 The original companion archive runs with \texttt{./reproduce.sh -{}-strict}. It contains the numerical implementation, archived measurements, prediction records, counterfactual examples, three Lean sources and five packed controllers. The command checks stored experimental results and rebuilds the included proof and runtime checks. It does not retrain the networks or regenerate every long trajectory from original weights.
 
@@ -458,4 +489,5 @@ The original companion archive runs with \texttt{./reproduce.sh -{}-strict}. It 
 \setlength{\bibsep}{3pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
+\input{terms.tex}
 \end{document}

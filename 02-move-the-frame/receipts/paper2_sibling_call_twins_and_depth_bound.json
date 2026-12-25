@@ -1,14 +1,14 @@
 {
   "schema_version": "paper2_sibling_call_twins_and_depth_bound_v1",
-  "zero_retraining_on_saved_nobel5_ckpts": true,
+  "zero_retraining_on_saved_controller_ckpts": true,
   "cpython_verified_programs": 144,
   "cpython_mismatches": 0,
   "ckpt_sha256": {
-    "nobel5_householder_s17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
-    "nobel5_householder_s29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
-    "nobel5_householder_s43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
+    "control17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
+    "control29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
+    "control43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
   },
-  "honest_scope_note": "Call-site dispatch parses raw Python syntax into the call-stack operation stream supplied identically to both OnlineBoundedEndpointExecutor (continuous 512D RS-2^115 keys, frozen NOBEL-5 weights) and IndexedStoreExecutor. IndexedStore ties accuracy at lower wall-clock and byte cost; the neural result establishes exact zero-drift continuous-key transport across sibling calls, nested closures, and dead definitions.",
+  "honest_scope_note": "Call-site dispatch parses raw Python syntax into the call-stack operation stream supplied identically to both OnlineBoundedEndpointExecutor (continuous 512D RS-2^115 keys, frozen operation weights) and IndexedStoreExecutor. IndexedStore ties accuracy at lower wall-clock and byte cost; the neural result establishes exact zero-drift continuous-key transport across sibling calls, nested closures, and dead definitions.",
   "flat_reader_controls_hard_asserted_zero": {
     "sibling_call_twins": {
       "n_pairs": 24,

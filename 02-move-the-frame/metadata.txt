@@ -1,14 +1,14 @@
 Title
-Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport
+Move the Frame: Exact Mutable Computation Through Canonical Address Transport
 
 Author
 Felix Huber
 
 Abstract
-A fixed physical address can follow a mutable value through arbitrary permutations when the frame moves while stored payloads stay stationary. We formalize canonical address transport and discrete edit-monoid execution in 137 standalone pure-kernel Lean 4.37.1 theorems (33 #print axioms-audited certificates, zero sorry, zero native_decide, zero Mathlib). We distinguish exponential addressable keyspace (2^(0.1887 d), demonstrated at 2^115 keys in R^512 with zero retraining) from linear simultaneous live payload state O(N_live * d) (verified up to 4,096 live registers over 1,000,000-step streams with 24,576/24,576 exact reads). By our machine-checked Array Equivalence Theorem, hard monoid execution and indexed-array execution are bit-identical on every operation stream: the edit monoid provides associative O(log T) parallel scan composition and formal isolation/equivariance guarantees, while a plain indexed array ties accuracy and wins on serial speed and memory (32x-194x faster, 9x-51x smaller). We report explicit empirical front-end boundaries outside the discrete proof, including 0/96 terminal-SET failures and 28/24 Level-6 non-odd swaps on seeds s29/s43, raw-NOP scope firing on s43, null pooling gain over masking across 15/15 checkpoints, and no native GPU speed advantage over DeltaNet.
+A swap changes which name refers to a value. A memory can therefore leave the value in place and move its address frame. We give an exact rule for following names through writes and swaps, extend it to copying by composing substitutions, and show how two disjoint swaps implemented by reflections can interfere even on nearly orthogonal keys. A constructed endpoint rule avoids this limit on separated keys. With frozen operation controls and a supplied codebook it recovers all 24,576 final reads on three pairs of streams with 4,096 live registers and a million common steps. Across the pairs, six addresses have different answers between histories. A suffix-only control misses all twelve corresponding reads. An indexed array computes the same hard edits and costs much less in serial tests. We separate proofs for decoded instructions from measurements of when trained controllers actually emit them.
 
 Comments
-Standalone clean-room release with 3 pure-kernel Lean 4.37.1 proof files, 7 SHA-256-locked empirical receipts, strict reproduction script, and planted-fault verification.
+7 pages plus two pages of license terms.
 
 Suggested primary category
 cs.LG

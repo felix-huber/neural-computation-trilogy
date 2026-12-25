@@ -16,9 +16,9 @@ This repository contains **only** clean, audited release bundles (manuscripts, L
 
 | # | Directory | Title | Status | Verification |
 |---|---|---|---|---|
-| **1** | [`01-what-random-tests-miss/`](01-what-random-tests-miss/) | [*What Random Tests Miss: When Drift Corrections Help Random Inputs and Hurt Repeated Ones*](01-what-random-tests-miss/what-random-tests-miss.pdf) | **Frozen & verified** (`15 pp.`, `cs.LG`) | `29/29` `SHA256SUMS` OK · `REPRODUCE_SH_OK strict=1` · `REPEAT_REPLAY_OK` · `SEED233_CHECK_OK` |
-| **2** | [`02-move-the-frame/`](02-move-the-frame/) | [*Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport*](02-move-the-frame/move-the-frame.pdf) | **Frozen & verified** (`5 pp.`, `cs.LG`) | `19/19` `SHA256SUMS` OK · `PAPER2_REPRODUCE_SH_OK strict=1` · `137` standalone pure-kernel Lean 4.37.1 theorems (`33` `#print axioms` certs, zero Mathlib, zero `sorry`) |
-| **3** | `03-keep-the-state/` | *Keep the State* | **In progress** (added after locked local & crossover gates close) | — |
+| **1** | [`01-what-random-tests-miss/`](01-what-random-tests-miss/) | [*What Random Tests Miss: When Drift Corrections Help Random Inputs and Hurt Repeated Ones*](01-what-random-tests-miss/what-random-tests-miss.pdf) | **Frozen & verified** (`cs.LG`) | `36/36` `SHA256SUMS` OK · `REPRODUCE_SH_OK strict=1` · `REPEAT_REPLAY_OK` · `SEED233_CHECK_OK` |
+| **2** | [`02-move-the-frame/`](02-move-the-frame/) | [*Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport*](02-move-the-frame/move-the-frame.pdf) | **Frozen & verified** (`5 pp.`, `cs.LG`) | `58/58` `SHA256SUMS` OK · `PAPER2_REPRODUCE_SH_OK strict=1` · `137` standalone pure-kernel Lean 4.37.1 theorems (`33` `#print axioms` certs, zero Mathlib, zero `sorry`) |
+| **3** | `03-keep-the-state/` | *Keep the State* | **In progress** (added after locked unified Rung 2 & Rung 3 gates close) | — |
 
 ---
 
@@ -29,7 +29,7 @@ This repository contains **only** clean, audited release bundles (manuscripts, L
 cd 01-what-random-tests-miss
 shasum -a 256 -c SHA256SUMS
 ```
-See [`01-what-random-tests-miss/README.md`](01-what-random-tests-miss/README.md) for the full strict replay, paired-input replay, seed-233 Lean 4.37.1 certificate rebuild, and `pdflatex` build commands.
+See [`01-what-random-tests-miss/README.md`](01-what-random-tests-miss/README.md) for the full strict replay, paired-input replay, seed-233 Lean 4.37.1 certificate rebuild, and typesetting build commands.
 
 ### Paper 2 — Move the Frame
 ```bash
@@ -41,6 +41,6 @@ See [`02-move-the-frame/README.md`](02-move-the-frame/README.md) for Lean 4.37.1
 
 ---
 
-## Licensing
+## License
 
-As noted in [`01-what-random-tests-miss/README.md`](01-what-random-tests-miss/README.md), the trilogy plans to use [MIT + No Capture 1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) for eligible original text, figures, code, Lean proofs, benchmarks, and weights. Third-party material retains its own terms. This summary describes the licensing plan and grants no license by itself until a top-level `LICENSE` file is added.
+Licensed under the [MIT + No Capture License 1.1 (`MITNC-1.1`)](LICENSE) for eligible original text, figures, code, Lean proofs, benchmarks, and weights. Third-party material retains its own terms.

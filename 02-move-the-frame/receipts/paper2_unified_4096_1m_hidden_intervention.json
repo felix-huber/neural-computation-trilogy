@@ -1,10 +1,10 @@
 {
   "schema_version": "paper2_unified_4096_1m_hidden_intervention_v2",
-  "zero_retraining_on_saved_nobel5_ckpts": true,
+  "zero_retraining_on_saved_controller_ckpts": true,
   "ckpt_sha256": {
-    "nobel5_householder_s17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
-    "nobel5_householder_s29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
-    "nobel5_householder_s43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
+    "control17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
+    "control29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
+    "control43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
   },
   "codebook": {
     "name": "signed_rs_32_23_32",
