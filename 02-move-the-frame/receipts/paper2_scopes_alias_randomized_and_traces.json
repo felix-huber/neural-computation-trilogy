@@ -1,0 +1,93 @@
+{
+  "schema_version": "paper2_scopes_alias_randomized_and_traces_v1",
+  "zero_retraining_on_saved_nobel5_ckpts": true,
+  "ckpt_sha256": {
+    "nobel5_householder_s17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
+    "nobel5_householder_s29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
+    "nobel5_householder_s43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
+  },
+  "codebook": "signed_rs_32_23_32",
+  "codebook_geometry": {
+    "min_self_dot": 0.78125,
+    "max_self_dot": 0.78125,
+    "max_cross_dot": 0.537109,
+    "min_cross_dot": -0.195312
+  },
+  "minimal_alias_traces_verified": {
+    "s17": {
+      "trace1_alias_call_swap_ref_eq_B": true,
+      "trace1_online_vs_ref_l2": 0.0,
+      "trace2_alias_cycle_ref_eq_B": true,
+      "trace2_online_vs_ref_l2": 0.0
+    },
+    "s29": {
+      "trace1_alias_call_swap_ref_eq_B": true,
+      "trace1_online_vs_ref_l2": 0.0,
+      "trace2_alias_cycle_ref_eq_B": true,
+      "trace2_online_vs_ref_l2": 0.0
+    },
+    "s43": {
+      "trace1_alias_call_swap_ref_eq_B": true,
+      "trace1_online_vs_ref_l2": 0.0,
+      "trace2_alias_cycle_ref_eq_B": true,
+      "trace2_online_vs_ref_l2": 0.0
+    }
+  },
+  "randomized_identical_opcode_paired_scopes_alias": {
+    "s17": {
+      "n_pairs": 12,
+      "n_programs": 24,
+      "max_depth": 8,
+      "seq_len": 1024,
+      "exact_acc": 1.0,
+      "paired_identical_opcode_acc": 1.0,
+      "max_l2": 0.0,
+      "peak_live_slots": 40,
+      "peak_state_bytes": 227328,
+      "fractional_gate_rate": 0.0,
+      "executed_oracles_paired": {
+        "position_and_opcode_only_any_pos": 0.0,
+        "ignore_scope": 0.0,
+        "ignore_alias": 0.0,
+        "ignore_swap": 0.0
+      }
+    },
+    "s29": {
+      "n_pairs": 12,
+      "n_programs": 24,
+      "max_depth": 8,
+      "seq_len": 1024,
+      "exact_acc": 1.0,
+      "paired_identical_opcode_acc": 1.0,
+      "max_l2": 0.0,
+      "peak_live_slots": 46,
+      "peak_state_bytes": 269824,
+      "fractional_gate_rate": 0.0,
+      "executed_oracles_paired": {
+        "position_and_opcode_only_any_pos": 0.0,
+        "ignore_scope": 0.0,
+        "ignore_alias": 0.0,
+        "ignore_swap": 0.0
+      }
+    },
+    "s43": {
+      "n_pairs": 12,
+      "n_programs": 24,
+      "max_depth": 8,
+      "seq_len": 1024,
+      "exact_acc": 1.0,
+      "paired_identical_opcode_acc": 1.0,
+      "max_l2": 0.0,
+      "peak_live_slots": 38,
+      "peak_state_bytes": 218112,
+      "fractional_gate_rate": 0.0,
+      "executed_oracles_paired": {
+        "position_and_opcode_only_any_pos": 0.0,
+        "ignore_scope": 0.0,
+        "ignore_alias": 0.0,
+        "ignore_swap": 0.0
+      }
+    }
+  },
+  "elapsed_sec": 7.11
+}

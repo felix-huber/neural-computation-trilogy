@@ -1,0 +1,14 @@
+Title
+What Random Tests Miss: When Drift Corrections Help Random Inputs and Hurt Repeated Ones
+
+Author
+Felix Huber
+
+Abstract
+A weight edit can delay failure on random sequences while bringing it forward on repeated inputs. We studied one family of label-free drift corrections in small networks trained to track finite groups. On 42 development fits selected for short-sequence accuracy, the guarded edit extended the time to the first drop below 95% random accuracy by a median factor of 2.42×. The median factor for the earliest failure across repeated moves was 1.00×. Among 33 random gains, 19 improved on repeats, two tied and 12 regressed. Five of the 12 lost at least 5% and three lost at least 10%. A prospective random test on 17 eligible transfer models gave a median factor of 2.26×. Retrospective repeat tests gave 1.00×, with six reversals among 14 gains. For alternating pairs of distinct moves, only 1 of 33 and 2 of 14 gains reversed. A four-state example shows how random and constant inputs can diverge. In learned models, stretch alone reproduces one reversal and rotation another. A distinct 24-state example certifies every finite word with projection after each step.
+
+Comments
+15 pages, 1 figure. Separate companions for the original experiments, paired tests and seed-233 certificate.
+
+Suggested primary category
+cs.LG

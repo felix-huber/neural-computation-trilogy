@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\definecolor{ink}{HTML}{162F49}
+\definecolor{sea}{HTML}{00796E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  citecolor=sea,
+  urlcolor=sea,
+  pdftitle={Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport},
+  pdfauthor={Felix Huber}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Pin}{\mathrm{Pin}}
+
+\title{\textbf{Move the Frame}\\{\large Learning Exact Mutable Memory Through Canonical Address Transport}}
+
+\author{Felix Huber}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A fixed physical address can follow a mutable value through arbitrary permutations if the frame moves while stored payloads remain stationary. We formalize this canonical address-transport mechanism and its discrete edit-monoid execution in \textbf{137 standalone pure-kernel Lean~4.37.1 theorems} (\textbf{33} \texttt{\#print axioms}-audited certificates across \texttt{EditMonoid.lean}, \texttt{Paper2CapacityAndOnlineCert.lean}, and \texttt{int4\_223b\_binary\_cert.lean}; $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, zero Mathlib, strictly separate from $16$ external Mathlib \texttt{SpinProofs/AttentionFrames.lean} declarations). We draw an explicit distinction between \emph{addressable keyspace}---which grows exponentially as $2^{0.1887 d}$ via error-correcting codebooks (demonstrated at $2^{115} \approx 4.15 \times 10^{34}$ keys in $\R^{512}$ with zero retraining)---and \emph{simultaneous live payload capacity} $N_{\mathrm{live}}$, whose state grows linearly as $O(N_{\mathrm{live}} \cdot d)$ bytes (verified up to $N_{\mathrm{live}} = 4{,}096$ live registers across $10^6$-step streams with $24{,}576/24{,}576$ exact reads and $0$ fractional gates). Through our machine-checked \textbf{Array Equivalence Theorem} (\texttt{EditMonoid.array\_equivalence}), hard monoid execution and plain indexed-array execution are bit-identical on every operation stream: the edit monoid wins strictly on algebraic composability, associative $O(\log T)$ parallel prefix scans, and formal causal-footprint and renaming equivariance, whereas a plain indexed array ties exactness and beats the continuous-key executor by $32\times\text{--}194\times$ in serial wall-clock time and $9\times\text{--}51\times$ in memory. Finally, we document the exact empirical boundaries outside the discrete backend certificate, including $0/96$ terminal-literal-\texttt{SET} failures and $28/24$ Level-6 non-odd swaps on trained seeds \texttt{s29}/\texttt{s43}, seed-\texttt{s43} raw-\texttt{NOP} scope firing, null pooling gain over masking on $15/15$ checkpoints, and the absence of any native GPU speed advantage over DeltaNet.
+\end{abstract}
+
+\section{Canonical Address Transport and the Edit Monoid}
+\label{sec:frame}
+
+Consider $N$ mutable registers undergoing permutations $g_t$ and writes to logical slot $a$. Track the accumulated frame $P_0 = I$, $P_t = g_t P_{t-1}$, and assign every write to logical slot $a$ at step $t$ and query for logical slot $b$ at step $T$ the canonical coordinates
+\begin{equation}
+  k_t = P_t^{-1} e_a,
+  \qquad
+  q_T = P_T^{-1} e_b,
+  \qquad
+  j = \max\{t \le T : t \text{ writes and } k_t = q_T\}.
+\end{equation}
+Indexing a stationary table $C$ by initial slot coordinates maintains the invariant $M_t(a) = C_t(P_t^{-1} a)$: a permutation updates only $P_t$, and a write updates only entry $P_t^{-1} a$. Consequently, discrete lookup commutes with arbitrary payload relabelings $f: V \to W$, including many-to-one projections.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Canonical address transport over a single swap. Querying by logical name $b$ misses the initial write to $a$; querying by the pulled-back frame coordinate $P_t^{-1} e_b = e_a$ retrieves \texttt{red} exactly.}
+\label{tab:frame_example}
+\begin{tabular}{clcccl}
+\toprule
+Step & Operation & Contents of $a$ & Contents of $b$ & Frame $P_t$ & Address used \\
+\midrule
+1 & Write \texttt{red} to $a$ & \texttt{red} & initial $b$ & $I$ & $e_a$ \\
+2 & Swap $a, b$ & initial $b$ & \texttt{red} & $(a\,b)$ & no write \\
+3 & Write \texttt{blue} to $a$ & \texttt{blue} & \texttt{red} & $(a\,b)$ & $e_b$ \\
+4 & Read $b$ & \texttt{blue} & \texttt{red} & $(a\,b)$ & $e_a \to \mathbf{\texttt{red}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Algebraic Edit Monoid and the Array Equivalence Theorem.}
+To extend frame transport beyond permutations to general mutable operations (\texttt{KEEP}, \texttt{SET}, \texttt{COPY}, \texttt{SWAP}), represent each operation as a substitution map $F: \iota \to \mathrm{Source}(\iota) \cup \mathrm{Literal}(V)$ with associative composition $(F \star G)(j) = F(k)$ if $G(j) = \mathrm{Source}(k)$ and $\mathrm{Literal}(v)$ if $G(j) = \mathrm{Literal}(v)$.
+
+\begin{theorem}[Array Equivalence and Exact Isolation; \texttt{lean/EditMonoid.lean}]
+\label{thm:array_equiv}
+For any slot index type $\iota$ with decidable equality, any value type $V$, any initial state $s: \iota \to V$, and any finite hard operation stream $\mathrm{ops}$ over $\{\texttt{KEEP}, \texttt{SET}, \texttt{COPY}, \texttt{SWAP}\}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Monoid associativity (\texttt{monoid\_assoc}):} $(F \star G) \star H = F \star (G \star H)$, enabling $O(\log T)$-depth parallel prefix scans over chunks.
+  \item \textbf{Array Equivalence (\texttt{array\_equivalence}):} $\mathrm{exec\_monoid}(\mathrm{ops}, s) = \mathrm{exec\_array}(\mathrm{ops}, s)$ bit-for-bit on every input stream.
+  \item \textbf{Causal footprint (\texttt{causal\_footprint\_exact}):} Perturbing initial slot $k$ leaves every output slot $j$ whose composed source differs from $\mathrm{Source}(k)$ bit-identical.
+  \item \textbf{Zero-ghost diagonal expectation (\texttt{diag\_expectation\_zero\_ghost}):} Soft diagonal-expectation \texttt{SET} stays convex in $[\min(M_i, v), \max(M_i, v)]$ with zero bleed when $a_i = 0$, whereas outer-product updates $(M - a a^\top M)$ inject a strictly negative ghost $-a_i a_j M_j < 0$.
+  \item \textbf{Nested savepoints, capacity safety, and renaming equivariance:} Bounded 2-level nested \texttt{SAVEPOINT}/\texttt{ROLLBACK} restores exact depth-1 and depth-0 states while preserving committed siblings (\texttt{nested\_savepoint\_rollback\_exact}); reject-on-full overflow, missing-source \texttt{COPY}, and self-\texttt{SWAP} preserve all $N$ live bindings and \texttt{Nodup} key uniqueness (\texttt{capacity\_overflow\_preserves\_live}, \texttt{unique\_keys\_preserved}); and bijective key renaming commutes identically with both array and monoid execution (\texttt{renaming\_equivariance}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest Practical Meaning of Array Equivalence]
+Theorem~\ref{thm:array_equiv} proves that on hard discrete operations, an edit-monoid backend and a plain indexed array compute the exact same function. The edit monoid's advantage is strictly algebraic: associative parallel prefix scanning ($O(\log T)$ depth), chunk composability, and formal causal-footprint and equivariance guarantees. On simple serial execution with moderate state sizes, a plain indexed array ties accuracy and is substantially faster and smaller (Section~\ref{sec:empirical}).
+\end{remark}
+
+\section{Addressable Keyspace vs.\ Simultaneous Live Payload Capacity}
+\label{sec:capacity}
+
+A recurring source of confusion in continuous-key memory architectures is conflating the number of \emph{distinct addressable keys} with the number of \emph{simultaneously live stored values}. We separate the two quantities formally in \texttt{lean/Paper2CapacityAndOnlineCert.lean}:
+
+\begin{proposition}[Exponential Keyspace vs.\ Linear Live State]
+\label{prop:capacity}
+Let $\mathrm{clampGate}(S, d) = \max(0, \min(15S, 100 d - 55 S))$ with integer scale $S > 0$, accepting exact matches when $100\langle k_i, k_i\rangle \ge 70 S$ and rejecting distinct keys when $100\langle k_i, k_j\rangle \le 55 S$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exponential addressable keyspace (\texttt{exponential\_capacity\_all\_dims}):} By Gilbert--Varshamov sphere packing in $\R^d$, the number of pairwise-separated keys grows exponentially at rate $2^{0.1887 d}$ (in contrast to the linear Rankin obtuse upper bound proved in \texttt{rankin\_obtuse\_upper\_bound}). In particular, our Reed--Solomon codebook \texttt{signed\_rs\_32\_23\_32} in ambient dimension $d = 512$ yields exactly $2^{115} = 41{,}538{,}374{,}868{,}278{,}621{,}028{,}243{,}970{,}633{,}760{,}768$ distinct keys with $\min\text{self} = 0.78125$ and $\max\text{cross} = 0.537109$ (\texttt{capacity\_signed\_rs\_32\_23\_32}, \texttt{signed\_rs\_32\_23\_32\_online\_exact}), with zero fractional gate leakage (\texttt{separated\_zero\_fractional\_support}).
+  \item \textbf{Linear simultaneous live payload state (\texttt{online\_memory\_bounded\_by\_live\_universe}):} An online bounded-memory executor stores at most one entry per active key in the live universe $U$, so simultaneous live payload storage scales linearly as $O(N_{\mathrm{live}} \cdot d)$ bytes independent of stream horizon $T$ (and independent of the $2^{115}$ addressable keyspace).
+\end{enumerate}
+\end{proposition}
+
+\section{Empirical Verification and Honest Comparator Accounting}
+\label{sec:empirical}
+
+All continuous-key evaluations below execute without retraining on three frozen Householder-reflection controller checkpoints (\texttt{s17}, \texttt{s29}, \texttt{s43}) paired with the $d = 512$ \texttt{signed\_rs\_32\_23\_32} codebook, backed by six SHA-256-locked JSON receipts in \texttt{receipts/} plus the $223$-byte INT4 binary runtime receipt (\texttt{final\_int4\_223b\_binary\_cert.json}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Audited Paper-2 continuous-key zero-retraining receipts across seeds \texttt{s17}/\texttt{s29}/\texttt{s43}, paired with shortcut controls and honest indexed-store cost ratios.}
+\label{tab:paper2_receipts}
+\begin{tabular}{llrrl}
+\toprule
+Suite (Receipt) & Scale / Horizon & Exact Reads & Control / Ablation & Honest Note \\
+\midrule
+Codebook scaling (\texttt{capacity}) & $N{=}2048/4096$, $L{=}4096/8192$ & $18/18$ & $0/18$ unrep.\ & $2^{115}$ addressable keys in $\R^{512}$ \\
+Unified hidden twin (\texttt{unified\_4096\_1m}) & $N_{\mathrm{live}}{=}4096$, $10^6$ suffix & $24{,}576/24{,}576$ & $0$ suffix-only & C vs PyTorch max diff $0.0$ \\
+Unprotected $10^6$ strata (\texttt{a13\_a18}) & $N_{\mathrm{live}}{=}4096$, $3$ write rates & $36{,}864/36{,}864$ & $0$ frac.\ gates & $>8.18\times 10^9$ gates/stream \\
+Alias chains/cycles (\texttt{a13\_a18}) & lengths $1\text{--}6$, cycles & $216/216$ & $0.0$ max $L_2$ & $3/3$ seeds exact \\
+Closing-edge twins (\texttt{a18\_closing}) & $24$ pairs $\times 3$ seeds & $72/72$ & $0/72$ blind & Frame-count invariant $72/72$ \\
+Disjoint-ID $200$K (\texttt{a18\_closing}) & $N_{\mathrm{live}}{=}4096$, $200$K steps & $24{,}576/24{,}576$ & $22/22$ changed & $192\text{--}194\times$ slower, $9\times$ bytes vs array \\
+Scoped alias twins (\texttt{scopes\_alias}) & depth $8$, $L{=}1024$ & $36/36$ & $0/36$ all $4$ ctrls & Identical opcodes per pair \\
+Sibling/closure calls (\texttt{sibling\_call}) & $144$ CPython progs ($0$ err) & $216/216$ & $0/72$ flat ctrls & \texttt{s43} raw \texttt{NOP} fails ($876\neq 321$) \\
+INT4 C11+Lean (\texttt{int4\_223b}) & $223$ B, $5$ seeds, $10^6$ steps & $5/5$ ($0$ err) & $29/29$ faults rej.\ & $0$ floats in C11 runtime \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest Serial Runtime and Memory Accounting.}
+On the $200{,}000$-step disjoint-ID-namespace equal-payload interior-swap benchmark (\texttt{paper2\_a18\_closing\_edge\_and\_a13\_id\_namespace.json}), the continuous-key C kernel matches all $24{,}576/24{,}576$ reads across all three seeds, but requires $20.00\text{--}20.69\text{ s}$ per pair and $9{,}437{,}184$ bytes ($9.0\text{ MiB}$) versus $0.104\text{--}0.107\text{ s}$ and $1{,}048{,}576$ bytes ($1.0\text{ MiB}$) for a plain Python indexed array---a \textbf{$191.6\times\text{--}194.5\times$ wall-clock slowdown and $9.0\times$ byte overhead}. Similarly, on the $144$ CPython-verified sibling-call and nested-closure twins (\texttt{paper2\_sibling\_call\_twins\_and\_depth\_bound.json}), \texttt{IndexedStore} ties $100\%$ accuracy at $37.8\text{--}47.5\ \mu\text{s}$ and $624\text{--}776$ bytes per program (roughly $32\times$ faster and $51\times$ smaller than the $512$-D continuous executor). Furthermore, standalone Triton kernels for the neural address path remain $1.42\times\text{--}2.30\times$ slower than DeltaNet; we explicitly retract any claim of a native GPU speed advantage over standard linear attention.
+
+\section{Explicit Empirical Failure Modes and Scope Boundaries}
+\label{sec:boundaries}
+
+To keep the boundary between formal discrete theorems and trained neural controllers completely transparent, we record every known failure mode and negative control directly in the main text:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Terminal literal \texttt{SET} counterexample (\texttt{s29}/\texttt{s43} $= 0/96$):} When a literal \texttt{SET} occurs immediately prior to a query, frozen trained controllers \texttt{s29} and \texttt{s43} fail $0/96$ programs. This front-end failure sits strictly outside the discrete backend certificate, which assumes decoded operation streams.
+  \item \textbf{Level-6 non-odd swap counterexamples (\texttt{s29}: $28$, \texttt{s43}: $24$):} In Level-6 neural-to-discrete decompilation, Lean verifies abstract micro-op identities ($C^2=C$, $S^2=I$, $\texttt{COPY}(x,x)=I$), whereas the $572{,}733$-parameter \texttt{Conv1d} front end is only empirically audited on $96$ test programs and exhibits $28$ (\texttt{s29}) and $24$ (\texttt{s43}) non-odd swaps. Single-impulse \texttt{SWAP} behavior does not hold uniformly across all seeds.
+  \item \textbf{Seed-\texttt{s43} raw-\texttt{NOP} scope corruption:} In \texttt{paper2\_sibling\_call\_twins\_and\_depth\_bound.json}, seed \texttt{s43} emits $d_{\mathrm{scope}} = 1.0$ on raw \texttt{NOP} tokens (while \texttt{s17}/\texttt{s29} emit $0.0$), returning $876$ instead of $321$ (leaving $2$ frames instead of $1$) on an inner-\texttt{NOP} shadow-write probe unless \texttt{NOP} tokens are skipped (\texttt{corrected\_skip\_nop}: $321$, exact).
+  \item \textbf{Null pooling gain and DeltaProduct-2 ties:} Across $15/15$ audited checkpoints, \texttt{pos\_nonnull\_hard} equals \texttt{addr\_agg\_nonnull\_hard} identically (address-aggregation pooling adds $0$ observed gain over null masking), and \texttt{DeltaProduct-2} ties $3/3$ ($100\%$) on \texttt{unseen\_N12\_L256}, \texttt{a21\_uniform\_L128}, and interior literal \texttt{SET}.
+  \item \textbf{Scope separation from Papers 1 and 3:} Continuous-recurrent drift surgery and repeated-move reversals belong to Paper~1 (\emph{What Random Tests Miss}); pretrained language-model grafting and end-to-end language modeling benchmarks belong to Paper~3 (\emph{Keep the State}) and are excluded from this manuscript.
+\end{enumerate}
+
+\section{Machine-Checked Verification and Reproducibility}
+\label{sec:repro}
+
+This release bundles three standalone pure-kernel Lean~4.37.1 files in \texttt{lean/} requiring zero Mathlib and zero external packages:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \texttt{lean/EditMonoid.lean}: \textbf{32} theorem declarations (\textbf{11} \texttt{\#print axioms}-audited certificates: \texttt{monoid\_assoc}, \texttt{array\_equivalence}, \texttt{causal\_footprint\_exact}, \texttt{diag\_expectation\_zero\_ghost}, \texttt{harvard\_consult\_invariance}, \texttt{harvard\_consult\_trace\_invariance}, \texttt{nested\_savepoint\_rollback\_exact}, \texttt{capacity\_overflow\_preserves\_live}, \texttt{unique\_keys\_preserved}, \texttt{unique\_keys\_preserved\_stream}, \texttt{renaming\_equivariance}).
+  \item \texttt{lean/Paper2CapacityAndOnlineCert.lean}: \textbf{89} theorem declarations (\textbf{14} \texttt{\#print axioms}-audited certificates covering clamped-gate separation, zero fractional support, online exactness across \texttt{unsigned\_rs\_16\_9\_32} / \texttt{signed\_rs\_32\_17\_32} / \texttt{signed\_rs\_32\_23\_32}, linear live-universe memory bound, $2^{0.1887 d}$ exponential keyspace capacity, and the Rankin obtuse upper bound).
+  \item \texttt{lean/int4\_223b\_binary\_cert.lean}: \textbf{16} theorem declarations (\textbf{8} \texttt{\#print axioms}-audited certificates for the $223$-byte INT4 binary runtime).
+\end{itemize}
+All $33$ audited certificates depend solely on standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) with $0$ \texttt{sorry} and $0$ \texttt{native\_decide}. An external Mathlib/Lake module (\texttt{SpinProofs/AttentionFrames.lean}, $14$ theorems + $2$ lemmas covering real-matrix prefix-frame inner-product cancellation, $\SO(3)$/\texttt{Spin}(4) non-commutativity, and Householder reflection determinant) is cited separately and is neither bundled here nor summed with the $137$ pure-kernel declarations. Running \texttt{./reproduce.sh --strict} from this directory verifies \texttt{SHA256SUMS}, rebuilds all three Lean files live under Lean~4.37.1, executes live planted-fault rejections on both Lean proofs and receipt assertions, checks all seven receipts, and audits source hygiene.
+
+\begin{thebibliography}{9}
+\bibitem{attention} A.\ Vaswani et al., \emph{Attention Is All You Need}, NeurIPS 2017, arXiv:1706.03762.
+\bibitem{rope} J.\ Su et al., \emph{RoFormer: Enhanced Transformer with Rotary Position Embedding}, arXiv:2104.09864.
+\bibitem{yarn} B.\ Peng et al., \emph{YaRN: Efficient Context Window Extension of Large Language Models}, arXiv:2309.00071.
+\bibitem{path} S.\ Yang et al., \emph{PaTH Attention: Position Encoding via Accumulating Householder Transformations}, arXiv:2505.16381.
+\bibitem{deltaproduct} J.\ Siems et al., \emph{DeltaProduct: Increasing the Expressivity of DeltaNet Through Products of Householders}, arXiv:2502.10297.
+\end{thebibliography}
+
+\end{document}

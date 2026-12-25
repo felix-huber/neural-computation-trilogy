@@ -1,0 +1,16 @@
+.venv/
+.lake/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.DS_Store
+.env
+.env.*
+build/
+replay/
+manuscript/
+*.aux
+*.out
+*.synctex.gz
