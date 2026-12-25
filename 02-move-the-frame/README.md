@@ -3,7 +3,7 @@
 **Learning Exact Mutable Memory Through Canonical Address Transport**  
 Felix Huber
 
-[Typesetting source](source/move-the-frame.tex) · [arXiv source archive](move-the-frame-arxiv.tar.gz) · [Strict replay log](strict.log) · [Metadata](metadata.txt)
+[Read the paper](move-the-frame.pdf) · [Typesetting source](source/move-the-frame.tex) · [arXiv source archive](move-the-frame-arxiv.tar.gz) · [Strict replay log](strict.log) · [Metadata](metadata.txt)
 
 A fixed physical address follows a mutable value through arbitrary permutations when the frame moves while stored payloads stay stationary. This clean-room release consolidates the Paper 2 manuscript, standalone pure-kernel Lean 4.37.1 certificates, and SHA-256-locked empirical receipts with explicit boundary disclosures.
 

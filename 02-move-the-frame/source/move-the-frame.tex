@@ -6,10 +6,35 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
+
+\emergencystretch=3em
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \FrameCode #1 {
+  \int_compare:nNnTF {\tl_count:n{#1}} < {13} {\FrameText{#1}} {
+    \group_begin: \ttfamily
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {~} {\space}
+    \tl_map_inline:Nn \l_tmpa_tl {
+      ##1
+      \token_if_eq_meaning:NNTF ##1 \_ {\penalty 2\relax} {\penalty 420\relax}
+    }
+    \group_end:
+  }
+}
+\ExplSyntaxOff
+
+\AtBeginDocument{%
+  \let\FrameText\texttt
+  \renewcommand{\texttt}[1]{\ifmmode\FrameText{##1}\else\FrameCode{##1}\fi}%
+  \let\FrameProp\proposition
+  \renewcommand{\proposition}[1][]{\FrameProp[##1]\leavevmode\par\nobreak\noindent}%
+}
 
 \definecolor{ink}{HTML}{162F49}
 \definecolor{sea}{HTML}{00796E}
@@ -114,10 +139,12 @@ All continuous-key evaluations below execute without retraining on three frozen 
 
 \begin{table}[t]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
 \caption{Audited Paper-2 continuous-key zero-retraining receipts across seeds \texttt{s17}/\texttt{s29}/\texttt{s43}, paired with shortcut controls and honest indexed-store cost ratios.}
 \label{tab:paper2_receipts}
-\begin{tabular}{llrrl}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}p{.192\linewidth}>{\raggedleft\arraybackslash}p{.14\linewidth}>{\raggedleft\arraybackslash}p{.142\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
 \toprule
 Suite (Receipt) & Scale / Horizon & Exact Reads & Control / Ablation & Honest Note \\
 \midrule

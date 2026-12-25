@@ -5,6 +5,7 @@ lean/Paper2CapacityAndOnlineCert.lean: OK
 lean/int4_223b_binary_cert.lean: OK
 metadata.txt: OK
 move-the-frame-arxiv.tar.gz: OK
+move-the-frame.pdf: OK
 receipts/final_int4_223b_binary_cert.json: OK
 receipts/paper2_a13_unprotected_birth_age_and_a18_chains.json: OK
 receipts/paper2_a18_closing_edge_and_a13_id_namespace.json: OK
@@ -22,17 +23,17 @@ PAPER2_VERIFY_ALL_OK receipts=7/7 lean_files=3/3 lean_thms=137 lean_certs=33 lea
 === STEP 4: Live core algorithmic table & scope replay ===
 {
   "schema_version": "paper2_replay_core_tables_v1",
-  "elapsed_s": 0.0092,
+  "elapsed_s": 0.0097,
   "array_equivalence_live_bench": [
     {
       "n_slots": 16,
       "horizon": 1024,
       "exact_bit_parity": true,
       "parallel_tree_depth_rounds": 10,
-      "array_ms": 0.0278,
-      "monoid_serial_ms": 0.5389,
-      "monoid_parallel_tree_ms": 2.0827,
-      "monoid_over_array_serial_time_ratio": 19.39,
+      "array_ms": 0.0271,
+      "monoid_serial_ms": 0.6939,
+      "monoid_parallel_tree_ms": 2.0439,
+      "monoid_over_array_serial_time_ratio": 25.62,
       "array_state_bytes_int64": 128,
       "monoid_elem_bytes_tag_val": 256
     },
@@ -41,10 +42,10 @@ PAPER2_VERIFY_ALL_OK receipts=7/7 lean_files=3/3 lean_thms=137 lean_certs=33 lea
       "horizon": 1024,
       "exact_bit_parity": true,
       "parallel_tree_depth_rounds": 10,
-      "array_ms": 0.0265,
-      "monoid_serial_ms": 1.8849,
-      "monoid_parallel_tree_ms": 3.5405,
-      "monoid_over_array_serial_time_ratio": 71.24,
+      "array_ms": 0.027,
+      "monoid_serial_ms": 2.1795,
+      "monoid_parallel_tree_ms": 3.5382,
+      "monoid_over_array_serial_time_ratio": 80.72,
       "array_state_bytes_int64": 512,
       "monoid_elem_bytes_tag_val": 1024
     }
@@ -74,5 +75,5 @@ PAPER2_VERIFY_ALL_OK receipts=7/7 lean_files=3/3 lean_thms=137 lean_certs=33 lea
     "honest_neural_over_indexed_bytes_ratio": 9.0
   }
 }
-REPLAY_CORE_TABLES_OK eq_parity=2/2(N=16,64@T=1024) int4=223B(5/5,faults=29) unified=24576/24576 unprot=36864/36864 s43_nop_disclosed=True elapsed_s=0.0092
+REPLAY_CORE_TABLES_OK eq_parity=2/2(N=16,64@T=1024) int4=223B(5/5,faults=29) unified=24576/24576 unprot=36864/36864 s43_nop_disclosed=True elapsed_s=0.0097
 PAPER2_REPRODUCE_SH_OK strict=1

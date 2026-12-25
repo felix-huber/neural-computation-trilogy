@@ -16,8 +16,8 @@ This repository contains **only** clean, audited release bundles (manuscripts, L
 
 | # | Directory | Title | Status | Verification |
 |---|---|---|---|---|
-| **1** | [`01-what-random-tests-miss/`](01-what-random-tests-miss/) | *What Random Tests Miss: When Drift Corrections Help Random Inputs and Hurt Repeated Ones* | **Frozen & verified** (`15 pp.`, `cs.LG`) | `29/29` `SHA256SUMS` OK · `REPRODUCE_SH_OK strict=1` · `REPEAT_REPLAY_OK` · `SEED233_CHECK_OK` |
-| **2** | [`02-move-the-frame/`](02-move-the-frame/) | *Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport* | **Verified clean-room bundle** (`cs.LG`; compile PDF via `pdflatex`) | `17/17` `SHA256SUMS` OK · `PAPER2_REPRODUCE_SH_OK strict=1` · `137` standalone pure-kernel Lean 4.37.1 theorems (`33` `#print axioms` certs, zero Mathlib, zero `sorry`) |
+| **1** | [`01-what-random-tests-miss/`](01-what-random-tests-miss/) | [*What Random Tests Miss: When Drift Corrections Help Random Inputs and Hurt Repeated Ones*](01-what-random-tests-miss/what-random-tests-miss.pdf) | **Frozen & verified** (`15 pp.`, `cs.LG`) | `29/29` `SHA256SUMS` OK · `REPRODUCE_SH_OK strict=1` · `REPEAT_REPLAY_OK` · `SEED233_CHECK_OK` |
+| **2** | [`02-move-the-frame/`](02-move-the-frame/) | [*Move the Frame: Learning Exact Mutable Memory Through Canonical Address Transport*](02-move-the-frame/move-the-frame.pdf) | **Frozen & verified** (`5 pp.`, `cs.LG`) | `19/19` `SHA256SUMS` OK · `PAPER2_REPRODUCE_SH_OK strict=1` · `137` standalone pure-kernel Lean 4.37.1 theorems (`33` `#print axioms` certs, zero Mathlib, zero `sorry`) |
 | **3** | `03-keep-the-state/` | *Keep the State* | **In progress** (added after locked local & crossover gates close) | — |
 
 ---
