@@ -1,0 +1,82 @@
+Consequence.lean
+Lean 4.37.1 with Mathlib v4.37.1
+SHA256 0652f009c22326d39d34b55171f4bafb4ca9172cf2abf7ad02b993c0eb4de971
+Theorem declarations including helper results: 107
+
+Run in the Mathlib environment with the path to the standalone file.
+nice -n 15 lake env lean -j1 Consequence.lean
+Exit 0. No warnings. The 53 selected axiom reports appear below.
+
+Scope
+
+The formalization distinguishes histories by their possible future observations.
+Frame transport assumes equivariance. The deferred scan assumes supplied
+operations and exact arithmetic. A full two-frame stack ignores another push.
+These results do not establish controller accuracy, numerical stability or speed.
+
+The ridge characterization assumes a fixed feature space, unrestricted lessons
+and unique solutions. The recursive least squares example distinguishes two
+histories by a subsequent lesson. The merge results concern additive evidence
+with a shared base counted once.
+
+MemoryValue uses finite probability spaces and natural logarithms. Predictors
+must assign positive mass to each supported answer on supported inputs.
+The optimal reduction in expected log loss equals conditional mutual information.
+For given predictors, the difference also includes their respective regrets.
+The information rate result assumes a finite nonempty menu, positive costs
+and the same context and target distribution across candidates.
+
+Selected axiom reports
+'Consequence.consequence_quotient_iff' does not depend on any axioms
+'Consequence.distinguishing_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.continuation_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.equivariant_frame_transport' depends on axioms: [propext, Quot.sound]
+'Consequence.partial_release_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.rls_weight_only_rollback_changes_next_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.exact_weighted_path_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.deltaHash_matches_triton_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.ridge_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.ridge_lesson_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.ridge_one_lesson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.ridge_consequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.interchangeable' does not depend on any axioms
+'Consequence.simulate_continuations' does not depend on any axioms
+'Consequence.mixPlanes_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.materialize_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.materialize_defer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.defer_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.intervalMap_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.pending_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.pendingRead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.materialize_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.deferred_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.continuation_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.deferred_read_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.materialize_as_scan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.deferred_eq_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.deferred_weighted_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.full_push_preserves_both_saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.loss_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.mixture_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.mixture_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.regret_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.risk_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.conditional_value_of_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.baseline_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.optimal_log_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.realized_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.redundant_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.value_per_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.MemoryValue.best_information_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.learning_distinguishes_histories' does not depend on any axioms
+'Consequence.subsequent_learning_requires_distinct_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.rlsLearningRun_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.rlsLearningRun_map_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.rls_equal_predictions_distinct_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.rollback_evidence_exact' depends on axioms: [propext]
+'Consequence.threeWayMerge_eq_pooled' depends on axioms: [propext]
+'Consequence.remove_prior_evidence_preserves_later_updates' depends on axioms: [propext]
+'Consequence.sufficient_statistics_merge_exact' depends on axioms: [propext]
+'Consequence.batchEvidence_sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequence.matrix_precision_space_merge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
