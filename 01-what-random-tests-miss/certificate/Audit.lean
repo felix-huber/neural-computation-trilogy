@@ -1,6 +1,0 @@
-import SpinProofs.RawWeightsEndToEndCert
-open SpinProofs.RawWeightsR11
-#print axioms rawS233_dyadicCenter_inBox
-#print axioms rawS233_end_to_end_all_word_exact
-#print axioms rawS233_planted_quaternion_fault_rejected
-#print axioms rawS233_planted_decoder_fault_rejected
