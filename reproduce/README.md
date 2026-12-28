@@ -1,6 +1,6 @@
 # Reproducing The Science of Consequence
 
-The files here support specific claims in the three papers. Run commands from the repository root with Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Keep assertions enabled. The numerical examples run on CPU. The first run may download packages.
+The files here support specific claims in the three papers. For the new results, see [the PDF attachment guide](NEW.md) and run its commands from this directory. For the commands below, start one level up at the repository root with Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Keep assertions enabled. The numerical examples run on CPU. The first run may download packages.
 
 ```sh
 uv run --with numpy --with scipy python -B reproduce/check.py
@@ -18,7 +18,7 @@ uv run --with 'numpy>=2' --with 'torch>=2.6' python -B reproduce/01-drift/replay
 (cd reproduce/01-drift/fields && python3 -B audit.py)
 ```
 
-* The [word replay](01-drift/replay_word.py) loads the seed-233 tensors. It checks all three constant inputs, the periodic witness and projection after each update. Floating-point failure times can depend on arithmetic.
+* The [word replay](01-drift/replay_word.py) loads the seed-233 tensors. It checks all three constant inputs, the periodic witness and projection both after each update and every 100,000 steps. Floating-point failure times can depend on arithmetic.
 * [Serial horizons](01-drift/serial.jsonl) cover 42 paired runs. The first line of the main check selects 19 improving on both aggregate measures. Of those, 16 lose at least 10% on an individual instruction and eight lose at least half. The six qualifying transfer runs come from [a separate panel](01-drift/transfer.jsonl). To regenerate the slower serial trajectories from the expanded matrices, run `uv run --with numpy --with torch python -B reproduce/01-drift/serial.py`.
 * [Interview data](01-drift/interviews.npz) contain the key, packets and replies for 50 dictionaries. The extractor fits a matching from co-occurrence counts. Ground truth selects failed replies and separates correct from incorrect digits for diagnostic controls. Recovered dictionaries number 50, 50, 0 and 0 for failed replies, correct digits only, wrong digits only and shifted rows respectively.
 * The [field audit](01-drift/fields/audit.py) checks 200 saved conditions against their keys. It does not rerun Qwen.
@@ -62,6 +62,8 @@ uv run --with numpy --with torch python -B reproduce/03-state/nonlinear/trace.py
 * [The trace experiment](03-state/nonlinear/trace.py) generates 512 sign strings for each of 50 initializations. It checks equality of the original parameter and momentum histories, reads one bit per silent step from target derivatives, then checks the result of withdrawing the first example. All targets stay fixed. Its nine-bit bound concerns this constructed family with public initialization and targets. Every final score is positive.
 
 ## Lean proofs
+
+The new [rational learner](03-state/OneDeletion.lean), [shared profile bound](03-state/BitBudget.lean) and [threshold equivalence](03-state/Thresholds.lean) use only Lean's standard library. See [the short commands](NEW.md). The general query bounds in Paper III §9 have written proofs and a separate finite search. The 100,000-step projection and restricted editor results have written proofs with executable checks.
 
 Install [elan](https://github.com/leanprover/elan). The proof builds use Lean 4.37.1. The first command may fetch the Mathlib cache.
 
