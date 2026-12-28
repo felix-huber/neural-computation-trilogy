@@ -1,0 +1,1106 @@
+{
+  "schema_version": "paper2_capacity_and_online_memory_v1",
+  "zero_retraining_on_saved_controller_ckpts": true,
+  "ckpt_sha256": {
+    "control17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
+    "control29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
+    "control43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
+  },
+  "py_vs_jit_online_parity_max_diff": 0.0,
+  "part_a_zero_retraining_codebook_scaling": {
+    "N2048_L4096": {
+      "astra_2block_signed": {
+        "capacity_str": "262144",
+        "capacity_log2": 18.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.390625,
+          "min_cross_dot": -0.78125
+        },
+        "original_exact_count": "0/12",
+        "repaired_exact_count": "12/12",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "critic_4block_parity": {
+        "capacity_str": "16777216",
+        "capacity_log2": 24.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.765625,
+          "max_self_dot": 0.765625,
+          "max_cross_dot": 0.382812,
+          "min_cross_dot": -0.382812
+        },
+        "original_exact_count": "0/12",
+        "repaired_exact_count": "12/12",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "unsigned_rs_16_9_32": {
+        "capacity_str": "35184372088832",
+        "capacity_log2": 45.0,
+        "abs_cross_bounded": true,
+        "geometry_verified": {
+          "min_self_dot": 1.0,
+          "max_self_dot": 1.0,
+          "max_cross_dot": 0.5,
+          "min_cross_dot": 0.0
+        },
+        "original_exact_count": "0/12",
+        "repaired_exact_count": "12/12",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "signed_rs_32_17_32": {
+        "capacity_str": "38685626227668133590597632",
+        "capacity_log2": 85.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.390625,
+          "min_cross_dot": -0.219727
+        },
+        "original_exact_count": "0/12",
+        "repaired_exact_count": "12/12",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "signed_rs_32_23_32": {
+        "capacity_str": "41538374868278621028243970633760768",
+        "capacity_log2": 115.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.537109,
+          "min_cross_dot": -0.219727
+        },
+        "original_exact_count": "0/12",
+        "repaired_exact_count": "12/12",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      }
+    },
+    "N4096_L8192": {
+      "astra_2block_signed": {
+        "capacity_str": "262144",
+        "capacity_log2": 18.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.390625,
+          "min_cross_dot": -0.78125
+        },
+        "original_exact_count": "0/6",
+        "repaired_exact_count": "6/6",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 0.88020837,
+              "fractional_gate_rate": 6.103515625e-05
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "critic_4block_parity": {
+        "capacity_str": "16777216",
+        "capacity_log2": 24.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.765625,
+          "max_self_dot": 0.765625,
+          "max_cross_dot": 0.382812,
+          "min_cross_dot": -0.382812
+        },
+        "original_exact_count": "0/6",
+        "repaired_exact_count": "6/6",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "unsigned_rs_16_9_32": {
+        "capacity_str": "35184372088832",
+        "capacity_log2": 45.0,
+        "abs_cross_bounded": true,
+        "geometry_verified": {
+          "min_self_dot": 1.0,
+          "max_self_dot": 1.0,
+          "max_cross_dot": 0.5,
+          "min_cross_dot": 0.0
+        },
+        "original_exact_count": "0/6",
+        "repaired_exact_count": "6/6",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "signed_rs_32_17_32": {
+        "capacity_str": "38685626227668133590597632",
+        "capacity_log2": 85.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.390625,
+          "min_cross_dot": -0.195312
+        },
+        "original_exact_count": "0/6",
+        "repaired_exact_count": "6/6",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      },
+      "signed_rs_32_23_32": {
+        "capacity_str": "41538374868278621028243970633760768",
+        "capacity_log2": 115.0,
+        "abs_cross_bounded": false,
+        "geometry_verified": {
+          "min_self_dot": 0.78125,
+          "max_self_dot": 0.78125,
+          "max_cross_dot": 0.537109,
+          "min_cross_dot": -0.244141
+        },
+        "original_exact_count": "0/6",
+        "repaired_exact_count": "6/6",
+        "per_seed": {
+          "s17": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s29": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          },
+          "s43": {
+            "original_householder": {
+              "exact_acc": 0.0,
+              "sign_acc": 0.0,
+              "max_l2": 1.0,
+              "mean_l2": 1.0,
+              "fractional_gate_rate": 0.0
+            },
+            "repaired_endpoint_routing": {
+              "exact_acc": 1.0,
+              "sign_acc": 1.0,
+              "max_l2": 0.0,
+              "mean_l2": 0.0,
+              "fractional_gate_rate": 0.0
+            },
+            "oracles": {
+              "first_val": 0.0,
+              "recency": 0.0,
+              "ignore_swap": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "part_b_online_bounded_memory": {
+    "codebook": "signed_rs_32_23_32",
+    "codebook_capacity_str": "41538374868278621028243970633760768",
+    "codebook_capacity_log2": 115.0,
+    "codebook_geometry": {
+      "min_self_dot": 0.78125,
+      "max_self_dot": 0.78125,
+      "max_cross_dot": 0.537109,
+      "min_cross_dot": -0.195312
+    },
+    "streaming_constant_memory": {
+      "s17": {
+        "T_1000": {
+          "horizon": 1000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_10000": {
+          "horizon": 10000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 9999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_100000": {
+          "horizon": 100000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 99999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_1000000": {
+          "horizon": 1000000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "memory_ratio_maxT_over_minT": 1.0
+      },
+      "s29": {
+        "T_1000": {
+          "horizon": 1000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_10000": {
+          "horizon": 10000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 9999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_100000": {
+          "horizon": 100000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 99999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_1000000": {
+          "horizon": 1000000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "memory_ratio_maxT_over_minT": 1.0
+      },
+      "s43": {
+        "T_1000": {
+          "horizon": 1000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_10000": {
+          "horizon": 10000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 9999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_100000": {
+          "horizon": 100000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 99999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "T_1000000": {
+          "horizon": 1000000,
+          "n_live": 64,
+          "n_pairs": 4,
+          "true_payload_age": 999999,
+          "state_bytes_total_batch": 1179648,
+          "state_bytes_per_stream": 147456,
+          "max_live_slots_used": 64,
+          "paired_late_swap_acc": 1.0,
+          "paired_query_flip_acc": 1.0,
+          "max_l2_late_swap": 0.0,
+          "max_l2_query_flip": 0.0,
+          "fractional_gate_rate": 0.0,
+          "oracles_paired": {
+            "first_val_or_sole_survivor": 0.0,
+            "recency": 0.0,
+            "ignore_swap": 0.0,
+            "query_blind": 0.0
+          }
+        },
+        "memory_ratio_maxT_over_minT": 1.0
+      }
+    },
+    "scopes_and_aliases_online": {
+      "s17": {
+        "n_programs": 12,
+        "depth": 8,
+        "seq_len": 1024,
+        "exact_acc": 1.0,
+        "max_l2": 0.0,
+        "peak_live_slots": 25,
+        "peak_state_bytes": 65792,
+        "fractional_gate_rate": 0.0,
+        "oracles": {
+          "ignore_scope": 0.0,
+          "ignore_alias": 0.0,
+          "ignore_swap": 0.0
+        }
+      },
+      "s29": {
+        "n_programs": 12,
+        "depth": 8,
+        "seq_len": 1024,
+        "exact_acc": 1.0,
+        "max_l2": 0.0,
+        "peak_live_slots": 25,
+        "peak_state_bytes": 65792,
+        "fractional_gate_rate": 0.0,
+        "oracles": {
+          "ignore_scope": 0.0,
+          "ignore_alias": 0.0,
+          "ignore_swap": 0.0
+        }
+      },
+      "s43": {
+        "n_programs": 12,
+        "depth": 8,
+        "seq_len": 1024,
+        "exact_acc": 1.0,
+        "max_l2": 0.0,
+        "peak_live_slots": 25,
+        "peak_state_bytes": 65792,
+        "fractional_gate_rate": 0.0,
+        "oracles": {
+          "ignore_scope": 0.0,
+          "ignore_alias": 0.0,
+          "ignore_swap": 0.0
+        }
+      }
+    }
+  },
+  "elapsed_sec": 1512.26
+}

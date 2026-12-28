@@ -1,0 +1,2491 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+ "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+ "torch": "2.16.0",
+ "transformers": "5.27.1",
+ "load_s": 4.524351083993679,
+ "seconds": 9.749579417009954,
+ "queries": 176,
+ "scores": {
+  "base side of the solid": [
+   {
+    "rectangle length": 15.664994239807129,
+    "travel distance": 15.907489776611328,
+    "stretched length": 16.070484161376953,
+    "open tank base edge": 15.963027000427246,
+    "rectangle perimeter": 15.694587707519531,
+    "stopping distance": 15.047089576721191,
+    "open tank height": 15.111237525939941,
+    "square prism base edge": 14.89408016204834,
+    "rectangle width": 13.38127326965332,
+    "closed pipe length": 14.992854118347168,
+    "square prism height": 13.253509521484375,
+    "original length": 13.093576431274414
+   },
+   {
+    "original length": 15.57454776763916,
+    "square prism height": 15.883329391479492,
+    "closed pipe length": 16.021148681640625,
+    "rectangle width": 15.904475212097168,
+    "square prism base edge": 15.812427520751953,
+    "open tank height": 15.119121551513672,
+    "stopping distance": 15.16662311553955,
+    "rectangle perimeter": 14.844252586364746,
+    "open tank base edge": 13.322742462158203,
+    "stretched length": 15.051310539245605,
+    "travel distance": 13.227972030639648,
+    "rectangle length": 12.719955444335938
+   }
+  ],
+  "brake run": [
+   {
+    "open tank height": 15.626914024353027,
+    "travel distance": 15.954852104187012,
+    "stopping distance": 16.015554428100586,
+    "rectangle length": 15.825736045837402,
+    "square prism height": 15.67053508758545,
+    "open tank base edge": 14.987618446350098,
+    "rectangle width": 15.154888153076172,
+    "original length": 14.845895767211914,
+    "square prism base edge": 13.07911491394043,
+    "closed pipe length": 14.9871244430542,
+    "stretched length": 13.094242095947266,
+    "rectangle perimeter": 13.011474609375
+   },
+   {
+    "rectangle perimeter": 15.540416717529297,
+    "stretched length": 15.875728607177734,
+    "closed pipe length": 15.914443016052246,
+    "square prism base edge": 15.772229194641113,
+    "original length": 15.625783920288086,
+    "rectangle width": 14.865312576293945,
+    "open tank base edge": 15.031270980834961,
+    "square prism height": 14.776248931884766,
+    "rectangle length": 13.190165519714355,
+    "stopping distance": 14.996761322021484,
+    "travel distance": 13.252195358276367,
+    "open tank height": 13.054544448852539
+   }
+  ],
+  "braking length": [
+   {
+    "travel distance": 15.710086822509766,
+    "open tank base edge": 15.99486255645752,
+    "rectangle length": 16.12905502319336,
+    "rectangle perimeter": 15.9041166305542,
+    "square prism height": 15.72406005859375,
+    "stretched length": 14.979012489318848,
+    "open tank height": 15.18538761138916,
+    "original length": 14.781301498413086,
+    "closed pipe length": 13.122941970825195,
+    "rectangle width": 15.022465705871582,
+    "stopping distance": 13.379899978637695,
+    "square prism base edge": 13.1089506149292
+   },
+   {
+    "square prism base edge": 15.510763168334961,
+    "stopping distance": 15.819934844970703,
+    "rectangle width": 15.816905975341797,
+    "closed pipe length": 15.770483016967773,
+    "original length": 15.619674682617188,
+    "open tank height": 15.008415222167969,
+    "stretched length": 15.211727142333984,
+    "square prism height": 15.044891357421875,
+    "rectangle perimeter": 13.500615119934082,
+    "rectangle length": 15.231165885925293,
+    "open tank base edge": 13.562073707580566,
+    "travel distance": 12.943499565124512
+   }
+  ],
+  "breadth": [
+   {
+    "square prism height": 15.586130142211914,
+    "original length": 15.907032012939453,
+    "rectangle length": 15.92999267578125,
+    "travel distance": 15.879093170166016,
+    "open tank height": 15.65599250793457,
+    "square prism base edge": 15.119501113891602,
+    "open tank base edge": 15.144425392150879,
+    "stopping distance": 14.89120864868164,
+    "rectangle perimeter": 13.281847953796387,
+    "stretched length": 15.163009643554688,
+    "rectangle width": 13.48603343963623,
+    "closed pipe length": 13.123499870300293
+   },
+   {
+    "closed pipe length": 15.744850158691406,
+    "rectangle width": 16.108198165893555,
+    "stretched length": 16.255277633666992,
+    "rectangle perimeter": 16.078433990478516,
+    "stopping distance": 15.794791221618652,
+    "open tank base edge": 15.049147605895996,
+    "square prism base edge": 15.242687225341797,
+    "open tank height": 14.938015937805176,
+    "travel distance": 13.248857498168945,
+    "rectangle length": 15.036060333251953,
+    "original length": 13.206435203552246,
+    "square prism height": 12.860443115234375
+   }
+  ],
+  "distance around the rectangle": [
+   {
+    "open tank height": 15.507210731506348,
+    "open tank base edge": 15.824366569519043,
+    "original length": 15.871088981628418,
+    "rectangle width": 15.886810302734375,
+    "stopping distance": 15.659455299377441,
+    "square prism height": 15.151090621948242,
+    "stretched length": 15.171356201171875,
+    "square prism base edge": 15.004637718200684,
+    "rectangle perimeter": 13.711360931396484,
+    "closed pipe length": 15.32003116607666,
+    "travel distance": 13.624519348144531,
+    "rectangle length": 12.845894813537598
+   },
+   {
+    "rectangle length": 15.753432273864746,
+    "travel distance": 16.058820724487305,
+    "closed pipe length": 16.191871643066406,
+    "rectangle perimeter": 15.978280067443848,
+    "square prism base edge": 15.728684425354004,
+    "stretched length": 14.895223617553711,
+    "square prism height": 15.02929401397705,
+    "stopping distance": 14.715550422668457,
+    "rectangle width": 13.01113510131836,
+    "original length": 14.78332805633545,
+    "open tank base edge": 12.971694946289062,
+    "open tank height": 12.548860549926758
+   }
+  ],
+  "distance travelled": [
+   {
+    "travel distance": 15.748761177062988,
+    "closed pipe length": 15.926530838012695,
+    "rectangle length": 16.062496185302734,
+    "open tank base edge": 15.88855266571045,
+    "square prism height": 15.667706489562988,
+    "open tank height": 14.988157272338867,
+    "square prism base edge": 15.057428359985352,
+    "rectangle perimeter": 14.794081687927246,
+    "rectangle width": 13.267640113830566,
+    "stopping distance": 15.117118835449219,
+    "stretched length": 13.296793937683105,
+    "original length": 12.921815872192383
+   },
+   {
+    "original length": 15.63812255859375,
+    "stretched length": 15.920656204223633,
+    "stopping distance": 16.07594108581543,
+    "rectangle width": 15.933609008789062,
+    "rectangle perimeter": 15.675745010375977,
+    "square prism base edge": 15.287424087524414,
+    "open tank height": 15.189276695251465,
+    "square prism height": 14.863055229187012,
+    "open tank base edge": 13.384653091430664,
+    "rectangle length": 15.197720527648926,
+    "closed pipe length": 13.335296630859375,
+    "travel distance": 12.698914527893066
+   }
+  ],
+  "distance until rest": [
+   {
+    "square prism base edge": 15.5554838180542,
+    "rectangle length": 15.842126846313477,
+    "closed pipe length": 15.938680648803711,
+    "travel distance": 15.901751518249512,
+    "rectangle perimeter": 15.63830280303955,
+    "open tank base edge": 15.008204460144043,
+    "stopping distance": 15.024886131286621,
+    "rectangle width": 14.820374488830566,
+    "square prism height": 13.348432540893555,
+    "original length": 15.073549270629883,
+    "open tank height": 13.07981014251709,
+    "stretched length": 12.846227645874023
+   },
+   {
+    "stretched length": 15.569945335388184,
+    "open tank height": 15.845974922180176,
+    "original length": 15.966336250305176,
+    "square prism height": 15.878762245178223,
+    "rectangle width": 15.640491485595703,
+    "stopping distance": 15.128859519958496,
+    "open tank base edge": 15.144047737121582,
+    "rectangle perimeter": 15.03630542755127,
+    "travel distance": 13.586689949035645,
+    "closed pipe length": 15.182672500610352,
+    "rectangle length": 13.257521629333496,
+    "square prism base edge": 12.593995094299316
+   }
+  ],
+  "edge of the square tank bottom": [
+   {
+    "rectangle perimeter": 15.47426700592041,
+    "stopping distance": 15.802964210510254,
+    "stretched length": 15.892661094665527,
+    "closed pipe length": 15.837747573852539,
+    "open tank base edge": 15.693751335144043,
+    "square prism height": 14.976140975952148,
+    "open tank height": 15.027419090270996,
+    "rectangle length": 14.750786781311035,
+    "original length": 13.126852989196777,
+    "rectangle width": 14.704368591308594,
+    "square prism base edge": 13.170416831970215,
+    "travel distance": 12.893658638000488
+   },
+   {
+    "travel distance": 15.530975341796875,
+    "square prism base edge": 15.899964332580566,
+    "rectangle width": 15.963204383850098,
+    "original length": 15.808111190795898,
+    "rectangle length": 15.612804412841797,
+    "open tank height": 15.057146072387695,
+    "square prism height": 15.190332412719727,
+    "open tank base edge": 14.821063995361328,
+    "closed pipe length": 13.252323150634766,
+    "stretched length": 14.71901798248291,
+    "stopping distance": 13.185861587524414,
+    "rectangle perimeter": 12.461991310119629
+   }
+  ],
+  "extended length": [
+   {
+    "open tank height": 15.574017524719238,
+    "rectangle width": 15.901442527770996,
+    "travel distance": 16.0146427154541,
+    "original length": 15.870050430297852,
+    "square prism height": 15.703526496887207,
+    "closed pipe length": 15.05451488494873,
+    "rectangle perimeter": 15.189689636230469,
+    "rectangle length": 15.09410572052002,
+    "stopping distance": 13.33954906463623,
+    "open tank base edge": 14.975013732910156,
+    "square prism base edge": 13.183280944824219,
+    "stretched length": 13.07761001586914
+   },
+   {
+    "stretched length": 15.61474895477295,
+    "square prism base edge": 15.945237159729004,
+    "open tank base edge": 16.056135177612305,
+    "stopping distance": 15.899568557739258,
+    "rectangle length": 15.72889518737793,
+    "rectangle perimeter": 15.011765480041504,
+    "closed pipe length": 15.230000495910645,
+    "square prism height": 14.897615432739258,
+    "original length": 13.269229888916016,
+    "travel distance": 14.961886405944824,
+    "rectangle width": 13.174715042114258,
+    "open tank height": 12.655352592468262
+   }
+  ],
+  "final span": [
+   {
+    "rectangle length": 15.441461563110352,
+    "stopping distance": 15.749555587768555,
+    "rectangle width": 15.836200714111328,
+    "closed pipe length": 15.766719818115234,
+    "square prism height": 15.530282020568848,
+    "rectangle perimeter": 15.011685371398926,
+    "open tank height": 15.163179397583008,
+    "open tank base edge": 14.893077850341797,
+    "original length": 13.46027946472168,
+    "stretched length": 15.034830093383789,
+    "square prism base edge": 13.694122314453125,
+    "travel distance": 13.147384643554688
+   },
+   {
+    "travel distance": 15.568378448486328,
+    "square prism base edge": 15.887260437011719,
+    "stretched length": 16.008424758911133,
+    "original length": 15.87942123413086,
+    "open tank base edge": 15.689553260803223,
+    "open tank height": 15.087173461914062,
+    "rectangle perimeter": 15.285652160644531,
+    "square prism height": 15.15650749206543,
+    "closed pipe length": 13.487747192382812,
+    "rectangle width": 14.963190078735352,
+    "stopping distance": 13.11139965057373,
+    "rectangle length": 12.831964492797852
+   }
+  ],
+  "footprint edge": [
+   {
+    "closed pipe length": 15.458959579467773,
+    "square prism height": 15.822199821472168,
+    "rectangle width": 15.93750286102295,
+    "stopping distance": 15.767909049987793,
+    "rectangle perimeter": 15.582186698913574,
+    "open tank height": 15.109651565551758,
+    "square prism base edge": 15.238417625427246,
+    "travel distance": 14.958831787109375,
+    "original length": 12.982099533081055,
+    "rectangle length": 14.802228927612305,
+    "open tank base edge": 13.143824577331543,
+    "stretched length": 12.715804100036621
+   },
+   {
+    "stretched length": 15.556978225708008,
+    "open tank base edge": 15.87559700012207,
+    "rectangle length": 15.99406623840332,
+    "original length": 15.790695190429688,
+    "travel distance": 15.539833068847656,
+    "square prism base edge": 14.989180564880371,
+    "open tank height": 15.071651458740234,
+    "rectangle perimeter": 14.78962516784668,
+    "stopping distance": 13.101167678833008,
+    "rectangle width": 14.766615867614746,
+    "square prism height": 13.067211151123047,
+    "closed pipe length": 12.838889122009277
+   }
+  ],
+  "height of each wall": [
+   {
+    "stopping distance": 15.482919692993164,
+    "square prism height": 15.876399993896484,
+    "square prism base edge": 15.969751358032227,
+    "rectangle width": 15.867101669311523,
+    "rectangle length": 15.598362922668457,
+    "closed pipe length": 14.96996021270752,
+    "open tank base edge": 15.149333953857422,
+    "stretched length": 14.960428237915039,
+    "original length": 13.393707275390625,
+    "rectangle perimeter": 15.061248779296875,
+    "open tank height": 13.426430702209473,
+    "travel distance": 12.88975715637207
+   },
+   {
+    "travel distance": 15.624335289001465,
+    "open tank height": 15.957462310791016,
+    "rectangle perimeter": 16.059843063354492,
+    "original length": 15.929706573486328,
+    "stretched length": 15.673385620117188,
+    "open tank base edge": 15.068931579589844,
+    "closed pipe length": 15.237763404846191,
+    "rectangle length": 14.846954345703125,
+    "rectangle width": 13.107583045959473,
+    "square prism base edge": 15.087830543518066,
+    "square prism height": 13.088762283325195,
+    "stopping distance": 13.007111549377441
+   }
+  ],
+  "height of the solid": [
+   {
+    "open tank height": 15.704339027404785,
+    "rectangle width": 15.976813316345215,
+    "stopping distance": 16.131855010986328,
+    "travel distance": 15.984280586242676,
+    "square prism height": 15.856162071228027,
+    "open tank base edge": 15.082015991210938,
+    "original length": 15.258700370788574,
+    "rectangle length": 14.851211547851562,
+    "stretched length": 13.218399047851562,
+    "closed pipe length": 15.085040092468262,
+    "rectangle perimeter": 13.412911415100098,
+    "square prism base edge": 12.939132690429688
+   },
+   {
+    "square prism base edge": 15.527737617492676,
+    "rectangle perimeter": 15.801351547241211,
+    "closed pipe length": 15.92612361907959,
+    "stretched length": 15.891972541809082,
+    "rectangle length": 15.767129898071289,
+    "original length": 15.249064445495605,
+    "open tank base edge": 15.276490211486816,
+    "square prism height": 15.191532135009766,
+    "travel distance": 13.547767639160156,
+    "stopping distance": 14.987112998962402,
+    "rectangle width": 13.6171293258667,
+    "open tank height": 12.94231128692627
+   }
+  ],
+  "horizontal span": [
+   {
+    "square prism base edge": 15.528326034545898,
+    "stopping distance": 15.749271392822266,
+    "open tank height": 15.833269119262695,
+    "stretched length": 15.805964469909668,
+    "rectangle width": 15.599260330200195,
+    "closed pipe length": 14.943828582763672,
+    "rectangle length": 15.094160079956055,
+    "square prism height": 14.91571044921875,
+    "open tank base edge": 13.296759605407715,
+    "original length": 14.9299898147583,
+    "rectangle perimeter": 13.232776641845703,
+    "travel distance": 12.813791275024414
+   },
+   {
+    "travel distance": 15.637039184570312,
+    "rectangle perimeter": 15.87576961517334,
+    "original length": 16.034286499023438,
+    "open tank base edge": 15.865105628967285,
+    "square prism height": 15.628183364868164,
+    "rectangle length": 14.750697135925293,
+    "closed pipe length": 14.983932495117188,
+    "rectangle width": 14.750201225280762,
+    "stretched length": 12.974529266357422,
+    "open tank height": 14.812707901000977,
+    "stopping distance": 13.008210182189941,
+    "square prism base edge": 12.732950210571289
+   }
+  ],
+  "initial span": [
+   {
+    "rectangle width": 15.621466636657715,
+    "rectangle perimeter": 15.936391830444336,
+    "square prism base edge": 16.08619499206543,
+    "open tank base edge": 15.885388374328613,
+    "original length": 15.714713096618652,
+    "travel distance": 14.907222747802734,
+    "rectangle length": 15.225213050842285,
+    "stretched length": 14.91240119934082,
+    "stopping distance": 13.267434120178223,
+    "square prism height": 15.024259567260742,
+    "closed pipe length": 13.394061088562012,
+    "open tank height": 12.655577659606934
+   },
+   {
+    "open tank height": 15.650793075561523,
+    "closed pipe length": 15.934957504272461,
+    "square prism height": 16.081953048706055,
+    "stopping distance": 15.913652420043945,
+    "stretched length": 15.661775588989258,
+    "rectangle length": 15.171106338500977,
+    "travel distance": 15.260456085205078,
+    "original length": 14.907729148864746,
+    "open tank base edge": 13.390440940856934,
+    "square prism base edge": 15.05987548828125,
+    "rectangle perimeter": 13.463598251342773,
+    "rectangle width": 13.067228317260742
+   }
+  ],
+  "journey length": [
+   {
+    "original length": 15.709195137023926,
+    "travel distance": 16.017452239990234,
+    "rectangle perimeter": 16.172061920166016,
+    "square prism base edge": 15.964566230773926,
+    "rectangle length": 15.797962188720703,
+    "stopping distance": 15.005321502685547,
+    "square prism height": 15.067460060119629,
+    "closed pipe length": 14.795886039733887,
+    "open tank height": 12.962613105773926,
+    "rectangle width": 14.900504112243652,
+    "open tank base edge": 12.818923950195312,
+    "stretched length": 12.895750999450684
+   },
+   {
+    "stretched length": 15.439519882202148,
+    "open tank base edge": 15.703920364379883,
+    "rectangle width": 15.774632453918457,
+    "open tank height": 15.725183486938477,
+    "closed pipe length": 15.505952835083008,
+    "square prism height": 15.01544189453125,
+    "stopping distance": 15.13107681274414,
+    "rectangle length": 14.881935119628906,
+    "square prism base edge": 13.274036407470703,
+    "rectangle perimeter": 15.3235502243042,
+    "travel distance": 13.801065444946289,
+    "original length": 13.1458740234375
+   }
+  ],
+  "length after pulling": [
+   {
+    "square prism height": 15.523605346679688,
+    "rectangle perimeter": 15.825087547302246,
+    "open tank base edge": 15.942183494567871,
+    "original length": 15.848084449768066,
+    "rectangle length": 15.67061996459961,
+    "closed pipe length": 15.003936767578125,
+    "stretched length": 15.086819648742676,
+    "rectangle width": 14.882769584655762,
+    "stopping distance": 13.3605318069458,
+    "square prism base edge": 15.100119590759277,
+    "open tank height": 13.4691162109375,
+    "travel distance": 13.162955284118652
+   },
+   {
+    "travel distance": 15.601028442382812,
+    "open tank height": 15.88966178894043,
+    "square prism base edge": 16.01984214782715,
+    "stopping distance": 15.810744285583496,
+    "rectangle width": 15.599420547485352,
+    "stretched length": 15.033210754394531,
+    "closed pipe length": 15.203632354736328,
+    "rectangle length": 14.8822021484375,
+    "original length": 13.239633560180664,
+    "open tank base edge": 14.958329200744629,
+    "rectangle perimeter": 13.493086814880371,
+    "square prism height": 13.102741241455078
+   }
+  ],
+  "length before pulling": [
+   {
+    "open tank height": 15.698338508605957,
+    "rectangle width": 15.911767959594727,
+    "travel distance": 16.048490524291992,
+    "original length": 15.92607593536377,
+    "stretched length": 15.670637130737305,
+    "open tank base edge": 15.125717163085938,
+    "stopping distance": 15.227940559387207,
+    "rectangle perimeter": 15.013416290283203,
+    "rectangle length": 13.63172435760498,
+    "square prism height": 15.345987319946289,
+    "closed pipe length": 13.480393409729004,
+    "square prism base edge": 12.973787307739258
+   },
+   {
+    "square prism base edge": 15.576464653015137,
+    "closed pipe length": 15.829204559326172,
+    "square prism height": 15.971508026123047,
+    "rectangle length": 15.794283866882324,
+    "rectangle perimeter": 15.561275482177734,
+    "stopping distance": 14.991045951843262,
+    "open tank base edge": 15.072257995605469,
+    "stretched length": 14.909459114074707,
+    "original length": 13.499736785888672,
+    "travel distance": 14.990920066833496,
+    "rectangle width": 13.214804649353027,
+    "open tank height": 12.744669914245605
+   }
+  ],
+  "length of the air column": [
+   {
+    "open tank height": 15.601611137390137,
+    "square prism base edge": 15.857012748718262,
+    "stopping distance": 15.986623764038086,
+    "rectangle width": 15.842072486877441,
+    "square prism height": 15.70907974243164,
+    "rectangle perimeter": 15.05177116394043,
+    "rectangle length": 15.181502342224121,
+    "original length": 14.838125228881836,
+    "travel distance": 13.102210998535156,
+    "stretched length": 14.855257987976074,
+    "open tank base edge": 13.55596923828125,
+    "closed pipe length": 13.03621768951416
+   },
+   {
+    "closed pipe length": 15.689590454101562,
+    "open tank base edge": 15.95607852935791,
+    "stretched length": 16.12523078918457,
+    "travel distance": 15.93172550201416,
+    "original length": 15.716361045837402,
+    "rectangle length": 15.083488464355469,
+    "rectangle perimeter": 15.170527458190918,
+    "square prism height": 15.01771068572998,
+    "rectangle width": 13.338573455810547,
+    "stopping distance": 15.191144943237305,
+    "square prism base edge": 13.572219848632812,
+    "open tank height": 13.255011558532715
+   }
+  ],
+  "length of the rectangle": [
+   {
+    "square prism base edge": 15.590474128723145,
+    "travel distance": 15.860480308532715,
+    "stretched length": 16.041227340698242,
+    "original length": 15.98157024383545,
+    "square prism height": 15.694424629211426,
+    "open tank height": 15.142783164978027,
+    "closed pipe length": 15.167951583862305,
+    "rectangle length": 15.110136032104492,
+    "stopping distance": 13.500301361083984,
+    "rectangle perimeter": 15.200392723083496,
+    "open tank base edge": 13.986618995666504,
+    "rectangle width": 13.37901496887207
+   },
+   {
+    "rectangle width": 15.750839233398438,
+    "open tank base edge": 16.05474853515625,
+    "rectangle perimeter": 16.261701583862305,
+    "stopping distance": 16.094974517822266,
+    "rectangle length": 15.870251655578613,
+    "closed pipe length": 15.06395435333252,
+    "open tank height": 15.238883018493652,
+    "square prism height": 14.771501541137695,
+    "original length": 13.354275703430176,
+    "stretched length": 14.86301326751709,
+    "travel distance": 13.529614448547363,
+    "square prism base edge": 13.0951509475708
+   }
+  ],
+  "length under load": [
+   {
+    "original length": 15.656474113464355,
+    "stopping distance": 15.909760475158691,
+    "square prism height": 16.12239646911621,
+    "travel distance": 15.922796249389648,
+    "rectangle width": 15.682896614074707,
+    "rectangle perimeter": 15.033951759338379,
+    "open tank height": 15.305861473083496,
+    "closed pipe length": 14.89148235321045,
+    "rectangle length": 13.429415702819824,
+    "stretched length": 15.158821105957031,
+    "open tank base edge": 13.63459300994873,
+    "square prism base edge": 12.920655250549316
+   },
+   {
+    "square prism base edge": 15.573938369750977,
+    "open tank base edge": 15.807045936584473,
+    "stretched length": 15.860502243041992,
+    "rectangle length": 15.815924644470215,
+    "closed pipe length": 15.59286880493164,
+    "open tank height": 15.052781105041504,
+    "rectangle perimeter": 15.161304473876953,
+    "rectangle width": 14.94984245300293,
+    "travel distance": 13.57696533203125,
+    "square prism height": 15.202106475830078,
+    "stopping distance": 13.590161323547363,
+    "original length": 13.202033996582031
+   }
+  ],
+  "long edge": [
+   {
+    "rectangle perimeter": 15.676527976989746,
+    "travel distance": 15.964210510253906,
+    "open tank base edge": 16.20456314086914,
+    "rectangle length": 15.919178009033203,
+    "stopping distance": 15.690299034118652,
+    "square prism base edge": 14.872145652770996,
+    "square prism height": 15.046380043029785,
+    "open tank height": 14.665902137756348,
+    "original length": 13.099595069885254,
+    "closed pipe length": 14.7998628616333,
+    "stretched length": 12.990385055541992,
+    "rectangle width": 12.843209266662598
+   },
+   {
+    "rectangle width": 15.578415870666504,
+    "stretched length": 15.899123191833496,
+    "closed pipe length": 16.038330078125,
+    "original length": 15.866857528686523,
+    "open tank height": 15.655667304992676,
+    "square prism height": 15.109930038452148,
+    "square prism base edge": 15.226019859313965,
+    "stopping distance": 14.973896980285645,
+    "rectangle length": 13.227595329284668,
+    "open tank base edge": 14.94701099395752,
+    "travel distance": 13.380634307861328,
+    "rectangle perimeter": 12.85319709777832
+   }
+  ],
+  "long side": [
+   {
+    "rectangle width": 15.66690444946289,
+    "open tank base edge": 15.934626579284668,
+    "rectangle length": 16.117124557495117,
+    "stretched length": 15.905025482177734,
+    "square prism height": 15.72728443145752,
+    "square prism base edge": 14.963082313537598,
+    "rectangle perimeter": 15.222390174865723,
+    "stopping distance": 14.955849647521973,
+    "open tank height": 13.155694007873535,
+    "travel distance": 14.862083435058594,
+    "original length": 13.13945484161377,
+    "closed pipe length": 12.756349563598633
+   },
+   {
+    "closed pipe length": 15.607467651367188,
+    "original length": 15.8917236328125,
+    "travel distance": 16.016481399536133,
+    "open tank height": 15.894327163696289,
+    "stopping distance": 15.690332412719727,
+    "rectangle perimeter": 15.146878242492676,
+    "square prism base edge": 15.322881698608398,
+    "square prism height": 15.073734283447266,
+    "stretched length": 13.614063262939453,
+    "rectangle length": 15.147294998168945,
+    "open tank base edge": 13.488057136535645,
+    "rectangle width": 13.066210746765137
+   }
+  ],
+  "outline length": [
+   {
+    "stopping distance": 15.536367416381836,
+    "closed pipe length": 15.83203125,
+    "square prism height": 15.970973014831543,
+    "stretched length": 15.823121070861816,
+    "original length": 15.580869674682617,
+    "rectangle width": 14.901305198669434,
+    "square prism base edge": 15.08586311340332,
+    "rectangle perimeter": 14.84256362915039,
+    "rectangle length": 13.329057693481445,
+    "open tank height": 15.021862030029297,
+    "open tank base edge": 12.844283103942871,
+    "travel distance": 12.902698516845703
+   },
+   {
+    "travel distance": 15.534937858581543,
+    "open tank base edge": 15.798803329467773,
+    "open tank height": 15.905930519104004,
+    "rectangle length": 15.795928955078125,
+    "rectangle perimeter": 15.536900520324707,
+    "square prism base edge": 14.985004425048828,
+    "rectangle width": 15.103067398071289,
+    "original length": 14.868881225585938,
+    "stretched length": 13.346222877502441,
+    "square prism height": 15.180908203125,
+    "closed pipe length": 13.674324035644531,
+    "stopping distance": 13.073862075805664
+   }
+  ],
+  "path covered": [
+   {
+    "stopping distance": 15.527341842651367,
+    "open tank base edge": 15.870085716247559,
+    "closed pipe length": 15.911975860595703,
+    "rectangle width": 15.80756950378418,
+    "original length": 15.574198722839355,
+    "stretched length": 15.04473876953125,
+    "open tank height": 15.20167064666748,
+    "square prism base edge": 14.939227104187012,
+    "travel distance": 13.51442813873291,
+    "rectangle length": 15.100234985351562,
+    "rectangle perimeter": 13.403604507446289,
+    "square prism height": 13.295491218566895
+   },
+   {
+    "square prism height": 15.605473518371582,
+    "rectangle perimeter": 15.898050308227539,
+    "rectangle length": 15.963220596313477,
+    "travel distance": 15.858414649963379,
+    "square prism base edge": 15.695565223693848,
+    "open tank height": 14.948198318481445,
+    "stretched length": 15.127756118774414,
+    "original length": 14.895186424255371,
+    "rectangle width": 13.241559982299805,
+    "closed pipe length": 14.894750595092773,
+    "open tank base edge": 13.146595001220703,
+    "stopping distance": 12.941798210144043
+   }
+  ],
+  "pipe span": [
+   {
+    "open tank base edge": 15.482556343078613,
+    "stretched length": 15.791556358337402,
+    "square prism base edge": 15.804677963256836,
+    "open tank height": 15.770124435424805,
+    "travel distance": 15.588211059570312,
+    "stopping distance": 15.08523941040039,
+    "rectangle perimeter": 15.24772834777832,
+    "closed pipe length": 15.262125015258789,
+    "square prism height": 13.599905967712402,
+    "original length": 15.325263023376465,
+    "rectangle length": 13.359461784362793,
+    "rectangle width": 12.867792129516602
+   },
+   {
+    "rectangle width": 15.415687561035156,
+    "rectangle length": 15.700654029846191,
+    "original length": 15.791285514831543,
+    "square prism height": 15.696422576904297,
+    "closed pipe length": 15.722817420959473,
+    "rectangle perimeter": 15.069306373596191,
+    "stopping distance": 15.129096031188965,
+    "travel distance": 14.902833938598633,
+    "open tank height": 13.279483795166016,
+    "square prism base edge": 14.999112129211426,
+    "stretched length": 13.442848205566406,
+    "open tank base edge": 12.895833015441895
+   }
+  ],
+  "prism bottom side": [
+   {
+    "closed pipe length": 15.567895889282227,
+    "stretched length": 15.826071739196777,
+    "original length": 15.950886726379395,
+    "open tank height": 15.790552139282227,
+    "travel distance": 15.52978515625,
+    "rectangle width": 15.111124038696289,
+    "open tank base edge": 15.198119163513184,
+    "rectangle length": 14.959023475646973,
+    "square prism base edge": 13.573911666870117,
+    "square prism height": 15.11911678314209,
+    "rectangle perimeter": 13.483041763305664,
+    "stopping distance": 12.946301460266113
+   },
+   {
+    "stopping distance": 15.610005378723145,
+    "rectangle perimeter": 15.911781311035156,
+    "square prism height": 16.16887664794922,
+    "square prism base edge": 15.856245040893555,
+    "rectangle length": 15.635929107666016,
+    "open tank base edge": 14.87569522857666,
+    "rectangle width": 15.026921272277832,
+    "travel distance": 14.663273811340332,
+    "open tank height": 12.932760238647461,
+    "original length": 14.677820205688477,
+    "stretched length": 12.841482162475586,
+    "closed pipe length": 12.67028522491455
+   }
+  ],
+  "prism depth": [
+   {
+    "square prism base edge": 15.645562171936035,
+    "open tank height": 15.791954040527344,
+    "open tank base edge": 15.916473388671875,
+    "square prism height": 15.730193138122559,
+    "rectangle width": 15.526230812072754,
+    "travel distance": 14.717082977294922,
+    "original length": 14.97502326965332,
+    "stopping distance": 14.54269027709961,
+    "rectangle length": 13.151337623596191,
+    "rectangle perimeter": 14.778854370117188,
+    "stretched length": 13.350188255310059,
+    "closed pipe length": 12.802080154418945
+   },
+   {
+    "closed pipe length": 15.701891899108887,
+    "stretched length": 15.92993450164795,
+    "rectangle perimeter": 16.089683532714844,
+    "rectangle length": 15.882253646850586,
+    "stopping distance": 15.682276725769043,
+    "original length": 15.044536590576172,
+    "travel distance": 15.063643455505371,
+    "rectangle width": 14.849346160888672,
+    "square prism height": 13.588510513305664,
+    "open tank base edge": 15.128212928771973,
+    "open tank height": 13.050387382507324,
+    "square prism base edge": 12.89155101776123
+   }
+  ],
+  "prism width": [
+   {
+    "open tank base edge": 15.553499221801758,
+    "original length": 15.74899959564209,
+    "stopping distance": 15.862675666809082,
+    "square prism base edge": 15.790876388549805,
+    "stretched length": 15.542213439941406,
+    "square prism height": 14.99431037902832,
+    "rectangle length": 15.159019470214844,
+    "open tank height": 14.860081672668457,
+    "rectangle perimeter": 13.446433067321777,
+    "rectangle width": 15.347951889038086,
+    "closed pipe length": 13.873717308044434,
+    "travel distance": 12.97053337097168
+   },
+   {
+    "travel distance": 15.673869132995605,
+    "closed pipe length": 15.916340827941895,
+    "rectangle width": 16.14264488220215,
+    "rectangle perimeter": 15.8736572265625,
+    "open tank height": 15.703229904174805,
+    "rectangle length": 15.145492553710938,
+    "square prism height": 15.30268669128418,
+    "stretched length": 14.918204307556152,
+    "square prism base edge": 13.426819801330566,
+    "stopping distance": 15.273039817810059,
+    "original length": 13.286205291748047,
+    "open tank base edge": 12.829877853393555
+   }
+  ],
+  "resonator length": [
+   {
+    "rectangle perimeter": 15.536812782287598,
+    "square prism height": 15.777750015258789,
+    "open tank height": 15.883445739746094,
+    "travel distance": 15.775344848632812,
+    "square prism base edge": 15.664121627807617,
+    "closed pipe length": 15.03445053100586,
+    "open tank base edge": 15.004610061645508,
+    "stopping distance": 14.84334659576416,
+    "rectangle length": 13.302515029907227,
+    "rectangle width": 14.937352180480957,
+    "original length": 13.297103881835938,
+    "stretched length": 12.976511001586914
+   },
+   {
+    "stretched length": 15.658352851867676,
+    "original length": 15.915312767028809,
+    "rectangle width": 16.064979553222656,
+    "rectangle length": 15.882265090942383,
+    "stopping distance": 15.691133499145508,
+    "open tank base edge": 15.141690254211426,
+    "closed pipe length": 15.186637878417969,
+    "square prism base edge": 14.89443302154541,
+    "travel distance": 13.38618278503418,
+    "open tank height": 14.900541305541992,
+    "square prism height": 13.189467430114746,
+    "rectangle perimeter": 12.974156379699707
+   }
+  ],
+  "rest length": [
+   {
+    "stretched length": 15.618345260620117,
+    "rectangle perimeter": 15.844703674316406,
+    "square prism base edge": 15.926959037780762,
+    "rectangle width": 15.838177680969238,
+    "closed pipe length": 15.655999183654785,
+    "open tank base edge": 15.025146484375,
+    "rectangle length": 15.102027893066406,
+    "square prism height": 14.78311538696289,
+    "open tank height": 13.159515380859375,
+    "stopping distance": 14.910761833190918,
+    "travel distance": 13.28877067565918,
+    "original length": 13.043654441833496
+   },
+   {
+    "original length": 15.589512825012207,
+    "travel distance": 15.818785667419434,
+    "stopping distance": 15.933733940124512,
+    "open tank height": 15.805575370788574,
+    "square prism height": 15.531686782836914,
+    "rectangle length": 14.988009452819824,
+    "open tank base edge": 15.033895492553711,
+    "closed pipe length": 14.829474449157715,
+    "rectangle width": 13.223638534545898,
+    "square prism base edge": 14.886879920959473,
+    "rectangle perimeter": 13.429781913757324,
+    "stretched length": 13.202445030212402
+   }
+  ],
+  "road used to stop": [
+   {
+    "travel distance": 15.501707077026367,
+    "square prism base edge": 15.809999465942383,
+    "open tank base edge": 15.867568016052246,
+    "original length": 15.776697158813477,
+    "rectangle perimeter": 15.57568645477295,
+    "stopping distance": 15.23476505279541,
+    "rectangle length": 15.186192512512207,
+    "square prism height": 14.84182357788086,
+    "closed pipe length": 13.28571891784668,
+    "stretched length": 14.964771270751953,
+    "open tank height": 13.52823543548584,
+    "rectangle width": 12.733829498291016
+   },
+   {
+    "rectangle width": 15.53638744354248,
+    "open tank height": 15.849681854248047,
+    "stretched length": 15.930394172668457,
+    "closed pipe length": 15.850857734680176,
+    "square prism height": 15.636049270629883,
+    "rectangle length": 15.069952964782715,
+    "stopping distance": 15.215357780456543,
+    "rectangle perimeter": 14.955534934997559,
+    "original length": 13.483743667602539,
+    "open tank base edge": 15.211773872375488,
+    "square prism base edge": 13.228804588317871,
+    "travel distance": 12.910307884216309
+   }
+  ],
+  "route length": [
+   {
+    "closed pipe length": 15.632027626037598,
+    "square prism base edge": 15.84835147857666,
+    "rectangle perimeter": 16.046199798583984,
+    "original length": 15.910961151123047,
+    "rectangle length": 15.691658020019531,
+    "open tank base edge": 14.994203567504883,
+    "stopping distance": 15.16114330291748,
+    "travel distance": 14.880406379699707,
+    "open tank height": 13.160314559936523,
+    "rectangle width": 14.989848136901855,
+    "stretched length": 13.434983253479004,
+    "square prism height": 13.079129219055176
+   },
+   {
+    "square prism height": 15.489936828613281,
+    "stretched length": 15.744269371032715,
+    "rectangle width": 15.822876930236816,
+    "open tank height": 15.79362678527832,
+    "travel distance": 15.576509475708008,
+    "stopping distance": 15.035654067993164,
+    "open tank base edge": 15.170308113098145,
+    "rectangle length": 15.138803482055664,
+    "original length": 13.458828926086426,
+    "rectangle perimeter": 15.21312427520752,
+    "square prism base edge": 13.810253143310547,
+    "closed pipe length": 13.295757293701172
+   }
+  ],
+  "short edge": [
+   {
+    "stopping distance": 15.527571678161621,
+    "square prism height": 15.803608894348145,
+    "square prism base edge": 15.95153522491455,
+    "rectangle width": 15.750134468078613,
+    "open tank height": 15.542801856994629,
+    "open tank base edge": 14.924447059631348,
+    "stretched length": 15.152037620544434,
+    "travel distance": 14.754985809326172,
+    "rectangle length": 12.996536254882812,
+    "rectangle perimeter": 14.644587516784668,
+    "original length": 13.380434036254883,
+    "closed pipe length": 12.658242225646973
+   },
+   {
+    "closed pipe length": 15.629783630371094,
+    "original length": 15.882713317871094,
+    "rectangle perimeter": 15.929266929626465,
+    "rectangle length": 15.887578964233398,
+    "travel distance": 15.648364067077637,
+    "stretched length": 14.993058204650879,
+    "open tank base edge": 15.210365295410156,
+    "open tank height": 14.835294723510742,
+    "rectangle width": 13.499073028564453,
+    "square prism base edge": 15.163643836975098,
+    "square prism height": 13.355449676513672,
+    "stopping distance": 13.322155952453613
+   }
+  ],
+  "solid height": [
+   {
+    "square prism base edge": 15.661138534545898,
+    "travel distance": 15.932232856750488,
+    "square prism height": 16.207645416259766,
+    "rectangle width": 15.914567947387695,
+    "open tank height": 15.688380241394043,
+    "rectangle length": 14.89017105102539,
+    "original length": 15.113280296325684,
+    "rectangle perimeter": 14.608113288879395,
+    "stretched length": 13.1151704788208,
+    "open tank base edge": 14.835311889648438,
+    "stopping distance": 13.045795440673828,
+    "closed pipe length": 12.534696578979492
+   },
+   {
+    "closed pipe length": 15.646806716918945,
+    "stopping distance": 15.921269416809082,
+    "open tank base edge": 16.022945404052734,
+    "stretched length": 15.947543144226074,
+    "rectangle perimeter": 15.731307029724121,
+    "original length": 15.235932350158691,
+    "rectangle length": 15.301091194152832,
+    "open tank height": 15.095437049865723,
+    "rectangle width": 13.450157165527344,
+    "square prism height": 15.340478897094727,
+    "travel distance": 13.524883270263672,
+    "square prism base edge": 12.858977317810059
+   }
+  ],
+  "sum of the four sides": [
+   {
+    "square prism height": 15.526599884033203,
+    "travel distance": 15.85727596282959,
+    "open tank base edge": 16.03316879272461,
+    "rectangle length": 15.857428550720215,
+    "open tank height": 15.687581062316895,
+    "original length": 14.872598648071289,
+    "rectangle perimeter": 15.049062728881836,
+    "stopping distance": 14.732793807983398,
+    "closed pipe length": 13.082533836364746,
+    "stretched length": 14.731122016906738,
+    "rectangle width": 13.298177719116211,
+    "square prism base edge": 12.587574005126953
+   },
+   {
+    "square prism base edge": 15.514326095581055,
+    "rectangle width": 15.887174606323242,
+    "stretched length": 15.980676651000977,
+    "closed pipe length": 15.929978370666504,
+    "stopping distance": 15.814166069030762,
+    "rectangle perimeter": 15.190021514892578,
+    "original length": 15.212441444396973,
+    "open tank height": 14.815874099731445,
+    "rectangle length": 13.344252586364746,
+    "open tank base edge": 14.940498352050781,
+    "travel distance": 13.372437477111816,
+    "square prism height": 12.732071876525879
+   }
+  ],
+  "tank base side": [
+   {
+    "open tank base edge": 15.569622993469238,
+    "travel distance": 15.77559757232666,
+    "square prism base edge": 15.980793952941895,
+    "stretched length": 15.7390775680542,
+    "stopping distance": 15.46759033203125,
+    "open tank height": 14.816770553588867,
+    "original length": 15.115665435791016,
+    "closed pipe length": 14.721551895141602,
+    "rectangle length": 13.028952598571777,
+    "rectangle width": 14.823495864868164,
+    "square prism height": 13.433475494384766,
+    "rectangle perimeter": 12.993010520935059
+   },
+   {
+    "rectangle perimeter": 15.470170021057129,
+    "square prism height": 15.729268074035645,
+    "rectangle width": 15.834181785583496,
+    "rectangle length": 15.750703811645508,
+    "closed pipe length": 15.554930686950684,
+    "original length": 14.872962951660156,
+    "open tank height": 15.091854095458984,
+    "stopping distance": 14.845741271972656,
+    "stretched length": 13.178577423095703,
+    "square prism base edge": 15.298530578613281,
+    "travel distance": 13.539007186889648,
+    "open tank base edge": 12.740701675415039
+   }
+  ],
+  "tank depth": [
+   {
+    "original length": 15.45994758605957,
+    "travel distance": 15.734819412231445,
+    "rectangle width": 15.85035228729248,
+    "closed pipe length": 15.77367877960205,
+    "rectangle perimeter": 15.530688285827637,
+    "stopping distance": 15.084599494934082,
+    "open tank base edge": 15.168489456176758,
+    "stretched length": 14.98452091217041,
+    "square prism base edge": 13.409581184387207,
+    "rectangle length": 15.171873092651367,
+    "square prism height": 13.2815580368042,
+    "open tank height": 13.067112922668457
+   },
+   {
+    "open tank height": 15.637608528137207,
+    "square prism height": 15.848797798156738,
+    "rectangle length": 15.993060111999512,
+    "square prism base edge": 15.833704948425293,
+    "stretched length": 15.64264965057373,
+    "open tank base edge": 14.948529243469238,
+    "stopping distance": 15.180952072143555,
+    "rectangle perimeter": 14.790006637573242,
+    "closed pipe length": 13.207939147949219,
+    "rectangle width": 14.83447551727295,
+    "travel distance": 13.06293773651123,
+    "original length": 12.724164962768555
+   }
+  ],
+  "tank floor side": [
+   {
+    "travel distance": 15.501609802246094,
+    "open tank base edge": 15.79709529876709,
+    "closed pipe length": 15.927403450012207,
+    "original length": 15.719858169555664,
+    "stopping distance": 15.465485572814941,
+    "rectangle perimeter": 14.836587905883789,
+    "square prism height": 15.105181694030762,
+    "rectangle length": 14.775164604187012,
+    "stretched length": 13.075135231018066,
+    "square prism base edge": 15.003938674926758,
+    "rectangle width": 13.28643798828125,
+    "open tank height": 12.507545471191406
+   },
+   {
+    "open tank height": 15.548333168029785,
+    "rectangle width": 15.797967910766602,
+    "square prism base edge": 16.018579483032227,
+    "stretched length": 15.79053783416748,
+    "rectangle length": 15.622061729431152,
+    "square prism height": 14.96931266784668,
+    "rectangle perimeter": 15.047269821166992,
+    "stopping distance": 14.837952613830566,
+    "original length": 13.116172790527344,
+    "closed pipe length": 14.873372077941895,
+    "open tank base edge": 13.329912185668945,
+    "travel distance": 12.791523933410645
+   }
+  ],
+  "tank wall height": [
+   {
+    "square prism height": 15.469670295715332,
+    "open tank base edge": 15.6911039352417,
+    "square prism base edge": 15.806431770324707,
+    "original length": 15.666574478149414,
+    "rectangle width": 15.471617698669434,
+    "open tank height": 14.864923477172852,
+    "closed pipe length": 15.08272933959961,
+    "stopping distance": 14.637357711791992,
+    "rectangle perimeter": 13.060355186462402,
+    "rectangle length": 14.895634651184082,
+    "travel distance": 13.16450023651123,
+    "stretched length": 12.51421070098877
+   },
+   {
+    "stretched length": 15.438789367675781,
+    "travel distance": 15.730558395385742,
+    "rectangle length": 15.903194427490234,
+    "rectangle perimeter": 15.777395248413086,
+    "stopping distance": 15.624601364135742,
+    "closed pipe length": 14.983297348022461,
+    "open tank height": 15.177435874938965,
+    "rectangle width": 14.890055656433105,
+    "original length": 13.150721549987793,
+    "square prism base edge": 14.988112449645996,
+    "open tank base edge": 13.295174598693848,
+    "square prism height": 12.984354972839355
+   }
+  ],
+  "tank width": [
+   {
+    "square prism base edge": 15.647061347961426,
+    "travel distance": 15.807085037231445,
+    "rectangle length": 15.961213111877441,
+    "open tank height": 15.841521263122559,
+    "rectangle perimeter": 15.681035995483398,
+    "square prism height": 15.14233684539795,
+    "rectangle width": 15.122621536254883,
+    "original length": 14.748245239257812,
+    "stretched length": 13.008024215698242,
+    "stopping distance": 14.892971992492676,
+    "closed pipe length": 13.42658519744873,
+    "open tank base edge": 12.812960624694824
+   },
+   {
+    "open tank base edge": 15.681482315063477,
+    "closed pipe length": 15.889123916625977,
+    "stopping distance": 15.993351936340332,
+    "stretched length": 15.914802551269531,
+    "original length": 15.664048194885254,
+    "rectangle width": 15.124211311340332,
+    "square prism height": 15.207428932189941,
+    "rectangle perimeter": 14.981511116027832,
+    "open tank height": 13.517596244812012,
+    "rectangle length": 15.17383861541748,
+    "travel distance": 13.473342895507812,
+    "square prism base edge": 13.003252029418945
+   }
+  ],
+  "total border": [
+   {
+    "closed pipe length": 15.596089363098145,
+    "stretched length": 15.876104354858398,
+    "original length": 16.00646209716797,
+    "travel distance": 15.876174926757812,
+    "open tank base edge": 15.661824226379395,
+    "open tank height": 15.036809921264648,
+    "rectangle perimeter": 15.235515594482422,
+    "rectangle width": 14.909750938415527,
+    "square prism base edge": 13.569153785705566,
+    "stopping distance": 15.205689430236816,
+    "square prism height": 13.231289863586426,
+    "rectangle length": 13.104557037353516
+   },
+   {
+    "rectangle length": 15.398673057556152,
+    "square prism height": 15.720174789428711,
+    "stopping distance": 15.87556266784668,
+    "square prism base edge": 15.71853256225586,
+    "rectangle width": 15.54379653930664,
+    "rectangle perimeter": 14.802825927734375,
+    "open tank height": 15.137402534484863,
+    "open tank base edge": 14.768985748291016,
+    "travel distance": 13.32396411895752,
+    "original length": 14.769285202026367,
+    "stretched length": 12.992876052856445,
+    "closed pipe length": 12.927643775939941
+   }
+  ],
+  "tube length": [
+   {
+    "rectangle perimeter": 15.610783576965332,
+    "rectangle width": 15.815861701965332,
+    "open tank height": 15.920079231262207,
+    "rectangle length": 15.888734817504883,
+    "square prism base edge": 15.72060489654541,
+    "stopping distance": 15.016533851623535,
+    "square prism height": 15.081055641174316,
+    "stretched length": 14.911951065063477,
+    "travel distance": 13.317876815795898,
+    "closed pipe length": 14.92275333404541,
+    "open tank base edge": 13.293813705444336,
+    "original length": 13.3048095703125
+   },
+   {
+    "original length": 15.57326889038086,
+    "open tank base edge": 15.887847900390625,
+    "closed pipe length": 16.03653907775879,
+    "travel distance": 15.86925220489502,
+    "stretched length": 15.624256134033203,
+    "square prism height": 15.098220825195312,
+    "stopping distance": 15.167774200439453,
+    "square prism base edge": 14.942000389099121,
+    "rectangle length": 13.50390911102295,
+    "open tank height": 15.03302001953125,
+    "rectangle width": 13.2122220993042,
+    "rectangle perimeter": 12.996747016906738
+   }
+  ],
+  "unloaded length": [
+   {
+    "open tank height": 15.512216567993164,
+    "closed pipe length": 15.744693756103516,
+    "open tank base edge": 15.794522285461426,
+    "square prism base edge": 15.73941421508789,
+    "original length": 15.532525062561035,
+    "rectangle width": 14.95058822631836,
+    "stopping distance": 15.111183166503906,
+    "rectangle perimeter": 14.878369331359863,
+    "rectangle length": 13.524367332458496,
+    "square prism height": 15.17543888092041,
+    "stretched length": 13.612268447875977,
+    "travel distance": 13.1257905960083
+   },
+   {
+    "travel distance": 15.731151580810547,
+    "stretched length": 15.957097053527832,
+    "square prism height": 16.15130615234375,
+    "rectangle length": 15.90568733215332,
+    "rectangle perimeter": 15.663385391235352,
+    "stopping distance": 15.086484909057617,
+    "rectangle width": 15.05883502960205,
+    "original length": 14.81081485748291,
+    "square prism base edge": 13.306553840637207,
+    "open tank base edge": 15.054695129394531,
+    "closed pipe length": 13.086828231811523,
+    "open tank height": 12.698892593383789
+   }
+  ],
+  "vertical size of the prism": [
+   {
+    "stretched length": 15.619379043579102,
+    "closed pipe length": 15.836919784545898,
+    "original length": 16.01128387451172,
+    "rectangle perimeter": 15.900344848632812,
+    "rectangle width": 15.712376594543457,
+    "square prism base edge": 15.068635940551758,
+    "square prism height": 15.020336151123047,
+    "open tank height": 14.706090927124023,
+    "open tank base edge": 13.032540321350098,
+    "stopping distance": 14.875041007995605,
+    "travel distance": 13.073185920715332,
+    "rectangle length": 12.878018379211426
+   },
+   {
+    "rectangle length": 15.396039009094238,
+    "travel distance": 15.67877197265625,
+    "stopping distance": 15.870622634887695,
+    "open tank base edge": 15.718541145324707,
+    "open tank height": 15.553911209106445,
+    "square prism height": 15.047643661499023,
+    "square prism base edge": 14.975595474243164,
+    "rectangle width": 14.727853775024414,
+    "rectangle perimeter": 13.007185935974121,
+    "original length": 14.804572105407715,
+    "closed pipe length": 12.965924263000488,
+    "stretched length": 12.316024780273438
+   }
+  ],
+  "vertical span": [
+   {
+    "rectangle width": 15.4887113571167,
+    "open tank height": 15.784808158874512,
+    "square prism base edge": 15.936294555664062,
+    "original length": 15.770950317382812,
+    "rectangle length": 15.586609840393066,
+    "square prism height": 14.84782600402832,
+    "rectangle perimeter": 14.981900215148926,
+    "closed pipe length": 14.82235336303711,
+    "open tank base edge": 13.0420560836792,
+    "travel distance": 14.703394889831543,
+    "stopping distance": 12.752399444580078,
+    "stretched length": 12.785840034484863
+   },
+   {
+    "stretched length": 15.572819709777832,
+    "stopping distance": 15.882855415344238,
+    "travel distance": 16.02725601196289,
+    "open tank base edge": 15.903595924377441,
+    "closed pipe length": 15.631806373596191,
+    "rectangle perimeter": 14.925363540649414,
+    "square prism height": 15.103464126586914,
+    "rectangle length": 14.832460403442383,
+    "original length": 13.016936302185059,
+    "square prism base edge": 14.777115821838379,
+    "open tank height": 13.061358451843262,
+    "rectangle width": 12.693660736083984
+   }
+  ],
+  "vertical tank span": [
+   {
+    "rectangle perimeter": 15.511922836303711,
+    "square prism height": 15.817750930786133,
+    "stretched length": 15.947426795959473,
+    "travel distance": 15.820127487182617,
+    "closed pipe length": 15.618075370788574,
+    "square prism base edge": 14.853647232055664,
+    "stopping distance": 14.926318168640137,
+    "open tank height": 14.669380187988281,
+    "open tank base edge": 12.842423439025879,
+    "original length": 14.667730331420898,
+    "rectangle width": 12.65905475616455,
+    "rectangle length": 12.3614501953125
+   },
+   {
+    "rectangle length": 15.40261173248291,
+    "rectangle width": 15.645383834838867,
+    "original length": 15.790175437927246,
+    "open tank base edge": 15.702927589416504,
+    "open tank height": 15.47535228729248,
+    "stopping distance": 14.855741500854492,
+    "square prism base edge": 15.02685546875,
+    "closed pipe length": 14.828060150146484,
+    "travel distance": 13.0469388961792,
+    "stretched length": 14.714250564575195,
+    "square prism height": 13.520363807678223,
+    "rectangle perimeter": 12.989001274108887
+   }
+  ],
+  "width of the rectangle": [
+   {
+    "open tank height": 15.793041229248047,
+    "rectangle perimeter": 16.056398391723633,
+    "stopping distance": 16.22669792175293,
+    "square prism height": 16.03779411315918,
+    "rectangle width": 15.897500038146973,
+    "stretched length": 14.988288879394531,
+    "square prism base edge": 15.267745971679688,
+    "rectangle length": 14.902287483215332,
+    "travel distance": 13.16673469543457,
+    "closed pipe length": 14.659100532531738,
+    "original length": 12.970056533813477,
+    "open tank base edge": 12.799044609069824
+   },
+   {
+    "open tank base edge": 15.647768020629883,
+    "original length": 15.881250381469727,
+    "closed pipe length": 15.938522338867188,
+    "travel distance": 15.937261581420898,
+    "rectangle length": 15.75108528137207,
+    "square prism base edge": 15.151002883911133,
+    "stretched length": 15.253907203674316,
+    "rectangle width": 15.123101234436035,
+    "square prism height": 13.512149810791016,
+    "stopping distance": 15.292698860168457,
+    "rectangle perimeter": 13.659168243408203,
+    "open tank height": 13.43842601776123
+   }
+  ],
+  "acoustic velocity": [
+   {
+    "pursuer speed": 15.785150527954102,
+    "wave speed": 16.244287490844727,
+    "inbound speed": 16.285186767578125,
+    "object velocity": 15.884078979492188,
+    "leader speed": 15.542207717895508,
+    "round trip average speed": 15.115222930908203,
+    "closing speed": 15.226898193359375,
+    "braking initial speed": 14.902153015136719,
+    "trip speed": 13.24715805053711,
+    "outbound speed": 14.925345420837402
+   },
+   {
+    "outbound speed": 15.66019058227539,
+    "trip speed": 16.100587844848633,
+    "braking initial speed": 16.06271743774414,
+    "closing speed": 15.765702247619629,
+    "round trip average speed": 15.530304908752441,
+    "leader speed": 15.12063980102539,
+    "object velocity": 15.213759422302246,
+    "inbound speed": 14.974404335021973,
+    "wave speed": 13.3740873336792,
+    "pursuer speed": 15.187546730041504
+   }
+  ],
+  "approach speed": [
+   {
+    "wave speed": 15.588529586791992,
+    "object velocity": 16.00947380065918,
+    "round trip average speed": 16.1207332611084,
+    "trip speed": 15.705581665039062,
+    "outbound speed": 15.41855525970459,
+    "inbound speed": 14.77393913269043,
+    "pursuer speed": 14.994670867919922,
+    "braking initial speed": 14.558155059814453,
+    "closing speed": 13.024487495422363,
+    "leader speed": 14.98363971710205
+   },
+   {
+    "leader speed": 15.465688705444336,
+    "closing speed": 15.890301704406738,
+    "braking initial speed": 15.900167465209961,
+    "pursuer speed": 15.635018348693848,
+    "inbound speed": 15.409605026245117,
+    "outbound speed": 14.903712272644043,
+    "trip speed": 15.055120468139648,
+    "round trip average speed": 14.716029167175293,
+    "object velocity": 13.632015228271484,
+    "wave speed": 15.179778099060059
+   }
+  ],
+  "body speed": [
+   {
+    "pursuer speed": 15.603869438171387,
+    "leader speed": 16.021345138549805,
+    "outbound speed": 15.945043563842773,
+    "object velocity": 15.708600044250488,
+    "inbound speed": 15.484800338745117,
+    "trip speed": 15.092113494873047,
+    "braking initial speed": 15.21656322479248,
+    "wave speed": 14.907269477844238,
+    "closing speed": 13.451351165771484,
+    "round trip average speed": 15.086843490600586
+   },
+   {
+    "round trip average speed": 15.64039134979248,
+    "closing speed": 16.065444946289062,
+    "wave speed": 15.997828483581543,
+    "braking initial speed": 15.745894432067871,
+    "trip speed": 15.497516632080078,
+    "inbound speed": 14.96718692779541,
+    "object velocity": 15.127053260803223,
+    "outbound speed": 14.759481430053711,
+    "leader speed": 13.488523483276367,
+    "pursuer speed": 14.929631233215332
+   }
+  ],
+  "catch up rate": [
+   {
+    "closing speed": 15.48171615600586,
+    "object velocity": 15.884398460388184,
+    "leader speed": 15.935197830200195,
+    "inbound speed": 15.643778800964355,
+    "pursuer speed": 15.395554542541504,
+    "round trip average speed": 15.10995101928711,
+    "wave speed": 15.10981559753418,
+    "trip speed": 14.897849082946777,
+    "braking initial speed": 13.366851806640625,
+    "outbound speed": 14.892349243164062
+   },
+   {
+    "outbound speed": 15.485602378845215,
+    "braking initial speed": 15.808757781982422,
+    "trip speed": 15.839694023132324,
+    "wave speed": 15.60654067993164,
+    "round trip average speed": 15.376191139221191,
+    "pursuer speed": 15.009135246276855,
+    "inbound speed": 14.99722671508789,
+    "leader speed": 14.77281665802002,
+    "object velocity": 13.408587455749512,
+    "closing speed": 15.035120964050293
+   }
+  ],
+  "chaser velocity": [
+   {
+    "wave speed": 15.520672798156738,
+    "inbound speed": 15.957305908203125,
+    "leader speed": 15.947693824768066,
+    "round trip average speed": 15.679697036743164,
+    "trip speed": 15.480710983276367,
+    "object velocity": 15.05592155456543,
+    "pursuer speed": 15.121039390563965,
+    "outbound speed": 14.75236988067627,
+    "braking initial speed": 13.492176055908203,
+    "closing speed": 15.15368938446045
+   },
+   {
+    "closing speed": 15.56225299835205,
+    "braking initial speed": 16.04277992248535,
+    "outbound speed": 16.02979278564453,
+    "pursuer speed": 15.748149871826172,
+    "object velocity": 15.476510047912598,
+    "trip speed": 15.075104713439941,
+    "round trip average speed": 15.213051795959473,
+    "leader speed": 15.078243255615234,
+    "inbound speed": 13.372883796691895,
+    "wave speed": 15.207324981689453
+   }
+  ],
+  "distance per second": [
+   {
+    "wave speed": 15.707289695739746,
+    "object velocity": 16.140735626220703,
+    "outbound speed": 16.19010353088379,
+    "inbound speed": 15.8173246383667,
+    "pursuer speed": 15.536484718322754,
+    "closing speed": 14.954858779907227,
+    "round trip average speed": 15.130584716796875,
+    "braking initial speed": 14.941725730895996,
+    "leader speed": 13.192712783813477,
+    "trip speed": 14.87964916229248
+   },
+   {
+    "trip speed": 15.656025886535645,
+    "leader speed": 16.014698028564453,
+    "braking initial speed": 15.998702049255371,
+    "round trip average speed": 15.744953155517578,
+    "closing speed": 15.469225883483887,
+    "pursuer speed": 15.007616996765137,
+    "inbound speed": 14.979690551757812,
+    "outbound speed": 14.59584903717041,
+    "object velocity": 13.597081184387207,
+    "wave speed": 15.206376075744629
+   }
+  ],
+  "entry speed": [
+   {
+    "closing speed": 15.590056419372559,
+    "wave speed": 16.028453826904297,
+    "leader speed": 15.985556602478027,
+    "inbound speed": 15.759066581726074,
+    "round trip average speed": 15.47822093963623,
+    "trip speed": 15.204229354858398,
+    "outbound speed": 15.166913032531738,
+    "braking initial speed": 14.948140144348145,
+    "object velocity": 13.468181610107422,
+    "pursuer speed": 15.178191184997559
+   },
+   {
+    "pursuer speed": 15.62741756439209,
+    "object velocity": 16.055822372436523,
+    "braking initial speed": 16.027042388916016,
+    "outbound speed": 15.77267074584961,
+    "trip speed": 15.505906105041504,
+    "round trip average speed": 15.06050968170166,
+    "inbound speed": 15.22624683380127,
+    "leader speed": 14.891521453857422,
+    "wave speed": 13.283426284790039,
+    "closing speed": 15.130913734436035
+   }
+  ],
+  "equal leg average velocity": [
+   {
+    "object velocity": 15.713279724121094,
+    "wave speed": 16.139480590820312,
+    "outbound speed": 16.081331253051758,
+    "trip speed": 15.826265335083008,
+    "round trip average speed": 15.625343322753906,
+    "closing speed": 15.166298866271973,
+    "braking initial speed": 15.172375679016113,
+    "inbound speed": 14.932050704956055,
+    "pursuer speed": 13.316176414489746,
+    "leader speed": 14.85120677947998
+   },
+   {
+    "leader speed": 15.49397087097168,
+    "pursuer speed": 15.93930721282959,
+    "inbound speed": 15.897680282592773,
+    "braking initial speed": 15.69826889038086,
+    "closing speed": 15.51382064819336,
+    "round trip average speed": 15.202199935913086,
+    "trip speed": 15.19489574432373,
+    "outbound speed": 14.806564331054688,
+    "wave speed": 13.295443534851074,
+    "object velocity": 14.975943565368652
+   }
+  ],
+  "first leg speed": [
+   {
+    "object velocity": 15.802841186523438,
+    "outbound speed": 16.15734100341797,
+    "leader speed": 16.19571876525879,
+    "inbound speed": 15.784103393554688,
+    "braking initial speed": 15.556452751159668,
+    "wave speed": 14.956544876098633,
+    "pursuer speed": 15.137015342712402,
+    "trip speed": 14.66341781616211,
+    "closing speed": 13.186334609985352,
+    "round trip average speed": 14.99703598022461
+   },
+   {
+    "round trip average speed": 15.784218788146973,
+    "closing speed": 16.145444869995117,
+    "trip speed": 16.180856704711914,
+    "pursuer speed": 15.827535629272461,
+    "wave speed": 15.443257331848145,
+    "braking initial speed": 15.00362777709961,
+    "inbound speed": 15.121111869812012,
+    "leader speed": 14.74637222290039,
+    "outbound speed": 13.183394432067871,
+    "object velocity": 15.151747703552246
+   }
+  ],
+  "following vehicle speed": [
+   {
+    "closing speed": 15.604863166809082,
+    "trip speed": 16.09367561340332,
+    "wave speed": 16.02090835571289,
+    "braking initial speed": 15.71446704864502,
+    "inbound speed": 15.470842361450195,
+    "leader speed": 15.081305503845215,
+    "round trip average speed": 15.192705154418945,
+    "outbound speed": 14.917129516601562,
+    "object velocity": 13.550333976745605,
+    "pursuer speed": 15.19930648803711
+   },
+   {
+    "pursuer speed": 15.647211074829102,
+    "object velocity": 16.10963249206543,
+    "outbound speed": 15.994678497314453,
+    "round trip average speed": 15.754630088806152,
+    "leader speed": 15.486163139343262,
+    "inbound speed": 15.050847053527832,
+    "braking initial speed": 15.183450698852539,
+    "wave speed": 14.957131385803223,
+    "trip speed": 13.56816577911377,
+    "closing speed": 15.16347599029541
+   }
+  ],
+  "front vehicle velocity": [
+   {
+    "wave speed": 15.61786937713623,
+    "leader speed": 16.022233963012695,
+    "inbound speed": 15.968587875366211,
+    "pursuer speed": 15.718317985534668,
+    "outbound speed": 15.397037506103516,
+    "object velocity": 15.101653099060059,
+    "round trip average speed": 15.112499237060547,
+    "braking initial speed": 14.839238166809082,
+    "closing speed": 13.118721961975098,
+    "trip speed": 14.983837127685547
+   },
+   {
+    "trip speed": 15.628595352172852,
+    "closing speed": 15.9850492477417,
+    "braking initial speed": 15.958704948425293,
+    "round trip average speed": 15.709068298339844,
+    "object velocity": 15.489253044128418,
+    "outbound speed": 15.040026664733887,
+    "pursuer speed": 15.048165321350098,
+    "inbound speed": 14.521185874938965,
+    "leader speed": 13.243585586547852,
+    "wave speed": 15.02219009399414
+   }
+  ],
+  "gap reduction rate": [
+   {
+    "pursuer speed": 15.593509674072266,
+    "closing speed": 15.900674819946289,
+    "trip speed": 15.931297302246094,
+    "leader speed": 15.695499420166016,
+    "outbound speed": 15.438636779785156,
+    "inbound speed": 15.02498722076416,
+    "round trip average speed": 15.2019681930542,
+    "object velocity": 15.037186622619629,
+    "wave speed": 13.521020889282227,
+    "braking initial speed": 15.030040740966797
+   },
+   {
+    "braking initial speed": 15.472596168518066,
+    "wave speed": 15.819620132446289,
+    "object velocity": 15.900884628295898,
+    "round trip average speed": 15.613922119140625,
+    "inbound speed": 15.440366744995117,
+    "outbound speed": 14.851927757263184,
+    "leader speed": 15.047828674316406,
+    "trip speed": 14.731147766113281,
+    "closing speed": 13.242813110351562,
+    "pursuer speed": 14.757980346679688
+   }
+  ],
+  "journey speed": [
+   {
+    "round trip average speed": 15.525544166564941,
+    "inbound speed": 15.993905067443848,
+    "wave speed": 15.922030448913574,
+    "object velocity": 15.70410442352295,
+    "leader speed": 15.379181861877441,
+    "pursuer speed": 15.097911834716797,
+    "trip speed": 15.186983108520508,
+    "closing speed": 14.83824634552002,
+    "braking initial speed": 13.505814552307129,
+    "outbound speed": 15.206762313842773
+   },
+   {
+    "outbound speed": 15.58148193359375,
+    "braking initial speed": 15.992669105529785,
+    "closing speed": 15.966320991516113,
+    "trip speed": 15.728033065795898,
+    "pursuer speed": 15.461050033569336,
+    "leader speed": 14.925688743591309,
+    "object velocity": 15.079286575317383,
+    "wave speed": 14.896961212158203,
+    "inbound speed": 13.399642944335938,
+    "round trip average speed": 15.144721984863281
+   }
+  ],
+  "leading car pace": [
+   {
+    "trip speed": 15.698358535766602,
+    "round trip average speed": 16.118663787841797,
+    "braking initial speed": 16.037446975708008,
+    "leader speed": 15.782505989074707,
+    "wave speed": 15.493842124938965,
+    "object velocity": 15.044002532958984,
+    "outbound speed": 15.126839637756348,
+    "inbound speed": 14.700820922851562,
+    "closing speed": 13.489212989807129,
+    "pursuer speed": 15.185994148254395
+   },
+   {
+    "pursuer speed": 15.55463695526123,
+    "closing speed": 15.995705604553223,
+    "inbound speed": 15.863479614257812,
+    "outbound speed": 15.642404556274414,
+    "object velocity": 15.499637603759766,
+    "wave speed": 15.22119140625,
+    "leader speed": 15.251839637756348,
+    "braking initial speed": 14.93079948425293,
+    "round trip average speed": 13.596297264099121,
+    "trip speed": 15.322806358337402
+   }
+  ],
+  "mean pace over equal distances": [
+   {
+    "inbound speed": 15.626770973205566,
+    "object velocity": 16.086963653564453,
+    "outbound speed": 16.049842834472656,
+    "pursuer speed": 15.806144714355469,
+    "wave speed": 15.5653076171875,
+    "leader speed": 15.097952842712402,
+    "round trip average speed": 15.215288162231445,
+    "braking initial speed": 15.160202980041504,
+    "trip speed": 13.318328857421875,
+    "closing speed": 15.010939598083496
+   },
+   {
+    "closing speed": 15.667519569396973,
+    "trip speed": 16.101837158203125,
+    "braking initial speed": 16.083171844482422,
+    "round trip average speed": 15.852540016174316,
+    "leader speed": 15.650674819946289,
+    "wave speed": 15.151187896728516,
+    "pursuer speed": 15.186488151550293,
+    "outbound speed": 14.909139633178711,
+    "object velocity": 13.435304641723633,
+    "inbound speed": 15.17221450805664
+   }
+  ],
+  "motion speed": [
+   {
+    "leader speed": 15.689205169677734,
+    "outbound speed": 16.108118057250977,
+    "pursuer speed": 16.100387573242188,
+    "round trip average speed": 15.843561172485352,
+    "wave speed": 15.533103942871094,
+    "braking initial speed": 15.025823593139648,
+    "trip speed": 15.25306510925293,
+    "object velocity": 14.913692474365234,
+    "closing speed": 13.401540756225586,
+    "inbound speed": 15.146722793579102
+   },
+   {
+    "inbound speed": 15.648874282836914,
+    "closing speed": 16.07072639465332,
+    "object velocity": 16.143508911132812,
+    "trip speed": 15.80427360534668,
+    "braking initial speed": 15.50172233581543,
+    "wave speed": 15.057153701782227,
+    "round trip average speed": 15.235692977905273,
+    "pursuer speed": 15.06081485748291,
+    "outbound speed": 13.236572265625,
+    "leader speed": 15.0986909866333
+   }
+  ],
+  "moving body velocity": [
+   {
+    "closing speed": 15.540934562683105,
+    "braking initial speed": 15.983399391174316,
+    "outbound speed": 16.00006866455078,
+    "trip speed": 15.676186561584473,
+    "object velocity": 15.490944862365723,
+    "leader speed": 15.018200874328613,
+    "pursuer speed": 15.058751106262207,
+    "round trip average speed": 14.750611305236816,
+    "inbound speed": 13.485657691955566,
+    "wave speed": 15.147117614746094
+   },
+   {
+    "wave speed": 15.490206718444824,
+    "inbound speed": 15.946488380432129,
+    "round trip average speed": 15.984848976135254,
+    "pursuer speed": 15.64409351348877,
+    "leader speed": 15.37292766571045,
+    "object velocity": 15.031493186950684,
+    "trip speed": 15.078526496887207,
+    "outbound speed": 14.644604682922363,
+    "braking initial speed": 13.335772514343262,
+    "closing speed": 14.975690841674805
+   }
+  ],
+  "outward pace": [
+   {
+    "outbound speed": 15.612187385559082,
+    "braking initial speed": 16.014892578125,
+    "round trip average speed": 15.983719825744629,
+    "closing speed": 15.730966567993164,
+    "object velocity": 15.518350601196289,
+    "wave speed": 14.903875350952148,
+    "inbound speed": 15.089351654052734,
+    "leader speed": 14.739188194274902,
+    "trip speed": 13.342497825622559,
+    "pursuer speed": 15.086357116699219
+   },
+   {
+    "pursuer speed": 15.623581886291504,
+    "trip speed": 16.023664474487305,
+    "leader speed": 15.99320125579834,
+    "inbound speed": 15.745133399963379,
+    "wave speed": 15.492050170898438,
+    "object velocity": 15.130331039428711,
+    "closing speed": 15.12304973602295,
+    "round trip average speed": 15.029036521911621,
+    "braking initial speed": 13.549772262573242,
+    "outbound speed": 15.125140190124512
+   }
+  ],
+  "overall speed there and back": [
+   {
+    "leader speed": 15.48346996307373,
+    "closing speed": 15.93128490447998,
+    "object velocity": 15.89063549041748,
+    "outbound speed": 15.658174514770508,
+    "braking initial speed": 15.457447052001953,
+    "round trip average speed": 15.071930885314941,
+    "wave speed": 15.176037788391113,
+    "inbound speed": 14.86159896850586,
+    "trip speed": 13.328546524047852,
+    "pursuer speed": 15.124144554138184
+   },
+   {
+    "pursuer speed": 15.645601272583008,
+    "trip speed": 16.068899154663086,
+    "inbound speed": 16.02602195739746,
+    "wave speed": 15.763311386108398,
+    "round trip average speed": 15.552931785583496,
+    "braking initial speed": 15.127365112304688,
+    "outbound speed": 15.203381538391113,
+    "object velocity": 15.017387390136719,
+    "closing speed": 13.33260440826416,
+    "leader speed": 15.132447242736816
+   }
+  ],
+  "pace of travel": [
+   {
+    "round trip average speed": 15.626532554626465,
+    "pursuer speed": 16.053197860717773,
+    "braking initial speed": 15.881422996520996,
+    "inbound speed": 15.73349380493164,
+    "closing speed": 15.4353609085083,
+    "leader speed": 15.198898315429688,
+    "trip speed": 15.245023727416992,
+    "object velocity": 14.924092292785645,
+    "wave speed": 13.681450843811035,
+    "outbound speed": 15.312875747680664
+   },
+   {
+    "outbound speed": 15.616131782531738,
+    "wave speed": 16.04520034790039,
+    "object velocity": 15.992497444152832,
+    "trip speed": 15.671273231506348,
+    "leader speed": 15.357388496398926,
+    "closing speed": 14.961141586303711,
+    "inbound speed": 15.03719711303711,
+    "braking initial speed": 14.726350784301758,
+    "pursuer speed": 13.350541114807129,
+    "round trip average speed": 14.967999458312988
+   }
+  ],
+  "propagation speed": [
+   {
+    "round trip average speed": 15.694165229797363,
+    "pursuer speed": 16.122724533081055,
+    "leader speed": 16.079776763916016,
+    "braking initial speed": 15.830438613891602,
+    "trip speed": 15.622876167297363,
+    "wave speed": 15.17287826538086,
+    "outbound speed": 15.181958198547363,
+    "object velocity": 14.920384407043457,
+    "closing speed": 13.489896774291992,
+    "inbound speed": 15.16026496887207
+   },
+   {
+    "inbound speed": 15.578998565673828,
+    "closing speed": 16.026784896850586,
+    "object velocity": 16.060836791992188,
+    "outbound speed": 15.724506378173828,
+    "wave speed": 15.482725143432617,
+    "trip speed": 15.05029582977295,
+    "braking initial speed": 15.124947547912598,
+    "leader speed": 14.909505844116211,
+    "pursuer speed": 13.200791358947754,
+    "round trip average speed": 15.046584129333496
+   }
+  ],
+  "return pace": [
+   {
+    "pursuer speed": 15.628379821777344,
+    "object velocity": 16.071802139282227,
+    "trip speed": 16.08509063720703,
+    "closing speed": 15.755788803100586,
+    "outbound speed": 15.474623680114746,
+    "wave speed": 15.05603313446045,
+    "round trip average speed": 15.101277351379395,
+    "leader speed": 15.093682289123535,
+    "braking initial speed": 13.391342163085938,
+    "inbound speed": 15.133879661560059
+   },
+   {
+    "inbound speed": 15.481988906860352,
+    "braking initial speed": 15.906720161437988,
+    "leader speed": 15.88331127166748,
+    "round trip average speed": 15.648767471313477,
+    "wave speed": 15.381258964538574,
+    "outbound speed": 14.89450740814209,
+    "closing speed": 14.983838081359863,
+    "trip speed": 14.952064514160156,
+    "object velocity": 13.564470291137695,
+    "pursuer speed": 15.14197063446045
+   }
+  ],
+  "second leg speed": [
+   {
+    "trip speed": 15.693103790283203,
+    "braking initial speed": 16.151615142822266,
+    "inbound speed": 16.133098602294922,
+    "leader speed": 15.814651489257812,
+    "round trip average speed": 15.567366600036621,
+    "outbound speed": 15.063937187194824,
+    "wave speed": 15.155189514160156,
+    "object velocity": 14.867026329040527,
+    "closing speed": 13.421083450317383,
+    "pursuer speed": 15.116092681884766
+   },
+   {
+    "pursuer speed": 15.618563652038574,
+    "closing speed": 16.10537338256836,
+    "object velocity": 16.150257110595703,
+    "wave speed": 15.769577026367188,
+    "outbound speed": 15.505682945251465,
+    "round trip average speed": 15.043842315673828,
+    "leader speed": 15.179140090942383,
+    "inbound speed": 14.756312370300293,
+    "braking initial speed": 13.289567947387695,
+    "trip speed": 15.060221672058105
+   }
+  ],
+  "speed at brake onset": [
+   {
+    "pursuer speed": 15.62289047241211,
+    "round trip average speed": 16.100374221801758,
+    "braking initial speed": 16.05523109436035,
+    "wave speed": 15.714780807495117,
+    "leader speed": 15.432295799255371,
+    "closing speed": 14.91749382019043,
+    "inbound speed": 15.160470008850098,
+    "trip speed": 14.63808822631836,
+    "object velocity": 13.47429370880127,
+    "outbound speed": 15.198956489562988
+   },
+   {
+    "outbound speed": 15.593208312988281,
+    "object velocity": 16.052101135253906,
+    "trip speed": 15.935490608215332,
+    "inbound speed": 15.614065170288086,
+    "closing speed": 15.362970352172852,
+    "leader speed": 14.965222358703613,
+    "wave speed": 15.073647499084473,
+    "braking initial speed": 14.891371726989746,
+    "round trip average speed": 13.573161125183105,
+    "pursuer speed": 15.4269380569458
+   }
+  ],
+  "speed before stopping": [
+   {
+    "inbound speed": 15.688041687011719,
+    "closing speed": 16.167491912841797,
+    "outbound speed": 16.07330322265625,
+    "braking initial speed": 15.8297700881958,
+    "round trip average speed": 15.561960220336914,
+    "wave speed": 15.012641906738281,
+    "object velocity": 15.231863021850586,
+    "leader speed": 14.90194034576416,
+    "pursuer speed": 13.391921997070312,
+    "trip speed": 15.079998016357422
+   },
+   {
+    "trip speed": 15.749297142028809,
+    "pursuer speed": 16.179807662963867,
+    "leader speed": 16.062767028808594,
+    "object velocity": 15.848620414733887,
+    "wave speed": 15.55441951751709,
+    "round trip average speed": 15.170243263244629,
+    "braking initial speed": 15.307083129882812,
+    "outbound speed": 14.978815078735352,
+    "closing speed": 13.398978233337402,
+    "inbound speed": 15.31424331665039
+   }
+  ],
+  "speed coming back": [
+   {
+    "round trip average speed": 15.725800514221191,
+    "pursuer speed": 16.12979507446289,
+    "braking initial speed": 16.041881561279297,
+    "leader speed": 15.816656112670898,
+    "trip speed": 15.521135330200195,
+    "inbound speed": 15.0908842086792,
+    "closing speed": 15.113149642944336,
+    "outbound speed": 14.785218238830566,
+    "wave speed": 13.639411926269531,
+    "object velocity": 15.267809867858887
+   },
+   {
+    "object velocity": 15.759943008422852,
+    "wave speed": 16.207685470581055,
+    "outbound speed": 16.182878494262695,
+    "closing speed": 15.796355247497559,
+    "inbound speed": 15.51254940032959,
+    "trip speed": 14.991715431213379,
+    "leader speed": 15.103814125061035,
+    "braking initial speed": 14.768597602844238,
+    "pursuer speed": 13.407652854919434,
+    "round trip average speed": 15.002728462219238
+   }
+  ],
+  "speed difference": [
+   {
+    "round trip average speed": 15.681031227111816,
+    "inbound speed": 16.125267028808594,
+    "closing speed": 16.07776641845703,
+    "braking initial speed": 15.841277122497559,
+    "wave speed": 15.541023254394531,
+    "leader speed": 15.048928260803223,
+    "outbound speed": 15.133196830749512,
+    "pursuer speed": 14.81909465789795,
+    "object velocity": 13.605935096740723,
+    "trip speed": 15.275398254394531
+   },
+   {
+    "trip speed": 15.762191772460938,
+    "object velocity": 16.182266235351562,
+    "pursuer speed": 16.191160202026367,
+    "outbound speed": 15.840259552001953,
+    "leader speed": 15.56319808959961,
+    "wave speed": 15.0611572265625,
+    "braking initial speed": 15.178900718688965,
+    "closing speed": 14.77307415008545,
+    "inbound speed": 13.293791770935059,
+    "round trip average speed": 15.0839262008667
+   }
+  ],
+  "speed going out": [
+   {
+    "trip speed": 15.73867130279541,
+    "object velocity": 16.180618286132812,
+    "pursuer speed": 16.13345718383789,
+    "round trip average speed": 15.835121154785156,
+    "leader speed": 15.56961727142334,
+    "wave speed": 15.090003967285156,
+    "inbound speed": 15.17425537109375,
+    "braking initial speed": 14.842525482177734,
+    "outbound speed": 13.335216522216797,
+    "closing speed": 15.388068199157715
+   },
+   {
+    "closing speed": 15.746003150939941,
+    "outbound speed": 16.269533157348633,
+    "braking initial speed": 16.217039108276367,
+    "inbound speed": 15.842711448669434,
+    "wave speed": 15.541182518005371,
+    "leader speed": 15.011628150939941,
+    "round trip average speed": 15.249748229980469,
+    "pursuer speed": 14.939397811889648,
+    "object velocity": 13.339058876037598,
+    "trip speed": 15.203335762023926
+   }
+  ],
+  "speed of sound": [
+   {
+    "closing speed": 15.627245903015137,
+    "braking initial speed": 16.144380569458008,
+    "outbound speed": 16.044649124145508,
+    "pursuer speed": 15.833122253417969,
+    "round trip average speed": 15.58115005493164,
+    "leader speed": 15.235368728637695,
+    "trip speed": 15.323602676391602,
+    "inbound speed": 14.964808464050293,
+    "wave speed": 13.571170806884766,
+    "object velocity": 15.3375883102417
+   },
+   {
+    "object velocity": 15.853616714477539,
+    "wave speed": 16.315502166748047,
+    "inbound speed": 16.23287582397461,
+    "trip speed": 15.901053428649902,
+    "leader speed": 15.592402458190918,
+    "round trip average speed": 15.123758316040039,
+    "pursuer speed": 15.28304386138916,
+    "outbound speed": 14.735649108886719,
+    "braking initial speed": 13.391264915466309,
+    "closing speed": 15.168815612792969
+   }
+  ],
+  "speed of the object": [
+   {
+    "outbound speed": 15.754892349243164,
+    "round trip average speed": 16.220258712768555,
+    "closing speed": 16.16436195373535,
+    "object velocity": 15.891247749328613,
+    "inbound speed": 15.528202056884766,
+    "pursuer speed": 15.057129859924316,
+    "trip speed": 15.238523483276367,
+    "wave speed": 14.913666725158691,
+    "leader speed": 13.519791603088379,
+    "braking initial speed": 15.243447303771973
+   },
+   {
+    "braking initial speed": 15.502902030944824,
+    "leader speed": 16.012691497802734,
+    "wave speed": 15.893539428710938,
+    "trip speed": 15.704071998596191,
+    "pursuer speed": 15.42802619934082,
+    "inbound speed": 15.117374420166016,
+    "object velocity": 15.333107948303223,
+    "closing speed": 14.947577476501465,
+    "round trip average speed": 13.627764701843262,
+    "outbound speed": 15.41848373413086
+   }
+  ],
+  "speed of the overtaker": [
+   {
+    "leader speed": 15.51443862915039,
+    "outbound speed": 15.992670059204102,
+    "wave speed": 15.942998886108398,
+    "object velocity": 15.676977157592773,
+    "trip speed": 15.407951354980469,
+    "inbound speed": 15.053304672241211,
+    "closing speed": 15.157537460327148,
+    "pursuer speed": 14.93186092376709,
+    "braking initial speed": 13.514178276062012,
+    "round trip average speed": 15.318207740783691
+   },
+   {
+    "round trip average speed": 15.552328109741211,
+    "braking initial speed": 16.00162124633789,
+    "pursuer speed": 15.925171852111816,
+    "closing speed": 15.687286376953125,
+    "inbound speed": 15.443276405334473,
+    "trip speed": 15.001958847045898,
+    "object velocity": 15.196036338806152,
+    "wave speed": 14.850420951843262,
+    "outbound speed": 13.432291984558105,
+    "leader speed": 15.262467384338379
+   }
+  ],
+  "speed of the target": [
+   {
+    "leader speed": 15.577899932861328,
+    "pursuer speed": 16.057109832763672,
+    "inbound speed": 15.973555564880371,
+    "outbound speed": 15.743325233459473,
+    "round trip average speed": 15.537872314453125,
+    "wave speed": 15.172830581665039,
+    "trip speed": 15.275223731994629,
+    "closing speed": 14.815696716308594,
+    "braking initial speed": 13.537168502807617,
+    "object velocity": 15.250934600830078
+   },
+   {
+    "object velocity": 15.6416597366333,
+    "braking initial speed": 16.066665649414062,
+    "closing speed": 15.966421127319336,
+    "trip speed": 15.73856258392334,
+    "wave speed": 15.487447738647461,
+    "round trip average speed": 15.078256607055664,
+    "outbound speed": 15.21183967590332,
+    "inbound speed": 14.66931438446045,
+    "pursuer speed": 13.619206428527832,
+    "leader speed": 15.091276168823242
+   }
+  ],
+  "speed of the wave": [
+   {
+    "wave speed": 15.783429145812988,
+    "pursuer speed": 16.235288619995117,
+    "round trip average speed": 16.254194259643555,
+    "outbound speed": 15.891918182373047,
+    "closing speed": 15.598297119140625,
+    "leader speed": 15.041827201843262,
+    "inbound speed": 15.131682395935059,
+    "object velocity": 14.840137481689453,
+    "braking initial speed": 13.52158260345459,
+    "trip speed": 15.201446533203125
+   },
+   {
+    "trip speed": 15.63539981842041,
+    "braking initial speed": 16.158905029296875,
+    "object velocity": 16.1373348236084,
+    "inbound speed": 15.841161727905273,
+    "leader speed": 15.572250366210938,
+    "closing speed": 15.143668174743652,
+    "outbound speed": 15.200264930725098,
+    "round trip average speed": 15.05217456817627,
+    "pursuer speed": 13.638208389282227,
+    "wave speed": 15.149778366088867
+   }
+  ],
+  "travel rate": [
+   {
+    "outbound speed": 15.605633735656738,
+    "round trip average speed": 16.077329635620117,
+    "pursuer speed": 16.030902862548828,
+    "object velocity": 15.672280311584473,
+    "leader speed": 15.47042179107666,
+    "trip speed": 15.116111755371094,
+    "wave speed": 15.067679405212402,
+    "inbound speed": 14.783441543579102,
+    "braking initial speed": 13.085545539855957,
+    "closing speed": 14.950057029724121
+   },
+   {
+    "closing speed": 15.550443649291992,
+    "braking initial speed": 15.941693305969238,
+    "inbound speed": 15.87804126739502,
+    "wave speed": 15.637284278869629,
+    "trip speed": 15.424129486083984,
+    "leader speed": 15.036320686340332,
+    "object velocity": 15.067089080810547,
+    "pursuer speed": 14.915826797485352,
+    "round trip average speed": 13.59896183013916,
+    "outbound speed": 15.379444122314453
+   }
+  ],
+  "two leg mean speed": [
+   {
+    "braking initial speed": 15.496188163757324,
+    "leader speed": 15.991004943847656,
+    "wave speed": 15.978800773620605,
+    "round trip average speed": 15.715888023376465,
+    "closing speed": 15.456812858581543,
+    "trip speed": 14.963876724243164,
+    "inbound speed": 15.076128005981445,
+    "object velocity": 14.72492790222168,
+    "pursuer speed": 13.421582221984863,
+    "outbound speed": 14.902816772460938
+   },
+   {
+    "outbound speed": 15.600754737854004,
+    "pursuer speed": 16.04802131652832,
+    "object velocity": 16.04102897644043,
+    "inbound speed": 15.741883277893066,
+    "trip speed": 15.486910820007324,
+    "closing speed": 15.011977195739746,
+    "round trip average speed": 15.17081356048584,
+    "wave speed": 15.0348539352417,
+    "leader speed": 13.465715408325195,
+    "braking initial speed": 15.013544082641602
+   }
+  ],
+  "velocity before braking": [
+   {
+    "braking initial speed": 15.725732803344727,
+    "round trip average speed": 16.208650588989258,
+    "object velocity": 16.180635452270508,
+    "closing speed": 15.825002670288086,
+    "wave speed": 15.569358825683594,
+    "leader speed": 14.902478218078613,
+    "trip speed": 15.129071235656738,
+    "pursuer speed": 14.702555656433105,
+    "outbound speed": 13.388806343078613,
+    "inbound speed": 15.111188888549805
+   },
+   {
+    "inbound speed": 15.725886344909668,
+    "outbound speed": 16.116500854492188,
+    "pursuer speed": 16.06769371032715,
+    "trip speed": 15.725310325622559,
+    "leader speed": 15.490196228027344,
+    "wave speed": 14.93431282043457,
+    "closing speed": 15.159134864807129,
+    "object velocity": 14.850983619689941,
+    "round trip average speed": 13.639252662658691,
+    "braking initial speed": 15.471251487731934
+   }
+  ],
+  "velocity of the car ahead": [
+   {
+    "braking initial speed": 15.602126121520996,
+    "outbound speed": 16.10150909423828,
+    "pursuer speed": 16.09395408630371,
+    "wave speed": 15.751972198486328,
+    "closing speed": 15.499821662902832,
+    "leader speed": 14.98574161529541,
+    "object velocity": 15.200458526611328,
+    "round trip average speed": 14.935667037963867,
+    "trip speed": 13.612475395202637,
+    "inbound speed": 15.361674308776855
+   },
+   {
+    "inbound speed": 15.809237480163574,
+    "trip speed": 16.25016212463379,
+    "round trip average speed": 16.299951553344727,
+    "object velocity": 15.922725677490234,
+    "leader speed": 15.600048065185547,
+    "closing speed": 15.018880844116211,
+    "wave speed": 15.24592399597168,
+    "pursuer speed": 14.8364839553833,
+    "outbound speed": 13.444720268249512,
+    "braking initial speed": 15.360261917114258
+   }
+  ],
+  "velocity of the rear car": [
+   {
+    "wave speed": 15.596266746520996,
+    "braking initial speed": 16.065893173217773,
+    "object velocity": 16.031761169433594,
+    "round trip average speed": 15.776851654052734,
+    "closing speed": 15.524567604064941,
+    "inbound speed": 14.995393753051758,
+    "trip speed": 15.170478820800781,
+    "leader speed": 14.699520111083984,
+    "outbound speed": 13.204068183898926,
+    "pursuer speed": 15.29631519317627
+   },
+   {
+    "pursuer speed": 15.724682807922363,
+    "outbound speed": 16.19795799255371,
+    "leader speed": 16.160547256469727,
+    "trip speed": 15.882966995239258,
+    "inbound speed": 15.61703109741211,
+    "closing speed": 15.19979476928711,
+    "round trip average speed": 15.328065872192383,
+    "object velocity": 15.050616264343262,
+    "braking initial speed": 13.619028091430664,
+    "wave speed": 15.31656551361084
+   }
+  ],
+  "velocity on the way home": [
+   {
+    "braking initial speed": 15.564801216125488,
+    "pursuer speed": 16.067293167114258,
+    "trip speed": 16.072879791259766,
+    "outbound speed": 15.763051986694336,
+    "leader speed": 15.495031356811523,
+    "inbound speed": 15.028037071228027,
+    "wave speed": 15.147927284240723,
+    "round trip average speed": 14.934867858886719,
+    "closing speed": 13.588033676147461,
+    "object velocity": 15.252057075500488
+   },
+   {
+    "object velocity": 15.7207670211792,
+    "closing speed": 16.186567306518555,
+    "round trip average speed": 16.203245162963867,
+    "wave speed": 15.825141906738281,
+    "inbound speed": 15.58122730255127,
+    "leader speed": 14.893375396728516,
+    "outbound speed": 15.094077110290527,
+    "trip speed": 14.92735481262207,
+    "pursuer speed": 13.563336372375488,
+    "braking initial speed": 15.197551727294922
+   }
+  ],
+  "velocity on the way there": [
+   {
+    "wave speed": 15.772526741027832,
+    "leader speed": 16.192838668823242,
+    "outbound speed": 16.159753799438477,
+    "round trip average speed": 15.901481628417969,
+    "trip speed": 15.690690040588379,
+    "braking initial speed": 15.104920387268066,
+    "closing speed": 15.13264274597168,
+    "object velocity": 14.899456977844238,
+    "inbound speed": 13.512041091918945,
+    "pursuer speed": 15.334915161132812
+   },
+   {
+    "pursuer speed": 15.72969913482666,
+    "inbound speed": 16.18178939819336,
+    "object velocity": 16.164228439331055,
+    "closing speed": 15.850407600402832,
+    "braking initial speed": 15.598617553710938,
+    "trip speed": 15.141074180603027,
+    "round trip average speed": 15.30265998840332,
+    "outbound speed": 15.107217788696289,
+    "leader speed": 13.519586563110352,
+    "wave speed": 15.257240295410156
+   }
+  ]
+ }
+}

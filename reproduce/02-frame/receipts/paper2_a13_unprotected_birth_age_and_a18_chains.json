@@ -1,0 +1,636 @@
+{
+  "schema_version": "paper2_a13_unprotected_birth_age_and_a18_chains_v1",
+  "zero_retraining_on_saved_controller_ckpts": true,
+  "ckpt_sha256": {
+    "control17.pt": "dbd6ee8c3a91de95d87c69d41daf80db1f7812298d0cb5d72ab8e26f1b256d57",
+    "control29.pt": "11fbff08428afd99f75e53a629320146ab0c3cadb03563c253018d6b502bae12",
+    "control43.pt": "b6796237b91dc85604cc94f74a6c6b1347681a459a98ff5859846db7a1632749"
+  },
+  "codebook": {
+    "name": "signed_rs_32_23_32",
+    "ambient_dim": 512,
+    "capacity_log2": 115,
+    "min_self": 0.78125,
+    "adversarial_cluster_max_cross": 0.537109
+  },
+  "a18_transitive_alias_chains_cycles_overwrites": {
+    "s17": {
+      "chain_len_1": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 352
+      },
+      "chain_len_2": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 620
+      },
+      "chain_len_3": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 960
+      },
+      "chain_len_5": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 1824
+      },
+      "chain_len_6": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 2376
+      },
+      "chain_len_8": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 3652
+      }
+    },
+    "s29": {
+      "chain_len_1": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 352
+      },
+      "chain_len_2": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 620
+      },
+      "chain_len_3": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 960
+      },
+      "chain_len_5": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 1824
+      },
+      "chain_len_6": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 2376
+      },
+      "chain_len_8": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 3652
+      }
+    },
+    "s43": {
+      "chain_len_1": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 352
+      },
+      "chain_len_2": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 620
+      },
+      "chain_len_3": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 960
+      },
+      "chain_len_5": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 1824
+      },
+      "chain_len_6": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 2376
+      },
+      "chain_len_8": {
+        "n_trials": 12,
+        "exact_value_and_source_acc": 1.0,
+        "max_l2": 0.0,
+        "fractional_gates": 0,
+        "total_gates": 3652
+      }
+    }
+  },
+  "a13_unprotected_birth_tagged_1m_age_strata": {
+    "s17": {
+      "p_write_0.0005": {
+        "seed": 17,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.0005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8189956096,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 4,
+            "empty_stratum": false,
+            "exact_value_and_birth": "4/4",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 44,
+            "empty_stratum": false,
+            "exact_value_and_birth": "44/44",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 192,
+            "empty_stratum": false,
+            "exact_value_and_birth": "192/192",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 236,
+            "empty_stratum": false,
+            "exact_value_and_birth": "236/236",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 3620,
+            "empty_stratum": false,
+            "exact_value_and_birth": "3620/3620",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 101.51,
+        "indexed_python_loop_sec": 0.67
+      },
+      "p_write_0.005": {
+        "seed": 17,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8172167168,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 59,
+            "empty_stratum": false,
+            "exact_value_and_birth": "59/59",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 412,
+            "empty_stratum": false,
+            "exact_value_and_birth": "412/412",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 1383,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1383/1383",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 1003,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1003/1003",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 1239,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1239/1239",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 109.21,
+        "indexed_python_loop_sec": 0.71
+      },
+      "p_write_0.02": {
+        "seed": 17,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.02,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8109838336,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 162,
+            "empty_stratum": false,
+            "exact_value_and_birth": "162/162",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 1432,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1432/1432",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 2143,
+            "empty_stratum": false,
+            "exact_value_and_birth": "2143/2143",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 331,
+            "empty_stratum": false,
+            "exact_value_and_birth": "331/331",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 28,
+            "empty_stratum": false,
+            "exact_value_and_birth": "28/28",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 107.38,
+        "indexed_python_loop_sec": 0.69
+      }
+    },
+    "s29": {
+      "p_write_0.0005": {
+        "seed": 29,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.0005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8189980672,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 3,
+            "empty_stratum": false,
+            "exact_value_and_birth": "3/3",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 54,
+            "empty_stratum": false,
+            "exact_value_and_birth": "54/54",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 196,
+            "empty_stratum": false,
+            "exact_value_and_birth": "196/196",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 212,
+            "empty_stratum": false,
+            "exact_value_and_birth": "212/212",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 3631,
+            "empty_stratum": false,
+            "exact_value_and_birth": "3631/3631",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 106.89,
+        "indexed_python_loop_sec": 0.69
+      },
+      "p_write_0.005": {
+        "seed": 29,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8172195840,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 55,
+            "empty_stratum": false,
+            "exact_value_and_birth": "55/55",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 428,
+            "empty_stratum": false,
+            "exact_value_and_birth": "428/428",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 1358,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1358/1358",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 1023,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1023/1023",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 1232,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1232/1232",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 105.5,
+        "indexed_python_loop_sec": 0.68
+      },
+      "p_write_0.02": {
+        "seed": 29,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.02,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8110903296,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 214,
+            "empty_stratum": false,
+            "exact_value_and_birth": "214/214",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 1359,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1359/1359",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 2165,
+            "empty_stratum": false,
+            "exact_value_and_birth": "2165/2165",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 336,
+            "empty_stratum": false,
+            "exact_value_and_birth": "336/336",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 22,
+            "empty_stratum": false,
+            "exact_value_and_birth": "22/22",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 105.04,
+        "indexed_python_loop_sec": 0.68
+      }
+    },
+    "s43": {
+      "p_write_0.0005": {
+        "seed": 43,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.0005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8189906944,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 3,
+            "empty_stratum": false,
+            "exact_value_and_birth": "3/3",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 47,
+            "empty_stratum": false,
+            "exact_value_and_birth": "47/47",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 197,
+            "empty_stratum": false,
+            "exact_value_and_birth": "197/197",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 233,
+            "empty_stratum": false,
+            "exact_value_and_birth": "233/233",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 3616,
+            "empty_stratum": false,
+            "exact_value_and_birth": "3616/3616",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 105.56,
+        "indexed_python_loop_sec": 0.68
+      },
+      "p_write_0.005": {
+        "seed": 43,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.005,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8171712512,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 48,
+            "empty_stratum": false,
+            "exact_value_and_birth": "48/48",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 378,
+            "empty_stratum": false,
+            "exact_value_and_birth": "378/378",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 1417,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1417/1417",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 1042,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1042/1042",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 1211,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1211/1211",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 105.52,
+        "indexed_python_loop_sec": 0.7
+      },
+      "p_write_0.02": {
+        "seed": 43,
+        "n_live": 4096,
+        "n_steps": 1000000,
+        "p_write": 0.02,
+        "zero_protected_ids": true,
+        "overall_exact_value_and_birth": "4096/4096",
+        "max_l2": 0.0,
+        "total_fractional_gates": 0,
+        "total_gate_evals": 8111206400,
+        "age_strata": {
+          "age_0_to_1e4": {
+            "count": 177,
+            "empty_stratum": false,
+            "exact_value_and_birth": "177/177",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e4_to_1e5": {
+            "count": 1350,
+            "empty_stratum": false,
+            "exact_value_and_birth": "1350/1350",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_1e5_to_5e5": {
+            "count": 2193,
+            "empty_stratum": false,
+            "exact_value_and_birth": "2193/2193",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_5e5_to_1e6": {
+            "count": 342,
+            "empty_stratum": false,
+            "exact_value_and_birth": "342/342",
+            "acc": 1.0,
+            "max_l2": 0.0
+          },
+          "age_ge_1e6_unprotected_survivors": {
+            "count": 34,
+            "empty_stratum": false,
+            "exact_value_and_birth": "34/34",
+            "acc": 1.0,
+            "max_l2": 0.0
+          }
+        },
+        "neural_state_bytes": 9437184,
+        "indexed_array_bytes": 1081344,
+        "bytes_ratio_neural_vs_indexed": 8.73,
+        "neural_c_kernel_sec": 105.0,
+        "indexed_python_loop_sec": 0.7
+      }
+    }
+  },
+  "elapsed_sec": 959.38
+}
