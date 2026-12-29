@@ -26,6 +26,7 @@ uv run --with torch python3 savepoint_replay.py --all-seeds --assert-pass
 
 - **Recomputed offline:** Exact rational Silent Lesson normal equations & binary16 gaps, Horizon-2 exact rational DP (`273` encodings) & 3-XOR counterexample, and SCONE Wilson 95% CIs & exact two-sided McNemar binomial $p$-values from aggregate counts.
 - **Matched against archived aggregate receipts (`evidence/`):** SCONE paired bootstrap CIs & Table 6 subset counts, T1 3-seed autonomous control, T3 GPU memoization & Hamming(523,512) fault partition (`512` data + `10` parity + `18` clean = `540`), Table 8 Triton/GRU/PyTorch/PaTH latencies, T4/T5 receipts, and retired pilot archives verified by `verify.py` for provenance. Episode-level SCONE predictions are archived in the companion lab repository; rescoring raw outputs requires local gold labels.
+- **Repeated-operation stress boundary (native PyTorch on shipped 3.6M checkpoints):** Under an adversarial post-hoc repetition stress test inserting 16 and 32 consecutive empty `savepoint` / `release` cycles before the filler (keeping max depth at 2), seeds `101` and `202` preserve the outer savepoint `16/16` through 32 cycles (`32/32`), whereas seed `303` emits a `1.85%` `release` leak during `savepoint` (`p_push = 0.9815`, `p_rel = 0.0185`) that passes single-step and nested checks (`16/16`) yet compounds geometrically under repetition (`14/16` at 16 cycles, `0/16` at 32 cycles; echoing Paper I's repetition-drift mechanism inside a soft transactional gate).
 
 ## License
 
