@@ -1,0 +1,145 @@
+{
+  "benchmark": "TIGER-Lab/MMLU-Pro (5,000 Public Hard Stratified Test Questions, seed=42, Zero Test Leakage)",
+  "model": "Gemma-4-E2B-it MLX (2.02 GB) + Undiluted 95.29%-KV Q4 5-Shot Prefix + Prefix-Conditioned Shadow-Microkernel + Python Verifier",
+  "studio_swap_mb_start": 1748.56,
+  "studio_swap_mb_end": 1740.56,
+  "studio_swap_delta_mb": -8.0,
+  "arms": {
+    "arm4_undiluted_kv95_5shot_prefix": {
+      "correct": 1580,
+      "pct": 31.6,
+      "wall_s": 152.87
+    },
+    "arm9a_prefix_conditioned_shadow_top3": {
+      "correct": 1606,
+      "pct": 32.12,
+      "delta_vs_arm4_pp": 0.52,
+      "delta_vs_base_2602_pp": 6.1,
+      "certified_early_exits": 3146,
+      "early_exit_pct": 62.92,
+      "escalated_to_shadow_top3": 1854,
+      "top3_finalist_oracle_recall_pct": 44.23
+    },
+    "arm9b_prefix_shadow_plus_swapped_pairwise": {
+      "correct": 1621,
+      "pct": 32.42,
+      "delta_vs_arm4_pp": 0.82,
+      "delta_vs_base_2602_pp": 6.4,
+      "swap_tiebreaks_run": 951,
+      "swap_flips": 367,
+      "swap_flips_correct": 69
+    },
+    "arm9c_ultimate_extreme_v2_plus_python_verifier": {
+      "correct": 1628,
+      "pct": 32.56,
+      "delta_vs_arm4_pp": 0.96,
+      "delta_vs_base_2602_pp": 6.54,
+      "python_attempted": 350,
+      "python_verified_matches": 16,
+      "python_verified_exact": 10,
+      "python_verified_precision_pct": 62.5,
+      "shadow_stage_wall_s": 122.65
+    }
+  },
+  "per_domain_14": {
+    "biology": {
+      "n": 358,
+      "arm4_kv90_5shot_pct": 61.73,
+      "arm9a_prefix_shadow_top3_pct": 61.73,
+      "arm9b_prefix_shadow_swap_pct": 61.73,
+      "arm9c_extreme_v2_py_pct": 61.73
+    },
+    "business": {
+      "n": 358,
+      "arm4_kv90_5shot_pct": 29.89,
+      "arm9a_prefix_shadow_top3_pct": 25.7,
+      "arm9b_prefix_shadow_swap_pct": 28.49,
+      "arm9c_extreme_v2_py_pct": 28.49
+    },
+    "chemistry": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 20.45,
+      "arm9a_prefix_shadow_top3_pct": 23.53,
+      "arm9b_prefix_shadow_swap_pct": 24.09,
+      "arm9c_extreme_v2_py_pct": 24.65
+    },
+    "computer science": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 34.45,
+      "arm9a_prefix_shadow_top3_pct": 34.45,
+      "arm9b_prefix_shadow_swap_pct": 34.45,
+      "arm9c_extreme_v2_py_pct": 34.45
+    },
+    "economics": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 41.18,
+      "arm9a_prefix_shadow_top3_pct": 43.42,
+      "arm9b_prefix_shadow_swap_pct": 44.26,
+      "arm9c_extreme_v2_py_pct": 44.54
+    },
+    "engineering": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 29.13,
+      "arm9a_prefix_shadow_top3_pct": 30.25,
+      "arm9b_prefix_shadow_swap_pct": 30.53,
+      "arm9c_extreme_v2_py_pct": 30.53
+    },
+    "health": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 31.37,
+      "arm9a_prefix_shadow_top3_pct": 29.69,
+      "arm9b_prefix_shadow_swap_pct": 29.97,
+      "arm9c_extreme_v2_py_pct": 29.97
+    },
+    "history": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 23.81,
+      "arm9a_prefix_shadow_top3_pct": 24.65,
+      "arm9b_prefix_shadow_swap_pct": 24.37,
+      "arm9c_extreme_v2_py_pct": 24.37
+    },
+    "law": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 20.17,
+      "arm9a_prefix_shadow_top3_pct": 20.17,
+      "arm9b_prefix_shadow_swap_pct": 20.17,
+      "arm9c_extreme_v2_py_pct": 20.17
+    },
+    "math": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 23.25,
+      "arm9a_prefix_shadow_top3_pct": 24.93,
+      "arm9b_prefix_shadow_swap_pct": 23.53,
+      "arm9c_extreme_v2_py_pct": 24.65
+    },
+    "other": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 26.89,
+      "arm9a_prefix_shadow_top3_pct": 27.45,
+      "arm9b_prefix_shadow_swap_pct": 27.73,
+      "arm9c_extreme_v2_py_pct": 27.73
+    },
+    "philosophy": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 31.09,
+      "arm9a_prefix_shadow_top3_pct": 30.25,
+      "arm9b_prefix_shadow_swap_pct": 30.25,
+      "arm9c_extreme_v2_py_pct": 30.25
+    },
+    "physics": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 22.41,
+      "arm9a_prefix_shadow_top3_pct": 26.33,
+      "arm9b_prefix_shadow_swap_pct": 27.45,
+      "arm9c_extreme_v2_py_pct": 27.45
+    },
+    "psychology": {
+      "n": 357,
+      "arm4_kv90_5shot_pct": 46.5,
+      "arm9a_prefix_shadow_top3_pct": 47.06,
+      "arm9b_prefix_shadow_swap_pct": 46.78,
+      "arm9c_extreme_v2_py_pct": 46.78
+    }
+  },
+  "total_elapsed_s": 278.41
+}

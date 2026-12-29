@@ -1,0 +1,298 @@
+{
+  "edge": [
+    0,
+    4
+  ],
+  "attempts": [
+    [
+      612,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      192,
+      [
+        0,
+        2
+      ]
+    ],
+    [
+      288,
+      [
+        0,
+        3
+      ]
+    ],
+    [
+      0,
+      [
+        0,
+        4
+      ]
+    ],
+    [
+      288,
+      [
+        0,
+        5
+      ]
+    ],
+    [
+      228,
+      [
+        0,
+        6
+      ]
+    ],
+    [
+      192,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      288,
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      180,
+      [
+        1,
+        4
+      ]
+    ],
+    [
+      288,
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      96,
+      [
+        1,
+        6
+      ]
+    ],
+    [
+      324,
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      144,
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      288,
+      [
+        2,
+        5
+      ]
+    ],
+    [
+      192,
+      [
+        2,
+        6
+      ]
+    ],
+    [
+      288,
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      324,
+      [
+        3,
+        5
+      ]
+    ],
+    [
+      288,
+      [
+        3,
+        6
+      ]
+    ],
+    [
+      288,
+      [
+        4,
+        5
+      ]
+    ],
+    [
+      180,
+      [
+        4,
+        6
+      ]
+    ],
+    [
+      288,
+      [
+        5,
+        6
+      ]
+    ]
+  ],
+  "selection_ms": 953.875417,
+  "transfer": [
+    {
+      "n": 6,
+      "total": 26928,
+      "before": {
+        "reads": 3653,
+        "unresolved": 32
+      },
+      "after": {
+        "reads": 3148,
+        "unresolved": 0
+      },
+      "changed": 12,
+      "profiles": 48
+    },
+    {
+      "n": 8,
+      "total": 86320,
+      "before": {
+        "reads": 10394,
+        "unresolved": 896
+      },
+      "after": {
+        "reads": 10491,
+        "unresolved": 896
+      },
+      "changed": 16,
+      "profiles": 80
+    },
+    {
+      "n": 10,
+      "total": 211800,
+      "before": {
+        "reads": 9516,
+        "unresolved": 0
+      },
+      "after": {
+        "reads": 8700,
+        "unresolved": 0
+      },
+      "changed": 20,
+      "profiles": 120
+    },
+    {
+      "n": 12,
+      "total": 439992,
+      "before": {
+        "reads": 42807,
+        "unresolved": 3032
+      },
+      "after": {
+        "reads": 41313,
+        "unresolved": 2952
+      },
+      "changed": 24,
+      "profiles": 168
+    },
+    {
+      "n": 14,
+      "total": 815584,
+      "before": {
+        "reads": 19575,
+        "unresolved": 0
+      },
+      "after": {
+        "reads": 18744,
+        "unresolved": 0
+      },
+      "changed": 28,
+      "profiles": 224
+    },
+    {
+      "n": 16,
+      "total": 1391328,
+      "before": {
+        "reads": 89643,
+        "unresolved": 6658
+      },
+      "after": {
+        "reads": 89116,
+        "unresolved": 6658
+      },
+      "changed": 32,
+      "profiles": 288
+    },
+    {
+      "n": 18,
+      "total": 2228040,
+      "before": {
+        "reads": 61215,
+        "unresolved": 288
+      },
+      "after": {
+        "reads": 55530,
+        "unresolved": 0
+      },
+      "changed": 36,
+      "profiles": 360
+    },
+    {
+      "n": 22,
+      "total": 4967952,
+      "before": {
+        "reads": 58032,
+        "unresolved": 0
+      },
+      "after": {
+        "reads": 56718,
+        "unresolved": 0
+      },
+      "changed": 44,
+      "profiles": 528
+    },
+    {
+      "n": 26,
+      "total": 9683128,
+      "before": {
+        "reads": 88344,
+        "unresolved": 0
+      },
+      "after": {
+        "reads": 86802,
+        "unresolved": 0
+      },
+      "changed": 52,
+      "profiles": 728
+    },
+    {
+      "n": 30,
+      "total": 17150400,
+      "before": {
+        "reads": 270708,
+        "unresolved": 800
+      },
+      "after": {
+        "reads": 252756,
+        "unresolved": 640
+      },
+      "changed": 60,
+      "profiles": 960
+    }
+  ]
+}

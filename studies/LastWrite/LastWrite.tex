@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,xcolor}
+\definecolor{ink}{HTML}{142638}
+\definecolor{sea}{HTML}{006862}
+\definecolor{fog}{HTML}{EAF5F2}
+\definecolor{graytext}{HTML}{496275}
+\pagestyle{myheadings}
+\markright{\small\textrm{\color{graytext}SCIENCE OF CONSEQUENCE\quad / \quad TRILOGY EPILOGUE\qquad 28 DEC 2026}}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\newcommand{\heading}[2]{\noindent{\color{sea}\rmfamily\bfseries #1}\par
+{\bfseries\huge #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\large\color{sea}#1}\par}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\bits}{\operatorname{bits}}
+\begin{document}
+\color{ink}
+\heading{01 \quad THE RESULT}{What does a machine owe its future?}
+\textit{A million writes, seven addresses and the exact price of changing your mind.}
+
+A machine receives writes such as $A\gets 3$ and $B\gets 7$. After the source disappears, the user can ask for the last digit written at any address. How much must the machine keep? Changing one word in the contract can move the answer from a handful of bytes to the information content of the entire log.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Permitted request & Minimum bits & Whole bytes\\
+\midrule
+Current values only & 25 & 4\\
+Up to one point edit & 171 & 22\\
+Up to two point edits & 308 & 39\\
+Up to four point edits & \textbf{573} & \textbf{72}\\
+Rewind to any prefix & 6,291,458 & 786,433\\
+Rewind and replace the penultimate write & 6,427,020 & 803,378\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{graytext}Exact fixed-width costs for $n=2^{20}$, seven labeled keys and ten digits. An unset key is observable. A point edit deletes or substitutes a whole event at an original position. Each request starts from the same history. Shared code, public parameters, queries and working space are excluded.}
+
+\key{\textbf{The length of a dependency and the price of retaining it are different quantities.} One digit may matter forever. A single unrestricted rewind operation can cost more memory than four corrections anywhere in the log.}
+
+\sub{One question across three papers}
+\textbf{I. Find the witness.} An old write can look redundant until one intervention makes it the last surviving write. A test of today's answers will miss it.
+
+\textbf{II. Change the representation.} Order information can move from a chronological log into a few positions and fallback digits. A decoder must preserve exactly the requested behavior. This is a separate finite example of the principle of transporting an invariant.
+
+\textbf{III. Keep the state.} Decide what must survive while the evidence is available. The necessary state changes when the interface admits new revisions, even if the original task and inputs are unchanged.
+
+\sub{The common rule}
+Put two histories in the same class exactly when all permitted requests give identical outputs. With $N$ classes, a fixed-length record needs $\lceil\log_2 N\rceil$ bits. Different classes must have different codes. Conversely, store the class index. The work is to identify these classes and make them executable.
+\newpage
+\heading{02 \quad THEOREM AND CONSTRUCTION}{The last position that still matters}
+Let $q\ge1$ keys, $d\ge2$ digits and history length $n$ be public. Each position receives one write. Requests may change at most $k$ distinct positions, then read the final map. A replacement can change both key and digit.
+
+\key{\textbf{Exact invariant.} For each key store its latest $k$ writes with positions and digits, or all if fewer. Store only the digit of its $(k+1)$st latest write, if present. Two histories have identical answers to every request if and only if these records agree.}
+
+\sub{Why this suffices}
+Exclude every touched original event. Of the retained timed writes, choose the newest untouched one for each key. If all $k$ were touched, the fallback survives because the edit budget is spent. Every replacement has a known position. In the fallback case every replacement is newer than the fallback, so its timestamp is unnecessary. Merge replacements by time, returning unset where appropriate.
+
+\sub{Why no distinction in that record can be lost}
+Fix a key. Query its current digit $v$. If unset, stop. For a test index $i$, overwrite position $i$ with the same key and another digit $w\ne v$. The result is $w$ exactly when $i$ is at or after the last occurrence. The threshold reveals its position.
+
+Now delete that occurrence in every subsequent probe. After $j<k$ such deletions the same threshold test identifies the next position. Ignore the already deleted indices. The first successful remaining index is the position sought. After $k$ deletions the ordinary read exposes precisely the fallback digit or absence. This reconstructs the invariant from the response function. Each probe is a separate allowed request.
+
+\sub{The leading term}
+For fixed $q,d,k$ and increasing $n$ the minimum number of bits is
+\[
+  \boxed{\quad (q-1)k\log_2 n + O_{q,d,k}(1).\quad}
+\]
+The final $k$ global positions are necessarily among the timed writes. At most $(q-1)k$ additional positions vary, and all labels and digits cost a bounded amount. Conversely, fix the final $k$ writes to one key. Choose $(q-1)k$ earlier positions and assign them in fixed groups of $k$ to the other keys. Fill the rest with the first key. Distinct choices give distinct records. The lower bound is the logarithm of $\binom{n-k}{(q-1)k}$.
+
+For $k=0$ and $n\ge q$, all $(d+1)^q-1$ nonempty maps occur. The packed reader in the experiment uses base $d+1$ and reserves zero for absence.
+\newpage
+\heading{03 \quad THE BOUNDARY}{When Undo costs the whole history}
+Two histories write $(A0,B0,A0)$ and $(A0,B0,B0)$. Every prefix gives identical values. Replace the second write by $A1$. The last read of $A$ now gives 0 in one world and 1 in the other. The last event was invisible until the intervention.
+
+\sub{Rewind alone}
+Distinct rewind behaviors are distinct paths of maps. Let $p_j(t)$ count paths after $t$ writes with $j$ populated keys. Initially $p_1(1)=qd$ and all other entries vanish. For $1\le j\le q$ and $t\ge1$,
+\[
+p_j(t+1)=[1+j(d-1)]p_j(t)+(q-j+1)d\,p_{j-1}(t).
+\]
+There is one way to leave the map unchanged, $j(d-1)$ ways to change an existing digit and $(q-j+1)d$ ways to populate a new key from a path with $j-1$ keys. Count distinct maps at the next step, regardless of how many writes realize the same transition. The first write is compulsory. Allowing an empty self-loop at time zero fails even for one key.
+
+For fast evaluation, put $i=j-1$, $b=d-1$ and $f(r)=(d+rb)^{n-1}$. Then
+\[
+p_{i+1}(n)=qd\binom{q-1}{i}(d/b)^i\Delta^i f(0).
+\]
+Here $\Delta$ is the forward difference. Substitution verifies the recurrence using $\Delta^i(rf(r))|_{r=0}=i[\Delta^if(0)+\Delta^{i-1}f(0)]$ for $i>0$. Sum over $i$ before rounding the bit cost.
+
+\sub{One additional power}
+Allow an ordinary read after any prefix, and optionally replace just the penultimate event in that prefix. For each populated key replace that event with a different digit at the key. Only the key written last keeps its original value. The ordinary prefix read supplies its digit. Repeat for every prefix, taking the first event directly. This reconstructs all $n$ events, including invisible repeats. The exact cost is $\lceil n\log_2(qd)\rceil$ bits.
+
+\key{\textbf{Stopping and forgetting have different tests.} A common answer authorizes stopping now. Discarding evidence requires agreement under every future operation that the machine has promised to support.}
+\newpage
+\heading{04 \quad THE MACHINE}{A direct test on five trained memories}
+The earlier 20 fits varied the lifetime penalty and delayed-recall supervision. This replay takes the five models trained with both additions. Two old keys are followed by writes to other addresses. Their digits differ between paired worlds with an identical suffix. A pair passes only if all four answers are right.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Reader & 32 later writes & 64 later writes\\
+\midrule
+Native trained memory & 175 / 2,560 & 0 / 2,560\\
+Set decay to 0.97 from the start & 2,447 / 2,560 & 502 / 2,560\\
+Four-byte record, direct read & 2,560 / 2,560 & 2,560 / 2,560\\
+Four-byte record, canonical neural read & 2,560 / 2,560 & 2,560 / 2,560\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The encoder receives all structured writes and no future query. The host resolves the final key and digit. The neural diagnostic evaluates each of the 70 possible writes twice in succession to satisfy the reader's two-slot requirement, then uses that output table. All five readers identified all 70 canonical cases. Direct lookup already solves the task. This test isolates a storage decision. It supplies the assignment semantics and changes the internal computation.
+
+\sub{How the 72-byte code works}
+Scan the invariant from newest position to oldest. Each timed occurrence specifies its key and digit. On its $k$th occurrence the key also announces whether a fallback exists and, if so, its digit. An unmarked position must belong to a key already at quota. If any announced fallback is pending, satisfy one at that position. Choose the lowest pending key. Otherwise a blank position is possible only if a fallback has already been satisfied. This greedy assignment is feasible whenever any assignment is. A pending key can move to the current blank, freeing its older position for whatever key would have used this one. Extra occurrences of a satisfied key do not change the record.
+
+The code counts these paths, grouping symmetric key states. A path with $i$ compulsory positions and $j$ places allowing extra blanks has $\binom{n-i+j-1}{j-1}$ expansions for $j>0$. With $j=0$ it requires $n=i$. Rank the path and its blank counts. The decoder uses only that integer and the public parameters.
+
+\sub{Evidence and limits}
+Small exhaustive checks compare every legal request with independent forward replay. One million-write example checks 27 requests including targeted deletions. The proofs are mathematical arguments with executable checks. No Lean check of this extension, autonomous extraction from prose, neural-state equivalence, speedup or novelty claim is made.
+\end{document}

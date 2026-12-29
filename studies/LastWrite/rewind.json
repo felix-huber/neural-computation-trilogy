@@ -1,0 +1,36 @@
+{
+  "small": [
+    {
+      "q": 1,
+      "d": 3,
+      "n": 4,
+      "rewind": 81,
+      "corrected": 81
+    },
+    {
+      "q": 2,
+      "d": 2,
+      "n": 6,
+      "rewind": 1816,
+      "corrected": 4096
+    },
+    {
+      "q": 3,
+      "d": 2,
+      "n": 5,
+      "rewind": 4296,
+      "corrected": 7776
+    },
+    {
+      "q": 2,
+      "d": 3,
+      "n": 5,
+      "rewind": 5382,
+      "corrected": 7776
+    }
+  ],
+  "n": 1048576,
+  "current": 25,
+  "rewind": 6291458,
+  "corrected": 6427020
+}

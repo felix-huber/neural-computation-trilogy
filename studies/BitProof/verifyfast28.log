@@ -1,0 +1,20 @@
+vm.swapusage: total = 3072.00M  used = 1708.56M  free = 1363.44M  (encrypted)
+Swapins:                                     4829716.
+Swapouts:                                    7033252.
+'Witness.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean +v4.37.1 $f.lean  0.18s user 0.13s system 110% cpu 0.287 total
+'Teaching.two_suffice' does not depend on any axioms
+'Teaching.one_insufficient' depends on axioms: [propext, Quot.sound]
+lean +v4.37.1 $f.lean  0.35s user 0.11s system 99% cpu 0.457 total
+'Transfer.two' depends on axioms: [propext]
+'Transfer.three' depends on axioms: [propext]
+'Transfer.counter' depends on axioms: [propext]
+lean +v4.37.1 $f.lean  0.09s user 0.10s system 97% cpu 0.197 total
+'Recovery.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.final_ok' depends on axioms: [propext, Classical.choice, Quot.sound, final_ok._native.native_decide.ax_1_1]
+lean +v4.37.1 $f.lean  181.07s user 0.44s system 99% cpu 3:01.56 total
+vm.swapusage: total = 3072.00M  used = 1700.56M  free = 1371.44M  (encrypted)
+Swapins:                                     4830068.
+Swapouts:                                    7033252.
+SUCCESS

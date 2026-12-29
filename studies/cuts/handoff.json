@@ -1,0 +1,82 @@
+{
+  "1": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 0,
+    "prefix": 192,
+    "last_keeps": 192,
+    "prefix_keeps": 0
+  },
+  "4": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 0,
+    "prefix": 192,
+    "last_keeps": 192,
+    "prefix_keeps": 0
+  },
+  "8": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 0,
+    "prefix": 192,
+    "last_keeps": 192,
+    "prefix_keeps": 0
+  },
+  "12": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 1,
+    "prefix": 192,
+    "last_keeps": 191,
+    "prefix_keeps": 0
+  },
+  "16": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 21,
+    "prefix": 178,
+    "last_keeps": 171,
+    "prefix_keeps": 13
+  },
+  "20": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 171,
+    "prefix": 27,
+    "last_keeps": 20,
+    "prefix_keeps": 164
+  },
+  "23": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 192,
+    "prefix": 0,
+    "last_keeps": 0,
+    "prefix_keeps": 192
+  },
+  "24": {
+    "both": 192,
+    "n": 192,
+    "changed": 192,
+    "right": 384,
+    "last": 192,
+    "prefix": 0,
+    "last_keeps": 0,
+    "prefix_keeps": 192
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "experiments": [
+    {
+      "id": "P01",
+      "n": 2016,
+      "question": "How many assignments first distinguish two states?",
+      "results": {
+        "shortest": {
+          "0": 1365,
+          "1": 538,
+          "2": 104,
+          "3": 9
+        },
+        "witness": [
+          10,
+          15,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "n": 64,
+      "question": "Can we drop the three-way terms or budget penalty?",
+      "results": {
+        "neither": {
+          "score_changes": 20,
+          "winner_changes": 4
+        },
+        "no_penalty": {
+          "score_changes": 16,
+          "winner_changes": 0
+        },
+        "no_triples": {
+          "score_changes": 8,
+          "winner_changes": 4
+        },
+        "ties": 2
+      }
+    },
+    {
+      "id": "P03",
+      "n": 768,
+      "question": "Does abort restore clean behavior for both assignment signs?",
+      "results": {
+        "leak": {
+          "any_future_including_now": 384,
+          "now": 140
+        },
+        "snapshot": {
+          "any_future_including_now": 0,
+          "now": 0
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "n": 768,
+      "question": "Does release retain an edit despite temporary agreement?",
+      "results": {
+        "erase_all": {
+          "any_future_including_now": 384,
+          "now": 140
+        },
+        "snapshot": {
+          "any_future_including_now": 0,
+          "now": 0
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "n": 36864,
+      "question": "Can inner release escape outer abort?",
+      "results": {
+        "abort_abort": {
+          "leaky_release": {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          "stack": {
+            "any_future_including_now": 0,
+            "now": 0
+          }
+        },
+        "abort_release": {
+          "leaky_release": {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          "stack": {
+            "any_future_including_now": 0,
+            "now": 0
+          }
+        },
+        "release_abort": {
+          "leaky_release": {
+            "any_future_including_now": 6528,
+            "now": 2764
+          },
+          "stack": {
+            "any_future_including_now": 0,
+            "now": 0
+          }
+        },
+        "release_release": {
+          "leaky_release": {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          "stack": {
+            "any_future_including_now": 0,
+            "now": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "n": 7680,
+      "question": "Can undo preserve a later different-field write?",
+      "results": {
+        "owner_aware": {
+          "any_future_including_now": 0,
+          "now": 0
+        },
+        "snapshot": {
+          "any_future_including_now": 3840,
+          "now": 1400
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "n": 1536,
+      "question": "Can undo preserve a later same-field write?",
+      "results": {
+        "owner_aware": {
+          "any_future_including_now": 0,
+          "now": 0
+        },
+        "unconditional_restore": {
+          "any_future_including_now": 768,
+          "now": 280
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "n": 64,
+      "question": "Can a cold restart recover flags from a winner and an index?",
+      "results": {
+        "bucket_sizes": [
+          10,
+          4,
+          25,
+          25
+        ],
+        "extra_bits": 5,
+        "indexed": {
+          "any_future_including_now": 0,
+          "now": 0
+        },
+        "six_bit": {
+          "any_future_including_now": 0,
+          "now": 0
+        },
+        "winner_only": {
+          "any_future_including_now": 60,
+          "now": 0
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "n": 192,
+      "question": "Which field can disappear unnoticed?",
+      "results": {
+        "by_bit": [
+          {
+            "shortest": {
+              "0": 3,
+              "1": 13,
+              "2": 13,
+              "3": 3
+            }
+          },
+          {
+            "shortest": {
+              "0": 29,
+              "1": 3
+            }
+          },
+          {
+            "shortest": {
+              "0": 5,
+              "1": 14,
+              "2": 11,
+              "3": 2
+            }
+          },
+          {
+            "shortest": {
+              "0": 15,
+              "1": 15,
+              "2": 2
+            }
+          },
+          {
+            "shortest": {
+              "0": 7,
+              "1": 15,
+              "2": 9,
+              "3": 1
+            }
+          },
+          {
+            "shortest": {
+              "0": 11,
+              "1": 16,
+              "2": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "n": 24576,
+      "question": "What if one undo target is chosen only after all six fields were overwritten?",
+      "results": {
+        "no_prior": {
+          "any_future_including_now": 12288,
+          "now": 4480
+        },
+        "packed_by_field": [
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          },
+          {
+            "any_future_including_now": 0,
+            "now": 0
+          }
+        ],
+        "previous_classes_per_current": [
+          64
+        ]
+      }
+    }
+  ]
+}

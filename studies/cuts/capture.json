@@ -1,0 +1,15 @@
+{
+  "seconds": 4.5177135830017505,
+  "device": "cpu",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "changes": [
+    3,
+    4,
+    6,
+    8,
+    10
+  ],
+  "rows": 9000
+}

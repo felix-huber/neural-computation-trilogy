@@ -1,0 +1,229 @@
+{
+  "experiments": [
+    {
+      "id": "N01",
+      "n": 51200,
+      "question": "Which complete pairs does each additional pass fix or spoil?",
+      "results": {
+        "1_to_2": {
+          "both": 31759,
+          "gained": 18940,
+          "lost": 12,
+          "neither": 489
+        },
+        "2_to_3": {
+          "both": 49786,
+          "gained": 274,
+          "lost": 913,
+          "neither": 227
+        },
+        "3_to_4": {
+          "both": 49377,
+          "gained": 596,
+          "lost": 683,
+          "neither": 544
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "n": 25600,
+      "question": "Which complete pairs change success with matched host filtering at pass two?",
+      "results": {
+        "both": 25131,
+        "gained": 253,
+        "lost": 184,
+        "neither": 32
+      }
+    },
+    {
+      "id": "N03",
+      "n": 25600,
+      "question": "How does matched mixed-depth training change full-pair success at passes one and two?",
+      "results": {
+        "1": {
+          "both": 15375,
+          "gained": 968,
+          "lost": 53,
+          "neither": 9204
+        },
+        "2": {
+          "both": 25117,
+          "gained": 24,
+          "lost": 441,
+          "neither": 18
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "n": 102400,
+      "question": "If passes one and two agree on all seven digits of a complete bank, can they be wrong?",
+      "results": {
+        "accepted": 69452,
+        "correct_changed": 521,
+        "correct_stable": 68808,
+        "final_differs": 610,
+        "wrong_changed": 94,
+        "wrong_stable": 29
+      }
+    },
+    {
+      "id": "N05",
+      "n": 100,
+      "question": "Do pass-two mask-only hidden-state differences coexist with perfect native pair scores?",
+      "results": {
+        "shifted": {
+          "mask_only_nonzero": 40,
+          "mask_only_nonzero_and_native_perfect": 3,
+          "masked_and_zeroed_nonzero": 0,
+          "models": 40
+        },
+        "unshifted": {
+          "mask_only_nonzero": 0,
+          "mask_only_nonzero_and_native_perfect": 0,
+          "masked_and_zeroed_nonzero": 0,
+          "models": 60
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "n": 51200,
+      "question": "On partial writes at pass two, which side of each pair survives?",
+      "results": {
+        "both": 980,
+        "neither": 206,
+        "release_only": 7,
+        "rollback_only": 50007
+      }
+    },
+    {
+      "id": "N07",
+      "n": 51200,
+      "question": "Does hiding one bank change which partial branch fails as depth increases?",
+      "results": {
+        "host0": [
+          {
+            "both": 410,
+            "neither": 7703,
+            "release_only": 6,
+            "rollback_only": 17481
+          },
+          {
+            "both": 868,
+            "neither": 128,
+            "release_only": 7,
+            "rollback_only": 24597
+          },
+          {
+            "both": 1079,
+            "neither": 184,
+            "release_only": 9,
+            "rollback_only": 24328
+          },
+          {
+            "both": 1173,
+            "neither": 346,
+            "release_only": 19,
+            "rollback_only": 24062
+          }
+        ],
+        "host1": [
+          {
+            "both": 72,
+            "neither": 8098,
+            "release_only": 3,
+            "rollback_only": 17427
+          },
+          {
+            "both": 112,
+            "neither": 78,
+            "release_only": 0,
+            "rollback_only": 25410
+          },
+          {
+            "both": 121,
+            "neither": 139,
+            "release_only": 3,
+            "rollback_only": 25337
+          },
+          {
+            "both": 131,
+            "neither": 241,
+            "release_only": 5,
+            "rollback_only": 25223
+          }
+        ]
+      }
+    },
+    {
+      "id": "N08",
+      "n": 823543,
+      "question": "What population ceiling does deleting the old bank impose on exact partial release?",
+      "results": {
+        "address_strings_by_keys_covered": [
+          0,
+          7,
+          2646,
+          63210,
+          294000,
+          352800,
+          105840,
+          5040
+        ],
+        "optimal_expected_success": 0.023620317903254598,
+        "worst_case_hidden_digits": 6,
+        "worst_case_required_extra_bits": 20
+      }
+    },
+    {
+      "id": "N09",
+      "n": 20480,
+      "question": "What errors survive cross-seed whole-answer plurality at pass two, breaking ties in model ID order?",
+      "results": {
+        "1": {
+          "correct": 0,
+          "wrong": 0
+        },
+        "2": {
+          "correct": 3,
+          "wrong": 0
+        },
+        "3": {
+          "correct": 45,
+          "wrong": 14
+        },
+        "4": {
+          "correct": 363,
+          "wrong": 0
+        },
+        "5": {
+          "correct": 20055,
+          "wrong": 0
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "n": 25600,
+      "question": "With two planted digit faults, how does saving parity before versus after corruption affect recovery?",
+      "results": {
+        "exact2": {
+          "exact": 25600,
+          "extra_queries": 0,
+          "refused": 0,
+          "wrong": 0
+        },
+        "late": {
+          "exact": 0,
+          "extra_queries": 0,
+          "refused": 24600,
+          "wrong": 1000
+        }
+      }
+    }
+  ],
+  "reference_anchors": 62,
+  "scope": "Post hoc reanalysis of archived Final100 measurements. Models reuse panels. N08 is an exact population calculation. N10 repeats the same 256 planted controls across 100 models."
+}

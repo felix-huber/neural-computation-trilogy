@@ -1,0 +1,274 @@
+{
+  "minimum_pairs": {
+    "3": 87,
+    "5": 75,
+    "7": 75,
+    "9": 75
+  },
+  "results": {
+    "exact": {
+      "bad_cells": 0,
+      "by_operator": [
+        0,
+        0,
+        0
+      ],
+      "adaptive": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 3
+      },
+      "repeat3": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 9
+      },
+      "square": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 4
+      },
+      "7": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 7
+      },
+      "11": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 11
+      },
+      "15": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 15
+      },
+      "19": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 19
+      }
+    },
+    "packed": {
+      "bad_cells": 0,
+      "by_operator": [
+        0,
+        0,
+        0
+      ],
+      "adaptive": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 3
+      },
+      "repeat3": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 9
+      },
+      "square": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 4
+      },
+      "7": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 7
+      },
+      "11": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 11
+      },
+      "15": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 15
+      },
+      "19": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 19
+      }
+    },
+    "unrefit": {
+      "bad_cells": 253,
+      "by_operator": [
+        90,
+        90,
+        73
+      ],
+      "adaptive": {
+        "correct": 1,
+        "wrong": 121,
+        "refuse": 178,
+        "calls": 3
+      },
+      "repeat3": {
+        "correct": 1,
+        "wrong": 121,
+        "refuse": 178,
+        "calls": 9
+      },
+      "square": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 4
+      },
+      "7": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 7
+      },
+      "11": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 11
+      },
+      "15": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 15
+      },
+      "19": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 19
+      }
+    },
+    "refit": {
+      "bad_cells": 9,
+      "by_operator": [
+        0,
+        7,
+        2
+      ],
+      "adaptive": {
+        "correct": 280,
+        "wrong": 7,
+        "refuse": 13,
+        "calls": 3
+      },
+      "repeat3": {
+        "correct": 280,
+        "wrong": 7,
+        "refuse": 13,
+        "calls": 9
+      },
+      "square": {
+        "correct": 276,
+        "wrong": 5,
+        "refuse": 19,
+        "calls": 4
+      },
+      "7": {
+        "correct": 296,
+        "wrong": 0,
+        "refuse": 4,
+        "calls": 7
+      },
+      "11": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 11
+      },
+      "15": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 15
+      },
+      "19": {
+        "correct": 300,
+        "wrong": 0,
+        "refuse": 0,
+        "calls": 19
+      }
+    },
+    "raw": {
+      "bad_cells": 273,
+      "by_operator": [
+        90,
+        90,
+        93
+      ],
+      "adaptive": {
+        "correct": 0,
+        "wrong": 45,
+        "refuse": 255,
+        "calls": 3
+      },
+      "repeat3": {
+        "correct": 0,
+        "wrong": 45,
+        "refuse": 255,
+        "calls": 9
+      },
+      "square": {
+        "correct": 0,
+        "wrong": 6,
+        "refuse": 294,
+        "calls": 4
+      },
+      "7": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 7
+      },
+      "11": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 11
+      },
+      "15": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 15
+      },
+      "19": {
+        "correct": 0,
+        "wrong": 0,
+        "refuse": 300,
+        "calls": 19
+      }
+    }
+  },
+  "one_fault": 18900,
+  "two_fault": {
+    "original": 0,
+    "wrong": 5,
+    "received": [
+      0,
+      0,
+      4,
+      0,
+      9,
+      4,
+      3
+    ]
+  }
+}

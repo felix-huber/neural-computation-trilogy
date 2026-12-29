@@ -1,0 +1,130 @@
+{
+  "experiments": [
+    {
+      "id": "L01",
+      "n": 173,
+      "question": "Can a second projection split every pair that repeats of the original probe confuse?",
+      "results": {
+        "best_single_split": 172,
+        "first_two_split": 173,
+        "repeated_original_split": 0
+      }
+    },
+    {
+      "id": "L02",
+      "n": 14112,
+      "question": "May any one probe be erased with its index known while correcting two substitutions?",
+      "results": {
+        "deletion_distances": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "full_distance": 6
+      }
+    },
+    {
+      "id": "L03",
+      "n": 960,
+      "question": "How many reads buy uniqueness when two symbols become valid outliers?",
+      "results": {
+        "clean_reads": {
+          "3": 14,
+          "4": 50
+        },
+        "reads": {
+          "3": 333,
+          "4": 627
+        },
+        "replacement": 126
+      }
+    },
+    {
+      "id": "L04",
+      "n": 2220,
+      "question": "Can an attacker force a six-read miscorrection that a seventh read detects?",
+      "results": {
+        "seven_refused": 2220,
+        "six_wrong": 2220
+      }
+    },
+    {
+      "id": "L05",
+      "n": 2220,
+      "question": "Does requiring every rival outside radius three prevent premature commitments?",
+      "results": {
+        "clean_guarded_reads": {
+          "4": 6,
+          "5": 58
+        },
+        "guarded_refusals": 2220,
+        "radius_two_only_wrong": 2220
+      }
+    },
+    {
+      "id": "L06",
+      "n": 384,
+      "question": "Can the same zero-label feature replacement be committed or undone before a shared lesson?",
+      "results": {
+        "abort_correct": 384,
+        "commit_correct": 384,
+        "original_fp8_silent_after_lesson": 58,
+        "stale_precision_wrong_accept": 384,
+        "zero_rhs_identical": 384
+      }
+    },
+    {
+      "id": "L07",
+      "n": 384,
+      "question": "Does a leaked extra zero-label feature always force codebook refusal?",
+      "results": {
+        "changed_exact_weights": 381,
+        "correct_id": 10,
+        "refused": 364,
+        "wrong_id": 10
+      }
+    },
+    {
+      "id": "L08",
+      "n": 1920,
+      "question": "Can deleting a superseded replacement preserve every independent later replacement?",
+      "results": {
+        "retain_both_wrong": 1920,
+        "selective_exact": 1920,
+        "whole_reset_wrong": 1920
+      }
+    },
+    {
+      "id": "L09",
+      "n": 1344,
+      "question": "Can opposing read errors repair an unrevoked first-coordinate replacement?",
+      "results": {
+        "read_fault_repaired": 1344,
+        "same_fault_after_stale_source_wrong": 1344
+      }
+    },
+    {
+      "id": "L10",
+      "n": 512,
+      "question": "What if cached readings straddle rollback of a sign replacement?",
+      "results": {
+        "outcomes": {
+          "0_stale_clean": 64,
+          "1_stale_clean": 64,
+          "2_stale_clean": 64,
+          "3_stale_clean": 2,
+          "3_stale_refuse": 62,
+          "4_stale_refuse": 62,
+          "4_stale_wrong": 2,
+          "5_stale_wrong": 64,
+          "6_stale_wrong": 64,
+          "7_stale_wrong": 64
+        }
+      }
+    }
+  ]
+}

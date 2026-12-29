@@ -1,0 +1,21 @@
+{b} [99, 990, 990, 9709, 1801, 990, 990, 9619] [990, 990, 990, 990, 990, 971, 990, 982, 750, 976]
+({b}) [601, 990, 990, 9880, 5779, 990, 990, 9869] [990, 972, 989, 981, 990, 990, 988, 990, 990, 989]
+(({b})) [143, 990, 990, 9898, 3574, 990, 990, 9899] [990, 990, 989, 990, 990, 990, 990, 990, 990, 990]
+((({b}))) [99, 987, 926, 9727, 2740, 985, 909, 9659] [909, 871, 987, 979, 989, 974, 990, 989, 983, 988]
+ {b}  [99, 990, 990, 9678, 2673, 990, 990, 9711] [990, 843, 948, 990, 990, 990, 990, 990, 990, 990]
+raw centered single0 singleALL wrongALL contrast one0 oneALL [1041, 4947, 4886, 48892, 16567, 4945, 4869, 48757]
+uniform and skew per 495000 [493545, 486497]
+stable, copy errors, successor errors [4520, 0, 4520]
+stable / errors for copy / errors for successor [936, 0, 936]
+new ( {b} ) copy 989 target mod10 989
+stable / errors for copy / errors for successor [0, 0, 0]
+new (({b}))  copy 600 target mod10 600
+stable / errors for copy / errors for successor [900, 0, 900]
+new (((({b})))) copy 990 target mod10 990
+stable / errors for copy / errors for successor [0, 0, 0]
+new {b}+0 copy 112 target mod10 112
+stable / errors for copy / errors for successor [0, 0, 0]
+new {b}+1 copy 110 target mod10 102
+stable / errors for copy / errors for successor [0, 0, 0]
+new ({b}+1)%10 copy 101 target mod10 100
+compact guard matched explicit reference votes on 10890 cases

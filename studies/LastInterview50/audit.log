@@ -1,0 +1,16 @@
+All 16,384 composition programs identified by the five actual packets.
+whole maps {'blind': 50, 'independent': 39, 'repeated': 0, 'shuffled': 0, 'truthful': 50, 'crossed': 50, 'legal_repeat': 0}
+budget {'40': 0, '80': 37, '160': 50, '320': 50, '640': 50}
+native {'rollback': 25581, 'release': 779, 'both': 778}
+wrong-first, wrong digits, shifted hits, hold-native [12386, 34564, 55, 364]
+all_gap 2 9.0 13 50
+failed_gap 2 8.0 13 50
+cross_gap 1 1.0 1 50
+add 55
+decay 68
+shift 43
+shift_updates 115
+updates 83
+times in seconds, summed {'load': 0.15429745797882788, 'blind': 1.086688585972297, 'assign': 0.10539545805659145, 'cross': 0.047445834963582456, 'native': 1.9719326690246817}
+direct, compiled, unpack, audit and export, transcript fit 0.029170416048145853 0.030151417988236062 0.0031013339466881007 0.011290501031908207 0.054483953965245746
+nested, wrong-law hits, wrong-law hits by depth 16000 1116 [1052, 63, 1, 0, 0]

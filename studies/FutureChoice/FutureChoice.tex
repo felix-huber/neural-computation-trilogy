@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,xcolor}
+\definecolor{ink}{HTML}{142638}
+\definecolor{sea}{HTML}{006862}
+\definecolor{fog}{HTML}{EAF5F2}
+\definecolor{graytext}{HTML}{496275}
+\pagestyle{myheadings}
+\markright{\small\textrm{\color{graytext}SCIENCE OF CONSEQUENCE\quad / \quad RESEARCH NOTE II\qquad 28 DEC 2026}}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\newcommand{\heading}[2]{\noindent{\color{sea}\rmfamily\bfseries #1}\par
+{\bfseries\huge #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\large\color{sea}#1}\par}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\ok}{\mathrm{OK}}
+\newcommand{\prog}{\mathcal P}
+\newcommand{\safe}{\mathcal S}
+\newcommand{\Reach}{\mathcal L}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\begin{document}
+\color{ink}
+\heading{01 \quad THE EXPERIMENT}{The price of choosing later}
+\textit{When do single interventions determine the consequences of changing an entire history?}
+
+A machine makes one of two writes. It then processes the same long sequence in both worlds. We keep its final memory. We even keep the final memory from every run in which one eligible write is omitted. Can we recover what the machine would say if we withdrew the entire later sequence?
+
+\key{\textbf{Across five frozen checkpoints, both worlds produced identical archives, down to the last bit. Withdrawing the suffix changed the winning digit on at least one query in every checkpoint.}}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Seed & Later writes & Records per world & Unequal bits & Changed queries\\
+\midrule
+101&288&290&0&2/7\\
+202&336&338&0&2/7\\
+303&256&258&0&2/7\\
+404&336&338&0&2/7\\
+505&336&338&0&1/7\\
+\bottomrule
+\end{tabular}
+\end{center}
+We start with eight fixed context writes. The next write is either address 1, digit 8 or address 2, digit 5. Each archive holds the unedited endpoint plus all single omissions outside the context. A record is the first block's recurrent matrix and its key and value slots, 65,536 bits in total. The history, branch label and input log are unavailable to the reader.
+
+For seed 202, the two archives agree on 22,151,168 bits each. Removing the common suffix produces the two digit vectors
+\[
+ (2,8,8,9,7,1,0) \qquad (2,3,5,9,7,1,0).
+\]
+One bit identifying the branch would have resolved the choice for this pair, given both candidate histories. A much larger archive of the wrong observations cannot do so.
+
+\sub{Why this matters}
+No reader of the identical archives can guarantee both outputs. A more powerful model or longer reasoning budget cannot repair that interface. The machine can preserve the option to answer by recording a distinction while the two histories still differ.
+
+We checked suffix lengths in increments of 16 on one pseudorandom stream and selected the first sampled collision for each model. These are constructed existence witnesses. They provide no estimate of collision prevalence or exact first collision time.
+
+\newpage
+\heading{02 \quad WHEN EDITS COMPOSE}{A calculation that should have worked}
+For a scalar-decay vector recurrence $s_i=g s_{i-1}+a_i$ with $g\ne0$, let $s$ be the original endpoint and $\delta_i=s_{\setminus i}-s$ the effect of deleting write $i$. Deletion removes the whole step, including its decay. The remaining transformations stay fixed.
+
+\key{\textbf{Transport identity in exact arithmetic.} For any subset $D$ of deleted positions,
+\[
+ s_{\setminus D}=s+\sum_{i\in D}g^{-|\{j\in D:j>i\}|}\delta_i .
+\]
+An earlier intervention changes its effect each time a later decay step disappears.}
+\textbf{Proof.} Delete in chronological order. Suppose previous deletions have changed the input of step $i$ by $b$ and its untouched suffix acts as $z\mapsto uz+v$. The current endpoint displacement is $ugb$. Omitting $i$ changes it to $ub+\delta_i$. Iterate this rule. \proofend
+
+\sub{An exhaustive short-history test}
+For each of five frozen Slot20 C checkpoints we supplied two fixed context writes and twelve editable writes. Calibration used the original and twelve single omissions. We tested all $5(2^{12}-13)=20{,}415$ remaining deletion masks against direct subsequence replay. A disagreement means at least one of seven winning digits changed.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Reconstruction procedure & Disagreeing histories\\
+\midrule
+Apply the transport rule to the matrix and rebuild the slots & \textbf{0}\\
+Add the single effects without correcting decay & 9,336\\
+Transport the matrix but keep the old slots & 19,802\\
+Rebuild the slots and zero the matrix & 14,878\\
+Apply the transport rule directly to nonlinear output logits & 18,772\\
+\bottomrule
+\end{tabular}
+\end{center}
+The winning arm also stored each event's key and value and selected the last eight surviving events. Matrix arithmetic alone was insufficient for the complete readout. Maximum absolute matrix error was $8.05\cdot10^{-7}$ and logit error $6.75\cdot10^{-5}$. The agreement concerns predictions relative to replay, with no assertion of correct task answers or exact floating-point state.
+
+The weights were frozen. The calibration is expensive and direct replay is a legitimate baseline. If the event log is already available, computing from it may be simpler.
+
+\newpage
+\heading{03 \quad THE GENERAL CASE}{Which changes survive the journey?}
+Let $B_i(x)$ be the nominal endpoint reached from a possible prefix state $x$ at site $i$. Let $C_i(x)$ be the endpoint if that site is changed. Both include the ordinary later suffix. Include states reachable by earlier changes in the domain.
+
+\key{There exists an endpoint-only repair $H_i$ with $C_i=H_i\circ B_i$ exactly when
+\[
+ B_i(x)=B_i(z)\quad\Longrightarrow\quad C_i(x)=C_i(z).
+\]}
+\textbf{Proof.} Necessity follows by applying $H_i$. For sufficiency define $H_i$ on each attained endpoint by the common edited value in its fiber. When the property holds at each site, applying the corresponding repairs chronologically works by induction. This is an existence result. Efficiently finding and storing the maps requires a separate argument.
+
+\sub{Why a local inverse can be wrong}
+For invertible affine linear parts $A_i$, write $U_i$ for the linear part of the unedited suffix. A prefix perturbation $b$ arrives at the endpoint as $U_iA_i b$. Deleting the step must transport this perturbation to $U_i b$. Thus the update of the displacement is
+\[
+ d\leftarrow (U_i A_i^{-1}U_i^{-1})\,d+\delta_i .
+\]
+The conjugation changes coordinates from the local frame to the final one. It need not commute with the other repairs. We checked 64 sequences of ten integer affine maps with determinant one, using arbitrary-precision integers and every deletion mask.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Rule & Failures in 65,536 cases\\
+\midrule
+Conjugate the inverse into the final frame & 0\\
+Apply the local inverse directly & 63,944\\
+Only add the single effects & 64,691\\
+Use the correct maps in reverse order & 64,772\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Where the arithmetic ceases to help}
+For $0<g<1$, the coefficient of an early deletion can grow exponentially with the number of later deletions. Under repeated identical suffix writes, maximum absolute reconstruction error at length 128 ranged from approximately 0.049 to 1.080. The two full archives remained distinguishable through 2,048 repeated writes on the sampled pair. Instability alone does not establish impossibility. Page 1 uses a different, varied suffix and an explicit equality check.
+
+\newpage
+\heading{04 \quad A LIMIT ON LOCAL TESTS}{How many edits can hide a failure?}
+A reset word $R$ sends every admissible incoming state to the same state $z$. Take two different histories with different observable results and append $k+1$ copies of $R$.
+
+\key{\textbf{Bounded intervention theorem.} If changes affect at most $k$ of those copies and each changed copy applies the same deterministic map in both worlds, every such terminal observation agrees. Removing all copies can still distinguish the worlds.}
+\textbf{Proof.} At least one copy is intact. That copy sends both states to $z$. Every subsequent common transformation preserves equality. The argument applies simultaneously to the whole table of allowed interventions. \proofend
+
+In the block-deletion experiment with 32 identical reset blocks, exactly one of the $2^{32}$ masks can expose the original difference. It removes every block. A single rollback command targeting the boundary asks for that very mask. Counting API calls and counting disturbed positions give radically different test budgets.
+
+\sub{Can a learned recurrent block actually reset?}
+For the five checkpoints we fixed a 512-write word, the two-row CPU execution path, and the 70-symbol write alphabet. The following is a numerical certificate under explicit assumptions. The scalar decay is positive, each update adds a state-independent matrix, and the arithmetic is coordinatewise monotone. All allowed writes kept the extrema of $[-16,16]^{1024}$ inside this box. The two extreme inputs converged exactly on the same nonzero coordinates. Eight writes replace all key and value slots.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Seed & 101 & 202 & 303 & 404 & 505\\
+\midrule
+First checked equality of extrema & 320 & 332 & 277 & 325 & 309\\
+Distinct states after a fresh write & 70 & 70 & 70 & 70 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+Monotonicity then sandwiches every intermediate input between equal endpoints. Bit comparisons used a fixed CPU kernel. The incoming slots must be ordinary finite slot arrays of the prescribed shape. No proof about other kernels, changing context-dependent writes or the full language model follows.
+
+The $2^{32}$ claim is a deduction under the reset hypothesis, not a count of executed trials. A continuous check ran four successive hidden writes, each followed by two reset blocks, for each checkpoint. Every reset returned the identical reference state.
+
+\newpage
+\heading{05 \quad THE PRICE OF DELAY}{How much is one future question worth?}
+Start in the public reset state. Write one of 64 distinct events, then append $k+1$ reset blocks. Repeat this construction $d$ times with independent choices. Each event gives a distinct target state at its own boundary. After the archive is sealed, someone names one boundary and asks for its exact state. The original source is unavailable except for a permitted $q$-bit response to that particular request.
+
+\key{\textbf{Late choice theorem.} For $d$ independent $a$-bit choices with distinguishable target states, the exact worst-case size of the extra fixed-width archive is
+\[
+ b^* = d\,\max(0,a-q).
+\]
+The same bound holds given all common terminal tests disturbing at most $k$ reset blocks.}
+\textbf{Proof.} Associate each history with its $b$-bit archive and the vector of replies it would receive for each of the $d$ possible requests. If two histories gave the same tuple, the reader could not distinguish any coordinate. Hence $2^{ad}\le 2^b(2^q)^d$. Conversely retain $a-q$ bits per choice and request the missing bits for the selected coordinate, or request the whole coordinate when $q\ge a$. All bounded tests are constant across histories by the reset theorem. \proofend
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Fresh reply bits for the chosen index & 0&1&2&3&4&5&6\\
+Retained payload, $d=32$, $a=6$ &192&160&128&96&64&32&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the index arrives before sealing, only six bits are needed with no reply. A late request costs 192 bits for the same six-bit answer. The charge is for keeping the choice open.
+
+\sub{A matching implementation}
+Two FP16 change readings from coordinates $(0,6)$ were decoded with the existing joint table from \emph{One Machine}. We tested all 70 writes after a reset per checkpoint and kept a 64-event subset for bit packing. In each checkpoint one 32-choice sequence was packed at all seven budgets. All $5\cdot32\cdot7=1,120$ requested restorations reproduced the target matrix and slots bit for bit.
+
+The upper bound uses a supplied reply source, shared model, common reset state, known ordering and table. It counts only payload. Storing an event ID directly is sufficient whenever the writer already knows it. The packing test and the shorter continuous-chain check are distinct.
+
+\newpage
+\heading{06 \quad POSITIONING}{Where the research claim belongs}
+The static common-policy test has close prior art. A better question for this programme is which \emph{changes to a trained machine} can be compiled exactly, and which destroy the information needed by a later request.
+
+\sub{Three strands of prior work}
+\textbf{Decision-making.} Vayanos, Georghiou and Yu's Lemma 1 gives the per-policy adversarial completions for a common observation. Javdani et al.'s Theorem 1 characterizes stopping through cutting incompatible sets. Renkin et al.'s Theorem 1 requires successor closure for a finite-state implementation. See the accompanying literature note for seven primary-source comparisons.
+
+\textbf{Automata and communication.} The constant action of a reset word is classical in synchronizing automata. See Volkov, \emph{List of Results on the \v{C}ern\'y Conjecture and Reset Thresholds for Synchronizing Automata}, arXiv:2508.15655. Late choice is an instance of one-way indexing. See Roughgarden, \emph{Communication Complexity}, Lecture 2, on Index. Our counting argument explicitly allows a new reply after the index arrives.
+
+\textbf{Neural computation.} MacKay, Vicol, Ba and Grosse, \emph{Reversible Recurrent Neural Networks}, arXiv:1810.10999, already address the information cost of reversing finite-precision forgetting. Here the object of recovery is a selected counterfactual execution. This note offers no priority claim for the component results.
+
+\sub{What was verified}
+Lean 4.37.1 checked the factorization criterion, reset argument, joint blindness, counting inequality, bit bound, split identity and scalar transport step. Four closed false controls were rejected. The affine matrix derivation, information-theoretic construction and floating-point assumptions are separate. All checkpoints are previously trained Slot20 C models with explicit binding supervision. The experiments involve a first-block memory probe with a host specifying deletions. They do not measure autonomous rollback, improved language modeling or a throughput gain.
+
+\sub{The test that would change the recommendation}
+Give two systems the same source access, storage and deadlines. Withhold the future rollback target. Compare a compact event log and replay with learned state plus a compiled edit operator. Include source reads, restoration of slots, and the next learning update. If the event log attains the same contract more cheaply, keep it.
+
+\key{\textbf{Design rule.} Before discarding a distinction, ask which future decision would need it, when that decision will be made, and who can still supply the missing evidence.}
+\newpage
+\heading{07 \quad A POSITIVE RESULT FOR PAPER I}{When are small edits enough?}
+Let $f$ be a nonzero scalar discrepancy on length-$n$ binary edit masks over a field. Zero denotes the ordinary step. At cut $i$ form a matrix with one row per length-$i$ prefix, one column per remaining suffix, and entries $f(uv)$. Let $r_i$ be its rank. Let $s_i$ be the rank after keeping only rows whose last bit is zero, for $i\ge1$. Define
+\[
+ L=\sum_{i=1}^n(r_{i-1}-s_i),\qquad J=\{i:r_i>s_i\}.
+\]
+The ordinary step restricts each preceding row to suffixes beginning with zero, so $s_i\le r_{i-1}$. A rank drop counts independent future responses lost through that restriction.
+
+\key{\textbf{Edit witness bound.} Some nonzero discrepancy occurs on a mask supported entirely in $J$. In particular the fewest edits needed to expose an error satisfy
+\[
+ \min_{f(u)\ne0}|u|_1\ \le\ |J|\ \le\ L .
+\]}
+
+\textbf{Proof.} Start from any failing word and work from right to left. At position $i$ outside $J$, every row is a linear combination of ordinary-ending rows. Its nonzero entry at the current suffix forces some ordinary-ending row to have a nonzero entry at the same suffix. Replace the prefix by that row's prefix. This leaves all already settled positions unchanged. Finally, $r_0=r_n=1$, so $\sum_i(r_i-s_i)=L$. Each position of $J$ contributes at least one. \proofend
+
+\sub{A usable bound from the implementation}
+Suppose the discrepancy is a linear readout of a $d$-dimensional state, with a fixed nonzero start and two linear maps per position. If all ordinary maps are invertible, a witness uses at most $d-1$ edits. Indeed, the span of reachable states starts at dimension one. Each ordinary image preserves dimension. Wherever it spans the next reachable space, its suffix responses already span all rows, excluding that site from $J$. At most $d-1$ sites can increase dimension.
+
+The bound is sharp. Start at the first basis vector, take identity as ordinary, advance one basis vector on each edit and read the last coordinate. By contrast, the all-edits-only discrepancy has $r_i=1$ throughout but $s_i=0$ at every step. Width alone gives no such bound with singular transitions.
+
+\textbf{Check.} Exhaustive enumeration of the 65,535 nonzero four-bit Boolean tables over the two-element field confirmed both inequalities. The outer bound was tight with positive edit count in 1,033 cases. This page is a mathematical proof with a finite check, separate from the Lean core. The full response table can itself be exponentially costly to obtain.
+\end{document}

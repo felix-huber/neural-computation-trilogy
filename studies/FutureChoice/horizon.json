@@ -1,0 +1,272 @@
+[
+  {
+    "seed": 101,
+    "first_collision": null,
+    "records": [
+      {
+        "n": 8,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 3.903406626815098e-07
+      },
+      {
+        "n": 32,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.8928622431024777e-05
+      },
+      {
+        "n": 64,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.0002720550524606402
+      },
+      {
+        "n": 128,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.11873288248241232
+      },
+      {
+        "n": 256,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6263865139335394
+      },
+      {
+        "n": 512,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6263865139335394
+      },
+      {
+        "n": 1024,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6263865139335394
+      },
+      {
+        "n": 2048,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6263865139335394
+      }
+    ]
+  },
+  {
+    "seed": 202,
+    "first_collision": null,
+    "records": [
+      {
+        "n": 8,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 4.322667627176813e-07
+      },
+      {
+        "n": 32,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.8417125652980815e-05
+      },
+      {
+        "n": 64,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.00027597000469281596
+      },
+      {
+        "n": 128,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.09283558033055028
+      },
+      {
+        "n": 256,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.494228231254965
+      },
+      {
+        "n": 512,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.494228231254965
+      },
+      {
+        "n": 1024,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.494228231254965
+      },
+      {
+        "n": 2048,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.494228231254965
+      }
+    ]
+  },
+  {
+    "seed": 303,
+    "first_collision": null,
+    "records": [
+      {
+        "n": 8,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 5.034399078729379e-07
+      },
+      {
+        "n": 32,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6843059135074334e-05
+      },
+      {
+        "n": 64,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.0006574285505713817
+      },
+      {
+        "n": 128,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.0797513648867607
+      },
+      {
+        "n": 256,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.2134457293723244
+      },
+      {
+        "n": 512,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.2134457293723244
+      },
+      {
+        "n": 1024,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.2134457293723244
+      },
+      {
+        "n": 2048,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.2134457293723244
+      }
+    ]
+  },
+  {
+    "seed": 404,
+    "first_collision": null,
+    "records": [
+      {
+        "n": 8,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 4.725304677544173e-07
+      },
+      {
+        "n": 32,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.092262171042968e-05
+      },
+      {
+        "n": 64,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.00021821063213689484
+      },
+      {
+        "n": 128,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.04947973887896917
+      },
+      {
+        "n": 256,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6864235810935497
+      },
+      {
+        "n": 512,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6864235810935497
+      },
+      {
+        "n": 1024,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6864235810935497
+      },
+      {
+        "n": 2048,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.6864235810935497
+      }
+    ]
+  },
+  {
+    "seed": 505,
+    "first_collision": null,
+    "records": [
+      {
+        "n": 8,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 5.249646523042273e-07
+      },
+      {
+        "n": 32,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.8094340184182656e-05
+      },
+      {
+        "n": 64,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.0004151733017172532
+      },
+      {
+        "n": 128,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 0.1284557599620113
+      },
+      {
+        "n": 256,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.5300563115160912
+      },
+      {
+        "n": 512,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.5300563115160912
+      },
+      {
+        "n": 1024,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.5300563115160912
+      },
+      {
+        "n": 2048,
+        "same_full_state": false,
+        "same_single_archive": false,
+        "max_error": 1.5300563115160912
+      }
+    ]
+  }
+]

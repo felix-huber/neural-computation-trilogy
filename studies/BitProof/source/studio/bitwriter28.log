@@ -1,0 +1,11 @@
+vm.swapusage: total = 3072.00M  used = 1740.56M  free = 1331.44M  (encrypted)
+Swapins:                                     4827381.
+Swapouts:                                    7033252.
+'Probe.sharedWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.renamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+vm.swapusage: total = 3072.00M  used = 1740.56M  free = 1331.44M  (encrypted)
+vm.swapusage: total = 3072.00M  used = 1740.56M  free = 1331.44M  (encrypted)
+vm.swapusage: total = 3072.00M  used = 1740.56M  free = 1331.44M  (encrypted)
+Swapins:                                     4827425.
+Swapouts:                                    7033252.
+SUCCESS

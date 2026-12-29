@@ -1,0 +1,20 @@
+'Witness.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teaching.two_suffice' does not depend on any axioms
+'Teaching.one_insufficient' depends on axioms: [propext, Quot.sound]
+'Transfer.two' depends on axioms: [propext]
+'Transfer.three' depends on axioms: [propext]
+'Transfer.counter' depends on axioms: [propext]
+'Placement.unique' depends on axioms: [unique._native.native_decide.ax_1_1]
+'Probe.sharedWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.renamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.final_ok' depends on axioms: [propext, Classical.choice, Quot.sound, final_ok._native.native_decide.ax_1_1]
+'Recovery.zero_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.moved_ok' depends on axioms: [propext, Classical.choice, Quot.sound, moved_ok._native.native_decide.ax_1_1]
+'Recovery.reject' depends on axioms: [propext, Classical.choice, reject._native.native_decide.ax_1_1]
+Rejected planted false statement decide
+Rejected planted false statement decide
+Rejected planted false statement native_decide
+Design enumeration reproduced
+FULL_PASS

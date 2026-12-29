@@ -1,0 +1,124 @@
+{
+  "experiments": [
+    {
+      "id": "A01",
+      "question": "Does the same SET depend on the speaker?",
+      "n": 144,
+      "fault": "open_write",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A02",
+      "question": "Can a stranger grant authority?",
+      "n": 144,
+      "fault": "open_grant",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A03",
+      "question": "Does quoting a valid transfer disable it?",
+      "n": 144,
+      "fault": "execute_quote",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A04",
+      "question": "Can abort restore the grantor while retaining earlier content?",
+      "n": 144,
+      "fault": "keep_grant",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A05",
+      "question": "Can a prior permission survive transfer in a cache?",
+      "n": 144,
+      "fault": "stale_grant",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 144
+      }
+    },
+    {
+      "id": "A06",
+      "question": "Can a revoked speculative permission escape through a cache?",
+      "n": 144,
+      "fault": "stale_abort",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 144
+      }
+    },
+    {
+      "id": "A07",
+      "question": "Does release into a parent survive its later abort?",
+      "n": 144,
+      "fault": "overwrite_parent",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A08",
+      "question": "Does inner abort preserve an outer transfer on release?",
+      "n": 144,
+      "fault": "abort_outer",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    },
+    {
+      "id": "A09",
+      "question": "Does a committed transfer leave the other key editable?",
+      "n": 144,
+      "fault": "shared_owner",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 48,
+        "mutant_present": 48
+      }
+    },
+    {
+      "id": "A10",
+      "question": "After two aborts does an independent write leave restored content intact?",
+      "n": 144,
+      "fault": "alias_write",
+      "traces_per_group": 14,
+      "results": {
+        "incremental_complete": 144,
+        "mutant_complete": 0,
+        "mutant_present": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "grid": "All nonnegative triples summing to 11, divided by 11. Lowest index wins ties. One transfer moves 1/11 between coordinates. Synthetic integer arithmetic.",
+  "experiments": [
+    {
+      "id": "G01",
+      "question": "With 55/45 weights does a margin above 0.40 suffice?",
+      "n": 6084,
+      "results": {
+        "certified_skips": 468,
+        "errors": 0,
+        "control_skips": 2574,
+        "control_errors": 222
+      }
+    },
+    {
+      "id": "G02",
+      "question": "Can a boundary tie always exit with lowest-index tie breaking?",
+      "n": 468,
+      "results": {
+        "certified_skips": 234,
+        "errors": 0,
+        "control_skips": 468,
+        "control_errors": 3
+      }
+    },
+    {
+      "id": "G03",
+      "question": "With 95/5 weights can tied leaders skip too?",
+      "n": 6084,
+      "results": {
+        "certified_skips": 5616,
+        "errors": 0,
+        "control_skips": 6084,
+        "control_errors": 216
+      }
+    },
+    {
+      "id": "G04",
+      "question": "Can an authorized one-unit transfer keep the old certificate if the cheap winner stays?",
+      "n": 1404,
+      "results": {
+        "stale_errors": 29,
+        "rechecked_errors": 0,
+        "rechecked_skips": 624
+      }
+    },
+    {
+      "id": "G05",
+      "question": "Can an unauthorized opposite-winner certificate survive a legitimate transfer?",
+      "n": 121680,
+      "results": {
+        "stale_errors": 103340,
+        "rechecked_errors": 0,
+        "rechecked_skips": 4992
+      }
+    },
+    {
+      "id": "G06",
+      "question": "Can rollback restore the prior scores but keep the abandoned exit flag on the same winner?",
+      "n": 11388,
+      "results": {
+        "stale_errors": 3646,
+        "rechecked_errors": 0,
+        "rechecked_skips": 0
+      }
+    },
+    {
+      "id": "G07",
+      "question": "At 95/5 can one certificate cover every single mass transfer or no change?",
+      "n": 36972,
+      "results": {
+        "robust_vectors": 51,
+        "skips": 23166,
+        "errors": 0,
+        "present_only_errors": 2106
+      }
+    },
+    {
+      "id": "G08",
+      "question": "Does a certified winner also preserve the full distribution?",
+      "n": 468,
+      "results": {
+        "winner_errors": 0,
+        "distribution_changes": 462
+      }
+    },
+    {
+      "id": "G09",
+      "question": "If the final option is excluded from refinement, is that certificate valid after restoring it?",
+      "n": 6084,
+      "results": {
+        "certified_skips": 468,
+        "errors": 0,
+        "control_skips": 546,
+        "control_errors": 4
+      }
+    },
+    {
+      "id": "G10",
+      "question": "How many cheap-vector states support replacement of the refinement by any grid vector?",
+      "n": 6084,
+      "results": {
+        "current_classes": 3,
+        "editable_classes": 75,
+        "current_bits": 2,
+        "editable_bits": 7,
+        "editable_and_current_classes": 75
+      }
+    }
+  ]
+}

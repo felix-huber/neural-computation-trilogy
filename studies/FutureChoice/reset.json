@@ -1,0 +1,207 @@
+[
+  {
+    "seed": 101,
+    "g": 0.9093029499053955,
+    "first_extrema_equal": 320,
+    "bound": 16,
+    "block": 512,
+    "post_reset_classes": 70,
+    "bits_by_q": [
+      192,
+      160,
+      128,
+      96,
+      64,
+      32,
+      0
+    ],
+    "chain_recovered": 4,
+    "state_classes": 70,
+    "digit_classes": 51,
+    "restored": 70,
+    "differing_outputs": [
+      [
+        2,
+        8,
+        8,
+        9,
+        7,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        5,
+        9,
+        7,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "seed": 202,
+    "g": 0.9155073761940002,
+    "first_extrema_equal": 332,
+    "bound": 16,
+    "block": 512,
+    "post_reset_classes": 70,
+    "bits_by_q": [
+      192,
+      160,
+      128,
+      96,
+      64,
+      32,
+      0
+    ],
+    "chain_recovered": 4,
+    "state_classes": 70,
+    "digit_classes": 49,
+    "restored": 70,
+    "differing_outputs": [
+      [
+        2,
+        8,
+        8,
+        9,
+        7,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        5,
+        9,
+        7,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "seed": 303,
+    "g": 0.8932214379310608,
+    "first_extrema_equal": 277,
+    "bound": 16,
+    "block": 512,
+    "post_reset_classes": 70,
+    "bits_by_q": [
+      192,
+      160,
+      128,
+      96,
+      64,
+      32,
+      0
+    ],
+    "chain_recovered": 4,
+    "state_classes": 70,
+    "digit_classes": 47,
+    "restored": 70,
+    "differing_outputs": [
+      [
+        2,
+        8,
+        8,
+        9,
+        7,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        5,
+        9,
+        7,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "seed": 404,
+    "g": 0.9168387651443481,
+    "first_extrema_equal": 325,
+    "bound": 16,
+    "block": 512,
+    "post_reset_classes": 70,
+    "bits_by_q": [
+      192,
+      160,
+      128,
+      96,
+      64,
+      32,
+      0
+    ],
+    "chain_recovered": 4,
+    "state_classes": 70,
+    "digit_classes": 38,
+    "restored": 70,
+    "differing_outputs": [
+      [
+        2,
+        8,
+        8,
+        9,
+        7,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        5,
+        9,
+        7,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "seed": 505,
+    "g": 0.9090988636016846,
+    "first_extrema_equal": 309,
+    "bound": 16,
+    "block": 512,
+    "post_reset_classes": 70,
+    "bits_by_q": [
+      192,
+      160,
+      128,
+      96,
+      64,
+      32,
+      0
+    ],
+    "chain_recovered": 4,
+    "state_classes": 70,
+    "digit_classes": 47,
+    "restored": 70,
+    "differing_outputs": [
+      [
+        2,
+        8,
+        8,
+        9,
+        7,
+        1,
+        0
+      ],
+      [
+        2,
+        3,
+        8,
+        9,
+        7,
+        1,
+        0
+      ]
+    ]
+  }
+]

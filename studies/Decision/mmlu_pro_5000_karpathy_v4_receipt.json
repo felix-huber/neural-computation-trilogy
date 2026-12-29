@@ -1,0 +1,130 @@
+{
+  "benchmark": "TIGER-Lab/MMLU-Pro (Full 5,000 Public Hard Stratified Test Questions, seed=42, Zero Test Leakage)",
+  "true_uniform_chance_pct": 11.3,
+  "swap_start_mb": 1252.25,
+  "swap_end_mb": 1212.25,
+  "swap_delta_mb": -40.0,
+  "truncations_at_max_len_1024": 8,
+  "exact_cert_a_08182_early_exits": 2365,
+  "exact_cert_a_08182_early_exit_pct": 47.3,
+  "arms": {
+    "arm4_fixed_notrunc1024": {
+      "correct": 1622,
+      "pct": 32.44,
+      "delta_vs_old_arm4_1580_pp": 0.84,
+      "delta_vs_base_1301_pp": 6.42,
+      "wall_s": 157.43
+    },
+    "karpathy_v4_exact_certA_sharp_shadow": {
+      "correct": 1651,
+      "pct": 33.02,
+      "delta_vs_notrunc_arm4_pp": 0.58,
+      "delta_vs_base_1301_pp": 7.0,
+      "sharp_escalated": 1617,
+      "sharp_top3_oracle_recall_pct": 51.76,
+      "shadow_wall_s": 37.29
+    },
+    "karpathy_v4_final_plus_1shot_multiline_ast_python_unit": {
+      "correct": 1675,
+      "pct": 33.5,
+      "delta_vs_notrunc_arm4_pp": 1.06,
+      "delta_vs_prev_extreme_1628_pp": 0.94,
+      "delta_vs_base_1301_pp": 7.48,
+      "py_attempted": 928,
+      "py_matches": 95,
+      "py_match_rate_pct": 10.24,
+      "py_exact": 35,
+      "py_precision_pct": 36.84,
+      "direct_breakdown": "31/64",
+      "unit_frame_breakdown": "4/31",
+      "py_wall_s": 335.4
+    }
+  },
+  "per_domain_14": {
+    "biology": {
+      "n": 358,
+      "arm4_notrunc_pct": 62.01,
+      "karpathy_sharp_shadow_pct": 62.01,
+      "karpathy_v4_final_pct": 62.01
+    },
+    "business": {
+      "n": 358,
+      "arm4_notrunc_pct": 29.89,
+      "karpathy_sharp_shadow_pct": 29.89,
+      "karpathy_v4_final_pct": 29.89
+    },
+    "chemistry": {
+      "n": 357,
+      "arm4_notrunc_pct": 21.29,
+      "karpathy_sharp_shadow_pct": 22.69,
+      "karpathy_v4_final_pct": 22.69
+    },
+    "computer science": {
+      "n": 357,
+      "arm4_notrunc_pct": 34.45,
+      "karpathy_sharp_shadow_pct": 36.41,
+      "karpathy_v4_final_pct": 36.41
+    },
+    "economics": {
+      "n": 357,
+      "arm4_notrunc_pct": 41.46,
+      "karpathy_sharp_shadow_pct": 42.3,
+      "karpathy_v4_final_pct": 43.14
+    },
+    "engineering": {
+      "n": 357,
+      "arm4_notrunc_pct": 34.17,
+      "karpathy_sharp_shadow_pct": 32.49,
+      "karpathy_v4_final_pct": 33.05
+    },
+    "health": {
+      "n": 357,
+      "arm4_notrunc_pct": 31.65,
+      "karpathy_sharp_shadow_pct": 31.65,
+      "karpathy_v4_final_pct": 31.65
+    },
+    "history": {
+      "n": 357,
+      "arm4_notrunc_pct": 25.49,
+      "karpathy_sharp_shadow_pct": 27.45,
+      "karpathy_v4_final_pct": 27.45
+    },
+    "law": {
+      "n": 357,
+      "arm4_notrunc_pct": 21.01,
+      "karpathy_sharp_shadow_pct": 20.45,
+      "karpathy_v4_final_pct": 20.45
+    },
+    "math": {
+      "n": 357,
+      "arm4_notrunc_pct": 23.25,
+      "karpathy_sharp_shadow_pct": 23.25,
+      "karpathy_v4_final_pct": 26.33
+    },
+    "other": {
+      "n": 357,
+      "arm4_notrunc_pct": 27.17,
+      "karpathy_sharp_shadow_pct": 28.85,
+      "karpathy_v4_final_pct": 28.85
+    },
+    "philosophy": {
+      "n": 357,
+      "arm4_notrunc_pct": 31.09,
+      "karpathy_sharp_shadow_pct": 33.05,
+      "karpathy_v4_final_pct": 33.05
+    },
+    "physics": {
+      "n": 357,
+      "arm4_notrunc_pct": 23.53,
+      "karpathy_sharp_shadow_pct": 23.25,
+      "karpathy_v4_final_pct": 25.49
+    },
+    "psychology": {
+      "n": 357,
+      "arm4_notrunc_pct": 47.62,
+      "karpathy_sharp_shadow_pct": 48.46,
+      "karpathy_v4_final_pct": 48.46
+    }
+  },
+  "total_elapsed_s": 533.41
+}

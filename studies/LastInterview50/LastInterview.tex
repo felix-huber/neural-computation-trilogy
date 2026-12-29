@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\pagestyle{myheadings}\markright{\small\color{ink}The Science of Consequence\hfill Private research supplement\qquad}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{1em}
+\newcommand{\titleline}[2]{{\sffamily\color{sea}\bfseries #1\par}\vspace{2pt}{\Large\bfseries\color{ink}#2\par}\vspace{4pt}{\color{sea}\hrule}\vspace{6pt}}
+\newcommand{\lead}[1]{\par{\color{ink}\bfseries #1}\enspace}
+\raggedbottom
+\begin{document}
+\titleline{01\quad THE LAST INTERVIEW}{Can a failed answer teach its replacement?}
+A machine writes seven facts. A second batch changes some of them, sometimes writing the same key twice. Rollback must recover the first batch. Release must keep the new values and preserve everything untouched. In a fresh test on fifty frozen models, 25,581 of 25,600 rollbacks succeeded. Only 779 releases did. A complete answer requires both.
+
+We gave each model its own randomly permuted alphabet of 70 write symbols. A symbol means one of seven keys paired with one of ten digits. The teacher sees the decoded packet. The extractor sees only opaque symbols and the seven predicted digits in named output positions. It has no access to the weights or to the symbol dictionary.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Source of evidence & Complete dictionaries out of 50\\
+\midrule
+640 packets, repeat the same ten groups & 0\\
+640 varied packets, shuffle their replies & 0\\
+640 varied packets, assign each symbol independently & 39\\
+640 varied packets, enforce a bijection & 50\\
+First 256 ordinary partial releases, all replies & 50\\
+First 256 ordinary partial releases, failed replies only & 50\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{The revealing control.} In the last row every one of the 12,386 replies used for extraction failed as a complete answer. Nevertheless 52,138 of their 86,702 individual digits were correct. Across many contexts, a symbol's presence still predicts which output it changes. An independent process recovered all fifty dictionaries from the failed packets. The evaluator used the reference to select failures. Keeping every reply worked equally well, removing the need for that selection signal.
+
+\lead{Disconnect the teacher.} On the other 256 pairs per checkpoint the teachers got 364/12,800 complete pairs correct. With the recovered vocabulary and a supplied last-write rule, the small interpreter got 12,800/12,800. Both first-half conditions emitted identical dictionaries. This split is an exploratory follow-up. The main interview, fixed before running the models, used separate packets and got 25,600/25,600 versus 778/25,600 on the full panel.
+
+\lead{The boundary.} The host supplied token boundaries, the seven-by-ten factorization, a matching algorithm, a reference audit and transaction semantics. We recovered a vocabulary usable by a better executor. We did not reproduce the teacher's errors or infer a general programming language. The fifty checkpoints cross five cores, two bank policies and five seeds from the earlier small-model study. No new training was needed.
+
+\newpage
+\titleline{02\quad WHAT THE ANSWERS CONTAIN}{From repeated mistakes to a stable dictionary}
+For each packet $t$ let $X_{tu}$ indicate the presence of opaque symbol $u$. Let $Y_{tv}$ indicate that the predicted answer at the key named by $v$ is the digit named by $v$. Define
+\[
+  W=X^\top Y,\qquad
+  \widehat\pi=\arg\max_{\pi\ \mathrm{bijective}}\sum_{u=1}^{70} W_{u,\pi(u)}.
+\]
+Repeated occurrences count repeatedly in the ordinary partial-write panel. For the main interview we randomly repartition all 70 symbols into ten packets of seven on each round. The same packet fills both banks. We request release. In the repeated control, membership and order remain fixed. On the first 40, 80, 160, 320 and 640 varied packets the numbers of wholly correct assignments were 0, 37, 50, 50 and 50. Only the last budget was the primary endpoint.
+
+\lead{A certificate of stability.} Put $d_{ij}=W_{i,\widehat\pi(i)}-W_{i,\widehat\pi(j)}$. The gap to the best different dictionary is exactly the minimum cost of a directed cycle of length at least two with edge weights $d_{ij}$. Indeed any other assignment permutes the columns of the optimum. Its loss is the sum of the costs of its disjoint nontrivial cycles. Each such cost is nonnegative by optimality. Conversely every cycle alone gives a competing assignment. A positive gap certifies a unique optimum.
+
+On fixed packets with no repeated token, one changed output digit removes one indicator and adds another. For any assignment each indicator contributes either zero or one to that row. Thus a change can shrink a pairwise gap by at most two. This bound requires a multiplicity factor on the ordinary partial-write panel. We give the bound there in terms of individual unit changes to the score matrix instead.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Assignment gap in score units & Minimum & Median & Maximum\\
+\midrule
+First 256, all ordinary replies & 2 & 9 & 13\\
+First 256, only failed replies & 2 & 8 & 13\\
+18 structured packets & 1 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+We computed each gap twice, by shortest cycles and by solving 70 assignments each forbidding one chosen edge. Under fewer than the gap in unit-entry perturbations the selected assignment remains unique. A large gap can protect the wrong dictionary if the teacher is consistently wrong. This is why the next test comes from outside the teacher.
+
+\lead{A simpler rival.} When the reference is free to answer arbitrary packets, use it directly. Giving the extractor truthful last-write replies with a fixed zero for absent keys also recovered 50/50 dictionaries. With the mapping supplied, an ordinary dictionary already solves the task.
+
+\newpage
+\titleline{03\quad WHAT THE REFEREE MUST SUPPLY}{Eighteen checks for meaning, five for composition}
+\lead{Contract.} A trusted referee checks a proposed dictionary on packets containing exactly one write per predicted key. It rejects duplicate or missing actual keys and checks the resulting seven values. Order inside a packet does not affect a legal answer. This is a strong verification interface. No claim follows for an unaudited teacher.
+
+\lead{Eighteen is sharp for this validation interface.} Each opaque token has a signature listing the tests in which it appears. Equal signatures let two tokens exchange meanings undetected, since every tested multiset is unchanged. For 17 tests at most one signature has weight zero and at most 17 have weight one. Thus 70 different signatures require at least $17+2(70-18)=121$ incidences. Seventeen packets supply only 119. This applies also to the all-accepting path of an adaptive validator.
+
+Number the 18 tests by $\mathbb Z_{17}$ and $\infty$. For key $i=0,\ldots,6$, use the matching
+\[
+ (\infty,i),\quad (i+j,i-j)\quad (1\le j\le8)
+\]
+modulo 17. Split the pair at $j=4$ into two singletons. Assign the resulting ten blocks to the ten digits. Each test now contains one write for each key. Pairs have distinct midpoints across keys, and all fourteen singleton endpoints differ. Thus each meaning has a unique signature. A wrong bijection must change at least one test. We rejected all 120,750 two-symbol swaps across fifty alphabets. If a supplier can arrange such legal packets before discovery, 18 teacher calls also sufficed in all fifty cases. That arrangement uses side information.
+
+\lead{One gap remains even with perfect answers.} Complete writes cannot distinguish first, last, minimum and maximum on a repeated key. All $4^7$ independent choices agree on every legal validation packet. For each key ask about the two sequences $(1,8)$ and $(8,1)$. Their ordered answers are $(1,8),(8,1),(1,1),(8,8)$ respectively. Pack the fourteen pairs into five seven-write requests, three pairs per request except the last, padding with other keys. We checked all 16,384 policies. The reference supplies these answers, independently of the model.
+
+Five is necessary for fixed seven-write packets in this family. Each key needs a group of four occurrences or two informative groups of two. With three occurrences in one group only three different answers are possible. With four requests the 28 positions would all have to be used in groups of even size. No request of length seven admits that partition. This argument concerns the specified fixed-packet interface only.
+
+\newpage
+\titleline{04\quad AFTER THE SOURCE IS GONE}{What the successor can actually do}
+Each record contains the rank of one permutation and seven two-bit collision laws. Distinct permutations can be distinguished by a single write to empty state. Distinct laws can be separated by two writes. With a fixed interpreter, a self-contained fixed-width code covering the entire family therefore needs
+\[
+ \left\lceil\log_2(70!\,4^7)\right\rceil=347\text{ bits}.
+\]
+The implementation uses 44 bytes. This counts the program-specific record. The 2,281-byte Python source, interpreter, active map and stack are additional. Stack storage grows with nesting depth. The bound assumes every dictionary and law must be supported. A fixed known last-write policy needs no law bits.
+
+\lead{Cold execution.} Each fresh Python process received just a record, a reader harness and the common interpreter, with site packages disabled. The original weights, test targets and true mapping were absent from the working directory. We checked every requested read against an independent chronological journal. The new panel covers 64 histories at each depth per checkpoint, with the collision laws independently sampled per dictionary.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Nesting depth & 1 & 2 & 4 & 8 & 16\\
+\midrule
+Assume last throughout & 1,052 & 63 & 1 & 0 & 0\\
+Use the five answers & 3,200 & 3,200 & 3,200 & 3,200 & 3,200\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Costs on Studio CPU.} Across fifty runs, 640 blind queries per checkpoint took 1.087 seconds in total, assignment 0.105 seconds, model loading 0.154 seconds, and the simulated audit plus policy acquisition and export 0.011 seconds. For the 25,600 pairs, native inference took 1.972 seconds. Summed median execution times were 0.030 seconds for the compiled program and 0.029 seconds for the direct dictionary. These component timings exclude Python startup, file transport and stress tests. The native and compiled implementations differ in correctness. These measurements establish no speed advantage over direct symbolic execution.
+
+\lead{Recommendation.} When a vocabulary is known, implement the operation directly. When a frozen model has access to an unfamiliar encoding, use its answers as evidence about the components. Verify the proposed mapping. Ask a trusted source only those composition questions the validation packet family leaves ambiguous. If verification fails, refuse installation.
+
+A failed answer can still teach the operation that should have produced it. The next test is a real unfamiliar interface where discovering the boundaries and the operations is part of the task.
+\vfill
+{\small\color{sea}LastInterview50 \hfill Private supplement \quad MITNC-1.1}
+\end{document}

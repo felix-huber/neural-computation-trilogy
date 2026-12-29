@@ -1,0 +1,37 @@
+{
+  "device" : "iPhone 15 Pro (physical)",
+  "q4_prefix_snapshot_iphone" : {
+    "choice_score_ms" : 257.16145799999998,
+    "choice_top1_exact_before_and_after_reload" : true,
+    "mlx_load_ms" : 2126.9844170000001,
+    "prefix_cold_reload_ms" : 1.786708,
+    "prefix_disk_bytes" : 508512,
+    "prefix_prefill_ms" : 335.52600000000001,
+    "prefix_reloaded_kv_bytes" : 504576,
+    "prefix_save_ms" : 3.802959,
+    "prefix_tokens" : 36
+  },
+  "trilogy_post_death_demo" : {
+    "certificate_b_disagreements" : 0,
+    "certificate_b_verified_worlds" : 64,
+    "gemma_unloaded_confirmed" : true,
+    "post_death_64_worlds_disagreements" : 0,
+    "post_death_384_single_edits_disagreements" : 0,
+    "post_death_total_single_edits" : 384,
+    "snapshot_disk_bytes" : 1316,
+    "witness_grandma_rain_late" : "Cafe",
+    "witness_kids_then_late" : "Park",
+    "witness_no_constraints_then_late" : "Cafe"
+  },
+  "unlocks_verified_on_device" : {
+    "engram_l4_coding_allowed" : true,
+    "engram_l4_math_blocked" : true,
+    "hard_p7_2fault_recovered" : 0,
+    "incremental_d6_to_d7_exact_128" : 128,
+    "incremental_d6_to_d7_us" : 12.208,
+    "multiline_formula_unit_frame_match" : "unit_frame",
+    "soft_margin_p7_2fault_recovered" : 293,
+    "soft_margin_p7_2fault_silent_accepts" : 0,
+    "soft_margin_p7_2fault_total" : 300
+  }
+}

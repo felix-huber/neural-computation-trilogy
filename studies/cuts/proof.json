@@ -1,0 +1,26 @@
+[
+  [
+    "e a + r \u2264 t",
+    "e a + r \u2264 t+1",
+    1,
+    "<stdin>:23:30: error: Type mismatch\n  stable a x y (Decidable.byContradiction fun a_1 => exact_stop._proof_1_1 e extra t r a ha x hx y a_1)\nhas type\n  e a + extra a y \u2264 t\nbut is expected to have type\n  e a + extra a y \u2264 t + 1\n<stdin>:28:37: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i \u2265 0\n  h \u2265 0\n  g \u2265 0\n  f \u2265 0\n  f - i \u2265 0\n  d \u2265 0\n  c \u2265 0\n  c - d - f \u2265 -1\n  c - d - i \u2264 -1\n  c - g - h \u2265 0\nwhere\n c := \u2191t\n d := \u2191(e b)\n f := \u2191r\n g := \u2191(e a)\n h := \u2191(extra a x)\n i := \u2191(extra b x)\n<stdin>:31:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  f \u2265 0\n  d \u2265 0\n  d - f \u2265 0\n  d - g \u2265 0\n  c \u2265 0\n  a \u2265 0\n  a - c - d \u2265 -1\n  a - c - f \u2265 0\n  a - c - g \u2264 -1\nwhere\n a := \u2191t\n c := \u2191(e b)\n d := \u2191r\n f := \u2191(extra b x)\n g := \u2191(extra b y)\n'Cut.exact_stop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Cut.parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  [
+    "4*t+3 \u2264 a",
+    "4*t+4 \u2264 a",
+    1,
+    "<stdin>:38:26: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i \u2265 0\n  h \u2265 0\n  g \u2265 0\n  2*g - h - i \u2264 -1\n  f \u2265 0\n  f - 2*g + i \u2265 1\n  f - 2*g + h \u2265 1\n  e \u2265 0\n  e - 2*g + i \u2265 1\n  e - 2*g + h \u2265 1\n  e + f - 4*g + h + i \u2264 3\n  e + f - 2*g \u2265 1\nwhere\n e := \u2191a\n f := \u2191b\n g := \u2191t\n h := \u2191c\n i := \u2191d\n'Cut.exact_stop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.parity' depends on axioms: [sorryAx]\n'Cut.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  [
+    "4 \u2264 h8",
+    "3 \u2264 h8",
+    1,
+    "<stdin>:47:36: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  d \u2265 0\n  3*d - e \u2264 0\n  c \u2265 5\n  b \u2265 3\n  a \u2265 3\n  a - 4*d + e \u2264 2\nwhere\n a := \u2191h7\n b := \u2191h8\n c := \u2191h11\n d := \u2191t / 2\n e := \u2191(t / 2) * \u2191h8\n<stdin>:49:40: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 1\n  d \u2265 0\n  d - 3*e \u2265 -3\n  c \u2265 5\n  c + d - 4*e \u2264 0\n  b \u2265 3\n  a \u2265 3\nwhere\n a := \u2191h7\n b := \u2191h8\n c := \u2191h11\n d := \u2191((t - 2) / 2) * \u2191h8\n e := \u2191t / 2\n'Cut.exact_stop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.periodic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  ],
+  [
+    "",
+    "",
+    0,
+    "'Cut.exact_stop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cut.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ]
+]
