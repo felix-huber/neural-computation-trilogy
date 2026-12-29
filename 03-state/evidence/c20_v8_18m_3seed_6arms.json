@@ -1,0 +1,155 @@
+{
+  "schema": "c20_v8_18m_3seed_6arms_unconfounded_v1",
+  "filler1_tokens": 93,
+  "window": 64,
+  "period": 16,
+  "seeds": {
+    "s101": {
+      "ckpt_sha256": "b8e18ecd43cffd2d70051550d84182c0fc24bff390610561f16ed172c716a134",
+      "arms": {
+        "normal": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "normal_chunked": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "corrupt_saved_frames_only": {
+          "live": 16,
+          "rollback": 0,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 0
+        },
+        "permute_occupied_payloads": {
+          "live": 1,
+          "rollback": 0,
+          "release": 1,
+          "overwrite": 4,
+          "complete": 0
+        },
+        "clear_every_16": {
+          "live": 1,
+          "rollback": 0,
+          "release": 1,
+          "overwrite": 4,
+          "complete": 0
+        },
+        "swap_S0_only": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        }
+      },
+      "max_chunk_vs_normal_logit_diff": 1.049041748046875e-05,
+      "elapsed_s": 22.24
+    },
+    "s202": {
+      "ckpt_sha256": "d4934bb25a527dee8802751ab5b7a7257d64bc93688b268bc27e9ade652b6bd8",
+      "arms": {
+        "normal": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "normal_chunked": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "corrupt_saved_frames_only": {
+          "live": 16,
+          "rollback": 0,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 0
+        },
+        "permute_occupied_payloads": {
+          "live": 4,
+          "rollback": 0,
+          "release": 4,
+          "overwrite": 2,
+          "complete": 0
+        },
+        "clear_every_16": {
+          "live": 4,
+          "rollback": 0,
+          "release": 4,
+          "overwrite": 2,
+          "complete": 0
+        },
+        "swap_S0_only": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        }
+      },
+      "max_chunk_vs_normal_logit_diff": 1.1444091796875e-05,
+      "elapsed_s": 24.55
+    },
+    "s303": {
+      "ckpt_sha256": "5c8e94e1122c007630373330a157d3de3a831098c2d1e3c9b15e5fe9e07f50e4",
+      "arms": {
+        "normal": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "normal_chunked": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        },
+        "corrupt_saved_frames_only": {
+          "live": 16,
+          "rollback": 0,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 0
+        },
+        "permute_occupied_payloads": {
+          "live": 3,
+          "rollback": 0,
+          "release": 3,
+          "overwrite": 2,
+          "complete": 0
+        },
+        "clear_every_16": {
+          "live": 3,
+          "rollback": 0,
+          "release": 3,
+          "overwrite": 2,
+          "complete": 0
+        },
+        "swap_S0_only": {
+          "live": 16,
+          "rollback": 16,
+          "release": 16,
+          "overwrite": 16,
+          "complete": 16
+        }
+      },
+      "max_chunk_vs_normal_logit_diff": 1.52587890625e-05,
+      "elapsed_s": 24.2
+    }
+  }
+}

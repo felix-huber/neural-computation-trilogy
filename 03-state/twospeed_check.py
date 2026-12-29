@@ -259,4 +259,36 @@ def check(read):
 
     t5 = read("t5_unsup_ecc_factorizer_t4")
     assert t5["part_a_verdict"] == "PASS" and t5["part_b_verdict"] == "KILL"
-    print("Tables 5-7 (SCONE N=640 stats recomputed, Horizon-h exact DP, T1, T3, T4/T4B all cells, T5, archived Set B) verified.")
+
+    shipped = read("shipped_gpt2_tiny_3seed_6arms")
+    assert len(shipped["seeds"]) == 3
+    for row in shipped["seeds"]:
+        assert row["ckpt_bytes"] == 4104157
+        assert row["max_chunk_vs_normal_logit_diff"] < 1e-4
+        assert row["max_chunk_vs_normal_logit_diff_flen64"] < 1e-4
+        for key in ("arms", "arms_flen64"):
+            a = row[key]
+            for m in ("normal", "normal_chunked", "swap_S0_only"):
+                assert a[m] == {"live": 16, "rollback": 16, "release": 16, "overwrite": 16, "complete": 16}
+            assert a["corrupt_saved_frames_only"] == {"live": 16, "rollback": 0, "release": 16, "overwrite": 16, "complete": 0}
+            assert a["permute_occupied_payloads"] == {"live": 0, "rollback": 0, "release": 0, "overwrite": 0, "complete": 0}
+            assert a["clear_every_16"] == {"live": 0, "rollback": 0, "release": 0, "overwrite": 0, "complete": 0}
+        pr = row["prose_wt103_2048"]
+        assert pr["n_tokens"] == 2048 and pr["prose_sp_ops_gt_1e3"] == 0 and pr["prose_hold_min"] == 1.0 and pr["prose_tx_write_skip_pct"] == 100.0
+
+    m18 = read("c20_v8_18m_3seed_6arms")
+    assert m18["window"] == 64 and m18["filler1_tokens"] == 93 and m18["period"] == 16
+    assert set(m18["seeds"]) == {"s101", "s202", "s303"}
+    tot_perm = {"live": 0, "rollback": 0, "release": 0, "overwrite": 0, "complete": 0}
+    for sk in ("s101", "s202", "s303"):
+        sr = m18["seeds"][sk]
+        assert sr["max_chunk_vs_normal_logit_diff"] < 1e-4
+        a = sr["arms"]
+        for m in ("normal", "normal_chunked", "swap_S0_only"):
+            assert a[m] == {"live": 16, "rollback": 16, "release": 16, "overwrite": 16, "complete": 16}
+        assert a["corrupt_saved_frames_only"] == {"live": 16, "rollback": 0, "release": 16, "overwrite": 16, "complete": 0}
+        assert a["permute_occupied_payloads"] == a["clear_every_16"]
+        for k in tot_perm:
+            tot_perm[k] += a["permute_occupied_payloads"][k]
+    assert tot_perm == {"live": 8, "rollback": 0, "release": 8, "overwrite": 8, "complete": 0}
+    print("Tables 5-8 (SCONE N=640 stats recomputed, Horizon-h exact DP, 6-arm shipped 3.6M + 18M causal interventions, T1, T3, T4/T4B, T5, archived Set B) verified.")

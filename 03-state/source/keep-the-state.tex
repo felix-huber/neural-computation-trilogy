@@ -236,9 +236,34 @@ Non-latest reinsertion & 85 & 27 (31.8\%) & 31 (36.5\%) & \textbf{44 (51.8\%)} &
 
 \lead{Three-seed 18M-parameter autonomous fast-weight control.} We trained a sliding-window model with an internal six-plane transactional stack \cite{stack,dstack} and spherical-sparsemax write/stack gates ($\approx$18.0M parameters, 17,988,100 in the archived seed-202 training receipt, configuration preset \texttt{15m}; 8 attention heads, uniform next-token loss, zero operation labels, trained at nesting depth 2 for 4,500 steps) across three independent seeds (101, 202, 303). Evaluated over the full 50,257-token vocabulary without operation oracles, all three seeds pass 48/48 delayed-lookup, rollback and release checks (0 retired ghosts), 24/24 delimiter-freeze checks, 12/12 four-world and authorized-slot checks, 96/96 dead-branch sweeps ($K\in\{1,4,16,32\}$ abandoned branches), 36/36 long-context variable-tracking checks through 16,384 tokens, 96/96 zero-shot depth-4 rollbacks (48 nested + 48 mixed; versus 0/48 nested with stack disabled) and 0/6,144 stack operations on WikiText-103 prose \cite{merity} (99.12--99.22\% write skip). On two-line colon quotations (\texttt{Recall:}/\texttt{quote:}), seeds 202 and 303 pass 100\% across all suites (mean future KL $1.0\times 10^{-6}$ nats on clean vs.\ rolled-back continuations), whereas seed 101 fails the two-line quote veto (gate bias 2.668 vs.\ 2.561 for seed 202 and 2.423 for seed 303), scoring 0/8 on quoted-authority worlds and 0/4 on complete quoted placement and slot-reuse suites.
 
+\lead{Unconfounded six-arm causal interventions on shipped real-BPE checkpoints.} To make the internal savepoint mechanism directly verifiable on CPU without external downloads or a chunking confound, we trained three independent seeds (101, 202, 303) of a compact 3,594,947-parameter real GPT-2 BPE (50,257-token vocabulary) six-plane savepoint model ($d=64$, $n_L=2$, $w=16$, $d_m=32$, 6,000 steps, 4.10\,MB Q8-embedding/FP16-rest checkpoint per seed) and ship all three checkpoints with a standalone PyTorch-only CPU replay script (\texttt{savepoint\_replay.py}). We evaluate 16 paired counterfactual histories per seed ($48$ total) without teacher forcing across WikiText-103 prose fillers strictly longer than the attention window ($L_{\mathrm{fill}}=32>w=16$ and a post-freeze out-of-grid $L_{\mathrm{fill}}=64>w=16$), comparing unchunked execution (\texttt{normal}) against matched 16-token chunked execution with zero memory mutation (\texttt{normal\_chunked}) and four RAM interventions (Table~7). Matched chunking preserves all 48/48 histories across every seed (max logit difference $\le 2.48\times 10^{-5}$ at $L_{\mathrm{fill}}=32$ and $\le 2.29\times 10^{-5}$ at $L_{\mathrm{fill}}=64$), ruling out a chunking artifact. Zeroing only the saved frames (\texttt{M1\_s0}, \texttt{M2\_s1}, \texttt{M2\_s0}) leaves Live, Release, and Overwrite intact (48/48 each) while collapsing Rollback to 0/48; permuting or clearing all planes collapses every column (0/48); and transplanting a donor history's saved frames (\texttt{swap\_S0\_only}) redirects Rollback to the donor's saved value (48/48) while Release retains the host's live value (48/48). Across 6,144 held-out WikiText-103 prose tokens ($3\times 2{,}048$), all three seeds emit 0/6,144 stack operations (100.0\% transactional write skip). Running the identical six-arm unconfounded protocol on the three archived 18M checkpoints ($w=64$, 93-token WikiText-103 filler, max chunk diff $\le 1.53\times 10^{-5}$) reproduces 48/48 on \texttt{normal}, \texttt{normal\_chunked}, and \texttt{swap\_S0\_only}, and 48/0/48/48/0 on \texttt{corrupt\_saved\_frames\_only} (Table~7).
+
+\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Arm (3 seeds $\times$ 16 pairs $= 48$; \texttt{period}$=16$) & Live & Rollback & Release & Overwrite & Complete\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Shipped 3.6M GPT-2 BPE ($w=16$; identical at $L_{\mathrm{fill}}=32$ and post-freeze $L_{\mathrm{fill}}=64$, CPU replay)}}\\
+\texttt{normal} (unchunked) & 48/48 & 48/48 & 48/48 & 48/48 & 48/48\\
+\texttt{normal\_chunked} (matched chunking, no edit) & 48/48 & 48/48 & 48/48 & 48/48 & 48/48\\
+\texttt{corrupt\_saved\_frames\_only} (zero saved planes) & 48/48 & \textbf{0/48} & 48/48 & 48/48 & \textbf{0/48}\\
+\texttt{permute\_occupied\_payloads} / \texttt{clear\_every\_16} & 0/48 & 0/48 & 0/48 & 0/48 & 0/48\\
+\texttt{swap\_S0\_only} (donor saved-frame transplant) & 48/48 & \textbf{48/48}\textsuperscript{$\dagger$} & 48/48 & 48/48 & \textbf{48/48}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Archived 18M GPT-2 BPE ($w=64$, $L_{\mathrm{fill}}=93>w$; max chunk logit diff $\le 1.53\times 10^{-5}$)}}\\
+\texttt{normal} / \texttt{normal\_chunked} / \texttt{swap\_S0\_only} & 48/48 & 48/48\textsuperscript{$\dagger$} & 48/48 & 48/48 & 48/48\\
+\texttt{corrupt\_saved\_frames\_only} & 48/48 & \textbf{0/48} & 48/48 & 48/48 & \textbf{0/48}\\
+\texttt{permute\_occupied\_payloads} / \texttt{clear\_every\_16} & 8/48 & 0/48 & 8/48 & 8/48 & 0/48\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 7.}{Unconfounded six-arm causal interventions without teacher forcing across three seeds (101, 202, 303). \textsuperscript{$\dagger$}Under \texttt{swap\_S0\_only}, Rollback is scored against the \emph{donor} history's saved value while Release stays on the host's live value. All three 3.6M checkpoints ship in \texttt{weights/} and verify offline on CPU via \texttt{savepoint\_replay.py --all-seeds --assert-pass}.}
+\end{minipage}
+
 \lead{Consequence-gated GPU memoization.} Evaluating 16,384 parallel worlds on Tesla~T4, naive present-output caching suffers \textbf{12/12} Silent-Lesson route corruptions and \textbf{11,470} output mismatches against dense GPU recomputation. Gating recomputation strictly on consequence equivalence ($\mathrm{Spike}_C(s,s')=\mathbf{1}[s\not\equiv_C s']$) achieves \textbf{0/12} corruptions and \textbf{0} mismatches. Under CUDA Graphs, the weight-space FP16 arm reaches a \textbf{20.27$\times$} speedup over dense recomputation (12.59$\times$ eager; 35.39$\times$ at 1,536 worlds), while the designated native CUDA arm reached 18.90$\times$ (15.32$\times$ eager), missing its preregistered 20$\times$ native-CUDA threshold (the archived receipt records verdict \texttt{KILL} for that native threshold). In the separate 16,384-world shortened Hamming(523,512) SECDED check (64-byte state, 523 queries), all \textbf{522/522} injected single-bit faults (512 data + 10 Hamming parity bits; the overall SECDED check bit was not separately faulted) and all \textbf{18/18} clean controls recovered exactly (540/540 cases; at 1,536 worlds, the 20-byte / 168-query check passed 256/256 cases: 168 faults + 88 clean).
 
-\lead{Fused Triton $\mathrm{Spin}(4)$ scan crossover.} Matching parameter counts ($\approx 100$K, $B=16$, FP32 on Tesla~T4, 20 CUDA-event iterations), a fused Triton associative scan for $\mathrm{Spin}(4)$ beats cuDNN \texttt{CausalGRU1L} in the mid-length band $L\in\{256,1{,}024\}$ (configuration-specific single-run median crossover $L^*=219.68$, $+2.4\%$ at $L=256$), runs 52.2$\times$ and 101.7$\times$ faster than Householder \texttt{PaTH\_H2} \cite{pathmodel} at $L=256$ and $L=1{,}024$, and reaches \textbf{248.63$\times$} faster than \texttt{PaTH\_H2} at $L=4{,}096$ (where cuDNN GRU is 1.1\% faster; GRU also leads at $L=64$ and $L=8{,}192$, while \texttt{PaTH\_H2} is recorded as unavailable/null at $L=8{,}192$ due to OOM; Table~7). On three-seed non-Abelian $A_5$ group tracking trained at length $k\le 7$, two-speed chunk-compiled $\mathrm{Spin}(4)$ with Hamming(13,8) holds 100.0\% clean accuracy and 75,264/75,264 single-bit fault recovery \emph{per seed} (225,792/225,792 across three seeds) at length 1,023, versus 6.9\% for pure-gradient $\mathrm{Spin}(4)$ and chance for \texttt{CausalGRU1L} (which reached 2.6\% even at training length 7, reflecting a training failure rather than length-generalization decay).
+\lead{Fused Triton $\mathrm{Spin}(4)$ scan crossover.} Matching parameter counts ($\approx 100$K, $B=16$, FP32 on Tesla~T4, 20 CUDA-event iterations), a fused Triton associative scan for $\mathrm{Spin}(4)$ beats cuDNN \texttt{CausalGRU1L} in the mid-length band $L\in\{256,1{,}024\}$ (configuration-specific single-run median crossover $L^*=219.68$, $+2.4\%$ at $L=256$), runs 52.2$\times$ and 101.7$\times$ faster than Householder \texttt{PaTH\_H2} \cite{pathmodel} at $L=256$ and $L=1{,}024$, and reaches \textbf{248.63$\times$} faster than \texttt{PaTH\_H2} at $L=4{,}096$ (where cuDNN GRU is 1.1\% faster; GRU also leads at $L=64$ and $L=8{,}192$, while \texttt{PaTH\_H2} is recorded as unavailable/null at $L=8{,}192$ due to OOM; Table~8). On three-seed non-Abelian $A_5$ group tracking trained at length $k\le 7$, two-speed chunk-compiled $\mathrm{Spin}(4)$ with Hamming(13,8) holds 100.0\% clean accuracy and 75,264/75,264 single-bit fault recovery \emph{per seed} (225,792/225,792 across three seeds) at length 1,023, versus 6.9\% for pure-gradient $\mathrm{Spin}(4)$ and chance for \texttt{CausalGRU1L} (which reached 2.6\% even at training length 7, reflecting a training failure rather than length-generalization decay).
 
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -252,11 +277,11 @@ PyTorch reference $\mathrm{Spin}(4)$ & 27.66 & 46.81 & 54.16 & 276.11 & 588.49\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\capline{Table 7.}{Matched $\approx$100K-parameter forward-plus-backward latencies ($B=16$, FP32). Bold marks the fastest kernel per length; all displayed latency cells are checked against the archived T4 receipt by \texttt{verify.py}.}
+\capline{Table 8.}{Matched $\approx$100K-parameter forward-plus-backward latencies ($B=16$, FP32). Bold marks the fastest kernel per length; all displayed latency cells are checked against the archived T4 receipt by \texttt{verify.py}.}
 
 \section{Diagnostic summary, honest boundaries and related work}
 
-Compression is safe exactly when no permitted continuation can distinguish two merged states. Table~8 summarizes the five falsifying continuations tested in this paper.
+Compression is safe exactly when no permitted continuation can distinguish two merged states. Table~9 summarizes the six falsifying continuations tested in this paper.
 
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.33\linewidth}p{.62\linewidth}@{}}
@@ -268,10 +293,11 @@ Named drop-in diagnostic & Continuation $c^*$ that exposes state loss\\
 \textbf{Support-Preservation Check} & Under recursive sampling, test whether every previously reachable outcome retains positive mass (Figure~2).\\
 \textbf{Editable-Interaction \& Horizon-$h$ Check} & Toggle an inactive switch, undo a buried edit, or evaluate two-step investigation regret (Table~4, Prop.~4).\\
 \textbf{Non-Latest Reinsertion \& Rotation Check} & Issue an instruction referencing a non-latest deleted object or rotate historical bindings (Tables~5--6).\\
+\textbf{Unconfounded Six-Arm Savepoint Check} & Compare matched chunking, saved-frame erasure, and donor transplant past the attention window (\texttt{savepoint\_replay.py}, Table~7).\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\capline{Table 8.}{Five named, drop-in continuation diagnostics tying each state requirement to an explicit falsifying follow-up rather than present-time accuracy alone (MIT-licensed verification scripts in \href{https://github.com/felix-huber/neural-computation-trilogy}{the public repository}).}
+\capline{Table 9.}{Six named, drop-in continuation diagnostics tying each state requirement to an explicit falsifying follow-up rather than present-time accuracy alone (MIT-licensed verification scripts in \href{https://github.com/felix-huber/neural-computation-trilogy}{the public repository}).}
 
 \lead{Honest failure boundaries.} Four negative results bound our claims:
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
