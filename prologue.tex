@@ -1,0 +1,46 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in,top=.80in,bottom=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\usepackage[pdfauthor={Felix Huber},pdftitle={The Science of Consequence},colorlinks=true,allcolors=sea]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\study}[3]{\par\vspace{5pt}{\color{sea}\sffamily\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\nobreak#3\par}
+\begin{document}
+\begin{center}
+{\color{ink}\huge\bfseries The Science of Consequence\par}
+\vspace{3pt}
+{\large Three Papers on Reliable Neural Computation\par}
+\vspace{4pt}
+Felix Huber
+\end{center}
+\vspace{4pt}
+{\color{sea}\hrule height .7pt}
+\vspace{4pt}
+\begin{center}
+{\large\bfseries\color{ink}
+When can a machine answer, and when can it discard the evidence?}
+\end{center}
+
+A machine can match every current answer and still fail as soon as the input repeats, an address moves, an edit is undone, a new lesson arrives, or a second investigation step begins. Across three papers, we apply a single test: \emph{continuation equivalence}. For a history $h$ and permitted follow-up $c$ (including edits, withdrawals, lessons and queries), let $F(h,c)$ be the required response. A state summary $S$ is safe exactly when
+\[
+{\color{sea}\boxed{\quad S(h)=S(h')\quad\Longrightarrow\quad F(h,c)=F(h',c)
+\quad\text{for every permitted } c.\quad}}
+\]
+
+\study{I}{What Random Tests Miss (16 pages)}{Among 42 development and 17 transfer recurrent group-tracking networks, 12 of 33 development gains and 6 of 14 transfer gains (18/47 combined) coincided with earlier failure under repetition; every matched-size random subset still improved in 11/12 development and 5/6 transfer reversals, and standard orthogonal projection produced reversals in 10/22 development and 2/5 transfer gains. On a separate $S_4$ checkpoint (seed 233), every single repeated generator passes 262,145 steps while a mixed periodic word fails; Lean certifies nearest-center per-step projection in real arithmetic.}
+
+\study{II}{Move the Frame (15 pages)}{For each tested even $m\in\{2,16,128,1{,}024,8{,}192\}$, disjoint swaps interfere under static reflections while moving only the endpoints eliminates interference (0/4 vs.\ 4/4). In stack rollback, omitting address transport fails 6,336/9,216 restorations versus 0/9,216 with transport; 90/630 history pairs separate only on a second pop. On a six-switch editable planner, preserving revisable winners requires 2, 5 and 6 bits at horizons 0, 1 and 2, and a 16-byte lookup table transports edits across all 4,096 world--mask pairs.}
+
+\study{III}{Keep the State (11 pages)}{Sixty-four ridge learners identical on every present query yield 64 distinct binary16 answers after one shared lesson; restoring readout weights without inverse precision passes 0/256 interrupted fits versus 241/256 (original) and 244/256 (refit) with full restoration. Extending continuation equivalence to horizon-$h$ optimal policies reveals exact two-step regret $3/16\to 1/8\to 0$ across 0--2 bits and a three-XOR non-Helly obstruction. On 640 sealed SCONE Tangrams episodes, a trained three-seed reversible-ledger ensemble reaches 70.63\% final-board exact match after five instructions (452/640), beating a shared-trunk no-ledger ensemble (\texttt{E$-$}) by $+10.00$\,pp ($p=6.15\times 10^{-11}$) and last-op + latest-deletion memory (\texttt{D}) by $+3.91$\,pp ($p=0.00223$), alongside autonomous 18M-parameter control (2/3 full pass), consequence-gated GPU memoization and fused Triton $\mathrm{Spin}(4)$ scans.}
+
+\vfill\vspace{4pt}
+{\color{sea}\hrule height .7pt}
+\begin{center}\normalsize\bfseries\color{ink}
+The past is everything that happened. State is everything that can still make a difference.
+\end{center}
+\noindent{\footnotesize\color{sea}Code \& Lean (MIT): \href{https://github.com/felix-huber/neural-computation-trilogy}{\texttt{github.com/felix-huber/neural-computation-trilogy}}\hfill 29 Dec 2026 $\cdot$ \copyright\ Felix Huber $\cdot$ Manuscripts: MITNC-1.1}
+\end{document}

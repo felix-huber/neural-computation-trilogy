@@ -1,33 +1,36 @@
 # The Science of Consequence
 
-Two programs make the same sixteen binary decisions. Change a procedure they share and their answers diverge. What must a machine remember to revise its work?
+*Three papers on reliable neural computation* · Felix Huber · 29 December 2026
 
-| Read | Question | Pages |
-|---|---|---:|
-| [Prologue · The Price of a Future](00-prologue.pdf) | When does a result need to be computed again? | 1 |
-| [I · What Random Tests Miss](01-what-random-tests-miss.pdf) | Which test would expose a difference? | 8 |
-| [II · Move the Frame](02-move-the-frame.pdf) | Which address must travel with a value? | 8 |
-| [III · Keep the State](03-keep-the-state.pdf) | What must survive withdrawal? | 10 |
+> The past is everything that happened. State is everything that can still make a difference.
 
-## Three tests to try
+| Read | Subtitle | Pages | Verification (MIT) |
+|---|---|---:|---|
+| [Prologue](00-prologue.pdf) | Continuation equivalence across all three papers | 1 | [prologue.tex](prologue.tex) |
+| [I · What Random Tests Miss](01-what-random-tests-miss.pdf) | Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking | 16 | [01-drift/](01-drift/README.md) · `coverage.py` · `certificate/` |
+| [II · Move the Frame](02-move-the-frame.pdf) | Householder Reflection Limits, Savepoint Transport and Exact Revision State | 15 | [02-frame/](02-frame/README.md) · `verify_paper2.py` · `lean/` |
+| [III · Keep the State](03-keep-the-state.pdf) | What Must Survive Rollback, Machine Unlearning and Stateful Revision | 11 | [03-state/](03-state/README.md) · `verify.py` · `evidence/` |
+| [Combined Volume](the-science-of-consequence.pdf) | Complete 43-page book with cross-linked bookmarks | 43 | [collect.py](collect.py) |
 
-* [I, p. 7](01-what-random-tests-miss.pdf#page=7). A short cycle defeats a network that survives every constant input tested. Check why correcting it only twice suffices over this 262,145-step run.
-* [II, p. 6](02-move-the-frame.pdf#page=6). Remove the power to move a write. Which change to a digit still forces the machine to retain the entire revision record?
-* [III, pp. 8–9](03-keep-the-state.pdf#page=8). All 40,320 training orders implement the same map. Test which withdrawals separate them and why it costs ten adaptive experiments to learn six bits.
+## Highlights & Drop-In Diagnostics
 
-Follow the example from the prologue through [learning from binary replies](01-what-random-tests-miss.pdf#page=8), [identifying shared addresses](02-move-the-frame.pdf#page=7) and [updating four of sixteen routes](03-keep-the-state.pdf#page=10).
+- **Paper I (Detection):** Among 42 development and 17 transfer recurrent group-tracking networks (`DeltaProduct`, `PaTH`, `Spin`, `Householder`), post-training drift correction raised median random-input horizon ratio to `2.42` while leaving earliest constant-repeat ratio at `1.00`; `12/33` development and `6/14` transfer random gains failed earlier on repeats. Includes Lean-certified per-step nearest-center projection on `S_4` (seed 233) and the **Three-Check Post-Edit RNN Audit**.
+- **Paper II (Invariance):** Proves the single-reflection ceiling ($N \le d+1$) and introduces the **Disjoint-Swap Reflection Stress Test** (`0/4` across tested $m \in \{2, 16, 128, 1{,}024, 8{,}192\}$ vs. `4/4` endpoint routing; `500/500` vs. `54/500` on Gaussian keys), savepoint frame transport (`6,336/9,216` fail in-place vs. `0/9,216` with transport), and exact point-revision state complexity (`(q-1)k \log_2 n` bits; `573` bits for 4 edits on $2^{20}$ writes).
+- **Paper III (Construction):** Formalizes continuation equivalence across online-learning rollback (**Silent Lesson**: 64 present-identical ridge learners produce 64 distinct binary16 answers after one lesson; `0/256` weights-only vs. `241/256` & `244/256` with inverse precision), horizon-$h$ optimal policies (exact two-step regret `3/16 → 1/8 → 0` + 3-XOR non-Helly counterexample), sealed SCONE Tangrams ($N=640$: `70.63%` reversible ledger vs. `60.63%` no-ledger `E−`, $p=6.15\times 10^{-11}$, and `66.72%` last-op + latest-deletion `D`, $p=0.00223$; `-13.91 pp` / `-48.63 pp` under binding rotation), 3-seed 18M autonomous control, consequence-gated GPU memoization (`20.27×` CUDA-Graph), and fused Triton `Spin(4)` scans.
 
-## Reproduce the results
+## Offline Verification
 
-Each PDF includes a small **checks.zip** attachment. For readers without attachment support, [the same checks and instructions](reproduce/NEW.md) are in the reproduce directory. The [full selected reproduction guide](reproduce/README.md) lists additional data, code and proofs. Run the following from the directory containing this guide.
+All checks run offline from the repository root with Python 3.11+ (no network or training required):
 
-```sh
-uv run --with numpy --with scipy python -B reproduce/check.py
-uv run --with numpy --with torch python -B reproduce/03-state/LastChance8.py
-python3 -B reproduce/03-state/interview.py
-lean reproduce/03-state/Thresholds.lean
+```bash
+(cd 01-drift && python3 -B coverage.py)
+(cd 02-frame && python3 -B verify_paper2.py)
+(cd 03-state && python3 -B verify.py)
+python3 -B min_consequence.py
 ```
 
-[Figure 1 of Paper III](03-keep-the-state.pdf#page=2) has saved aggregate counts and evaluation code. Fresh inference would require the missing 125M checkpoint. The erasure run also changed chunking.
+## Licensing
 
-Felix Huber · 28 December 2026 · [MIT + No Capture 1.1](LICENSE)
+- **Manuscripts, PDFs, figures, prose, documentation, and original trained weights:** [MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`).
+- **Original verification, diagnostic, and reproduction scripts and Lean proofs:** standard [MIT License](LICENSE-CODE) (`SPDX-License-Identifier: MIT`), so any academic or industry group can run and adopt the diagnostic tests without friction.
+- Third-party libraries, datasets, and upstream weights remain under their respective upstream licenses.
