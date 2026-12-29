@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use these papers, diagnostics, proofs, or shipped checkpoints, please cite the relevant Zenodo preprint(s) below."
+type: software
+title: "The Science of Consequence: Three Papers on Reliable Neural Computation"
+authors:
+  - family-names: Huber
+    given-names: Felix
+    affiliation: Independent Researcher
+date-released: "2026-12-29"
+version: "1.2.1"
+repository-code: "https://github.com/felix-huber/neural-computation-trilogy"
+url: "https://github.com/felix-huber/neural-computation-trilogy"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Keep the State: What Must Survive Rollback, Machine Unlearning and Stateful Revision"
+  authors:
+    - family-names: Huber
+      given-names: Felix
+  year: 2026
+  doi: "10.5281/zenodo.25758119"
+  url: "https://zenodo.org/records/25758119"
+references:
+  - type: article
+    title: "What Random Tests Miss: Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking"
+    authors:
+      - family-names: Huber
+        given-names: Felix
+    year: 2026
+    doi: "10.5281/zenodo.25746882"
+    url: "https://zenodo.org/records/25746882"
+  - type: article
+    title: "Move the Frame: Householder Reflection Limits, Savepoint Transport and Exact Revision State"
+    authors:
+      - family-names: Huber
+        given-names: Felix
+    year: 2026
+    doi: "10.5281/zenodo.25746961"
+    url: "https://zenodo.org/records/25746961"
+  - type: article
+    title: "Keep the State: What Must Survive Rollback, Machine Unlearning and Stateful Revision"
+    authors:
+      - family-names: Huber
+        given-names: Felix
+    year: 2026
+    doi: "10.5281/zenodo.25758119"
+    url: "https://zenodo.org/records/25758119"
