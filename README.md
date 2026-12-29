@@ -9,7 +9,7 @@
 | [Prologue](00-prologue.pdf) | Continuation equivalence across all three papers | 1 | — | [prologue.tex](prologue.tex) |
 | [I · What Random Tests Miss](01-what-random-tests-miss.pdf) | Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking | 16 | [10.5281/zenodo.25746882](https://doi.org/10.5281/zenodo.25746882) | [01-drift/](01-drift/README.md) · `coverage.py` · `certificate/` |
 | [II · Move the Frame](02-move-the-frame.pdf) | Householder Reflection Limits, Savepoint Transport and Exact Revision State | 15 | [10.5281/zenodo.25746961](https://doi.org/10.5281/zenodo.25746961) | [02-frame/](02-frame/README.md) · `verify_paper2.py` · `lean/` |
-| [III · Keep the State](03-keep-the-state.pdf) | What Must Survive Rollback, Machine Unlearning and Stateful Revision | 12 | [10.5281/zenodo.25746984](https://doi.org/10.5281/zenodo.25746984) | [03-state/](03-state/README.md) · `savepoint_replay.py` · `verify.py` |
+| [III · Keep the State](03-keep-the-state.pdf) | What Must Survive Rollback, Machine Unlearning and Stateful Revision | 12 | [10.5281/zenodo.25758119](https://doi.org/10.5281/zenodo.25758119) | [03-state/](03-state/README.md) · `savepoint_replay.py` · `verify.py` |
 | [Combined Volume](the-science-of-consequence.pdf) | Complete 44-page book with cross-linked bookmarks | 44 | — | [collect.py](collect.py) |
 
 ## Verify Without a GPU (3-Seed Real GPT-2 BPE Checkpoints Included)
