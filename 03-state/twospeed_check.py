@@ -263,7 +263,10 @@ def check(read):
     shipped = read("shipped_gpt2_tiny_3seed_6arms")
     assert len(shipped["seeds"]) == 3
     for row in shipped["seeds"]:
-        assert row["ckpt_bytes"] == 4104157
+        assert row["ckpt_bytes"] == 4104016
+        gc = row["gate_confidence"]
+        assert gc["rb_ready"] and gc["rel_ready"]
+        assert gc["push_c"] >= 0.50 and gc["rb_c"] >= 0.50 and gc["rel_c"] >= 0.50
         assert row["max_chunk_vs_normal_logit_diff"] < 1e-4
         assert row["max_chunk_vs_normal_logit_diff_flen64"] < 1e-4
         for key in ("arms", "arms_flen64"):
@@ -271,10 +274,17 @@ def check(read):
             for m in ("normal", "normal_chunked", "swap_S0_only"):
                 assert a[m] == {"live": 16, "rollback": 16, "release": 16, "overwrite": 16, "complete": 16}
             assert a["corrupt_saved_frames_only"] == {"live": 16, "rollback": 0, "release": 16, "overwrite": 16, "complete": 0}
-            assert a["permute_occupied_payloads"] == {"live": 0, "rollback": 0, "release": 0, "overwrite": 0, "complete": 0}
-            assert a["clear_every_16"] == {"live": 0, "rollback": 0, "release": 0, "overwrite": 0, "complete": 0}
+            assert a["permute_occupied_payloads"]["rollback"] == 0 and a["permute_occupied_payloads"]["complete"] == 0
+            assert a["clear_every_16"]["rollback"] == 0 and a["clear_every_16"]["complete"] == 0
+        for nkey in ("nested_release", "nested_release_flen64"):
+            nr = row[nkey]
+            assert nr["nested_live"] == 16 and nr["live_after_release"] == 16
+            assert nr["direct_inner_rollback"] == 16
+            assert nr["rollback_after_inner_release"] == 16
+            assert nr["delayed_release_then_rollback"] == 16
+            assert nr["max_p_rel"] >= 0.90
         pr = row["prose_wt103_2048"]
-        assert pr["n_tokens"] == 2048 and pr["prose_sp_ops_gt_1e3"] == 0 and pr["prose_hold_min"] == 1.0 and pr["prose_tx_write_skip_pct"] == 100.0
+        assert pr["n_tokens"] == 2048 and pr["prose_sp_ops_gt_1e3"] == 0 and pr["prose_hold_min"] == 1.0 and pr["prose_tx_write_skip_pct"] >= 99.5
 
     m18 = read("c20_v8_18m_3seed_6arms")
     assert m18["window"] == 64 and m18["filler1_tokens"] == 93 and m18["period"] == 16

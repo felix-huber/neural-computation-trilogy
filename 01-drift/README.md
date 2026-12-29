@@ -29,9 +29,9 @@ Run `uv run --no-project --with numpy --with torch python -B replay_word.py` her
 
 The public trilogy release lives at [https://github.com/felix-huber/neural-computation-trilogy](https://github.com/felix-huber/neural-computation-trilogy). Use the source and companion files in this directory for offline reproduction.
 
-Use a clean directory with uv, elan, a C11 compiler and Git. The three companions cover different questions.
+Use a clean directory with uv, elan, a C11 compiler and Git. In this public repository, `coverage.py`, `replay_word.py`, and `(cd certificate && ./check.sh)` run self-contained offline. The extended `repeats/replay.sh` script additionally expects the separate `what-random-tests-miss/` companion project checkout alongside `repeats/`.
 
-| Archive | Contents |
+| Companion | Contents |
 |---|---|
 | [Paired inputs](repeats/) | Unpacked frozen model records, generator sweeps, transfer checks, and component tests in §§3–5 |
 | [Seed 233](certificate/README.md) | Unpacked checkpoint, numerical box check, Lean sources, pinned dependencies and axiom audit |
@@ -39,7 +39,7 @@ Use a clean directory with uv, elan, a C11 compiler and Git. The three companion
 ```bash
 shasum -a 256 -c SHA256SUMS
 python3 -B coverage.py
-(cd repeats && ./replay.sh)
+uv run --no-project --with numpy --with torch python -B replay_word.py
 (cd certificate && ./check.sh)
 ```
 

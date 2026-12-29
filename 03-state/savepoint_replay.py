@@ -580,21 +580,109 @@ def _eval_group_list(model: TinyGPT2SWASavepointLM, groups: list[dict[str, Any]]
 
 
 @torch.no_grad()
+def _gate_confidence(model: TinyGPT2SWASavepointLM) -> dict[str, Any]:
+    r = model.ram
+    w1 = F.relu(r.sp_bi1.weight.detach().float())
+    w2 = F.relu(r.sp_bi2.weight.detach().float())
+    s1 = torch.linalg.vector_norm(w1, ord=2, dim=0).clamp_min(0.10)
+    s2 = torch.linalg.vector_norm(w2, ord=2, dim=0).clamp_min(0.10)
+    m1 = w1.amax(dim=0)
+    m2 = w2.amax(dim=0)
+    push_c = float(torch.minimum(m1[0] / s1[0], m2[0] / s2[0]).item())
+    rb_c = float(torch.minimum(m1[1] / s1[1], m2[1] / s2[1]).item())
+    rel_c = float(torch.minimum(m1[2] / s1[2], m2[2] / s2[2]).item())
+    rb_ready = bool(abs(float(r.ram_alpha.item())) >= 1.0)
+    rel_ready = bool(
+        rb_ready
+        and push_c >= 0.50
+        and rb_c >= 0.50
+        and min(float(m1[0].item()), float(m2[0].item())) >= 0.10
+        and min(float(m1[1].item()), float(m2[1].item())) >= 0.10
+    )
+    return {
+        "ram_alpha": round(float(r.ram_alpha.item()), 6),
+        "push_c": round(push_c, 6),
+        "rb_c": round(rb_c, 6),
+        "rel_c": round(rel_c, 6),
+        "rb_ready": rb_ready,
+        "rel_ready": rel_ready,
+    }
+
+
+@torch.no_grad()
+def _eval_nested_release(model: TinyGPT2SWASavepointLM, groups: list[dict[str, Any]], wt103_ids: list[int]) -> dict[str, Any]:
+    filler_del = list(wt103_ids[:24])
+    if filler_del[-1] != 198:
+        filler_del = filler_del[:-1] + [198]
+    live_ok = rel_live_ok = direct_rb_ok = nested_rb_ok = delayed_ok = 0
+    max_p_rel = 0.0
+    for g in groups:
+        ok_l = ok_rl = ok_drb = ok_nrb = ok_del = True
+        for side in ("A", "B"):
+            a = g["pref_" + side]
+            old = g["x_id" if side == "A" else "y_id"]
+            middle, new = g["z_id"], g["w_id"]
+            rel_suf, rb_suf = g["rel_suf"], g["rb_suf"]
+            nested = a[:18] + a[10:13] + g["ow_suf"][1:6] + a[18:]
+
+            lo_n, st_n, _ = model(torch.tensor([nested], dtype=torch.long))
+            live = int(lo_n[0, -1].argmax().item())
+            lo_drb, _, _ = model(torch.tensor([[live] + rb_suf], dtype=torch.long), rec_state=_clone_state(st_n))
+            lo_rl, st_rl, tr_rl = model(torch.tensor([[live] + rel_suf], dtype=torch.long), rec_state=_clone_state(st_n))
+            rel_pred = int(lo_rl[0, -1].argmax().item())
+            max_p_rel = max(max_p_rel, float(tr_rl["spp"][0, :, 3].max().item()))
+            lo_nrb, _, _ = model(torch.tensor([[rel_pred] + rb_suf], dtype=torch.long), rec_state=st_rl)
+            nrb_pred = int(lo_nrb[0, -1].argmax().item())
+
+            del_suf = [live, 198, 20979, 198] + filler_del + rel_suf[3:]
+            lo_drl, st_drl, tr_drl = model(torch.tensor([del_suf], dtype=torch.long), rec_state=_clone_state(st_n))
+            drl_pred = int(lo_drl[0, -1].argmax().item())
+            max_p_rel = max(max_p_rel, float(tr_drl["spp"][0, :, 3].max().item()))
+            lo_drl_rb, _, _ = model(torch.tensor([[drl_pred] + rb_suf], dtype=torch.long), rec_state=st_drl)
+            drl_rb_pred = int(lo_drl_rb[0, -1].argmax().item())
+
+            ok_l = ok_l and (live == new)
+            ok_rl = ok_rl and (rel_pred == new)
+            ok_drb = ok_drb and (int(lo_drb[0, -1].argmax().item()) == middle)
+            ok_nrb = ok_nrb and (nrb_pred == old)
+            ok_del = ok_del and (drl_pred == new and drl_rb_pred == old)
+
+        live_ok += int(ok_l)
+        rel_live_ok += int(ok_rl)
+        direct_rb_ok += int(ok_drb)
+        nested_rb_ok += int(ok_nrb)
+        delayed_ok += int(ok_del)
+    return {
+        "nested_live": live_ok,
+        "live_after_release": rel_live_ok,
+        "direct_inner_rollback": direct_rb_ok,
+        "rollback_after_inner_release": nested_rb_ok,
+        "delayed_release_then_rollback": delayed_ok,
+        "max_p_rel": round(max_p_rel, 6),
+    }
+
+
+@torch.no_grad()
 def evaluate_checkpoint(ckpt_path: Path, prompts: dict[str, Any], *, include_flen64: bool = True) -> dict[str, Any]:
     t0 = time.time()
     model = load_checkpoint(ckpt_path)
     arms_out, max_chunk_diff = _eval_group_list(model, prompts["groups"])
+    nested32 = _eval_nested_release(model, prompts["groups"], prompts["wt103_prose_2048"])
     out: dict[str, Any] = {
         "ckpt": ckpt_path.name,
         "ckpt_bytes": ckpt_path.stat().st_size,
         "ckpt_sha256": hashlib.sha256(ckpt_path.read_bytes()).hexdigest(),
+        "gate_confidence": _gate_confidence(model),
         "max_chunk_vs_normal_logit_diff": max_chunk_diff,
         "arms": arms_out,
+        "nested_release": nested32,
     }
     if include_flen64 and "groups_flen64" in prompts:
         arms64, diff64 = _eval_group_list(model, prompts["groups_flen64"])
+        nested64 = _eval_nested_release(model, prompts["groups_flen64"], prompts["wt103_prose_2048"])
         out["arms_flen64"] = arms64
         out["max_chunk_vs_normal_logit_diff_flen64"] = diff64
+        out["nested_release_flen64"] = nested64
     wt = torch.tensor([prompts["wt103_prose_2048"]], dtype=torch.long)
     _, _, tr_wt = model(wt)
     spp_wt = tr_wt["spp"][0].float()
@@ -611,6 +699,9 @@ def evaluate_checkpoint(ckpt_path: Path, prompts: dict[str, Any], *, include_fle
 
 
 def _assert_passing_receipt(res: dict[str, Any]) -> None:
+    gc = res["gate_confidence"]
+    assert gc["rb_ready"] and gc["rel_ready"], f"Release gate disabled: {gc}"
+    assert gc["push_c"] >= 0.50 and gc["rb_c"] >= 0.50 and gc["rel_c"] >= 0.50
     assert res["max_chunk_vs_normal_logit_diff"] < 1e-3
     for key in ("arms", "arms_flen64"):
         if key not in res:
@@ -621,21 +712,44 @@ def _assert_passing_receipt(res: dict[str, Any]) -> None:
         assert arms["corrupt_saved_frames_only"] == {"live": 16, "rollback": 0, "release": 16, "overwrite": 16, "complete": 0}
         assert arms["permute_occupied_payloads"]["complete"] == 0
         assert arms["clear_every_16"]["complete"] == 0
+    for nkey in ("nested_release", "nested_release_flen64"):
+        if nkey not in res:
+            continue
+        nr = res[nkey]
+        assert nr["nested_live"] == 16 and nr["live_after_release"] == 16
+        assert nr["direct_inner_rollback"] == 16
+        assert nr["rollback_after_inner_release"] == 16
+        assert nr["delayed_release_then_rollback"] == 16
+        assert nr["max_p_rel"] >= 0.90
     prose = res["prose_wt103_2048"]
     assert prose["prose_sp_ops_gt_1e3"] == 0 and prose["prose_hold_min"] == 1.0
 
 
 def _print_result(res: dict[str, Any]) -> None:
+    gc = res["gate_confidence"]
     print(f"Checkpoint: {res['ckpt']} ({res['ckpt_bytes']:,} B, sha256={res['ckpt_sha256'][:16]}..., {res['elapsed_s']}s CPU)")
+    print(f"  Gate confidence: push_c={gc['push_c']:.6f} rb_c={gc['rb_c']:.6f} rel_c={gc['rel_c']:.6f} rel_ready={gc['rel_ready']}")
     print(f"  [flen=32 > w=16] max_chunk_vs_normal_logit_diff = {res['max_chunk_vs_normal_logit_diff']:.2e}")
     for mode in ARMS:
         a = res["arms"][mode]
-        print(f"    {mode:28s}: live={a['live']:2d}/16 rb={a['rollback']:2d}/16 rel={a['release']:2d}/16 ow={a['overwrite']:2d}/16 comp={a['complete']:2d}/16")
+        print(f"    {mode:28s}: live={a['live']:2d}/16 rb={a['rollback']:2d}/16 rel_live={a['release']:2d}/16 ow={a['overwrite']:2d}/16 comp={a['complete']:2d}/16")
+    nr32 = res["nested_release"]
+    print(
+        f"    {'nested_release_continuation':28s}: live={nr32['nested_live']:2d}/16 rel_live={nr32['live_after_release']:2d}/16 "
+        f"direct_rb={nr32['direct_inner_rollback']:2d}/16 rel_then_rb={nr32['rollback_after_inner_release']:2d}/16 "
+        f"delayed_rel_rb={nr32['delayed_release_then_rollback']:2d}/16 max_p_rel={nr32['max_p_rel']:.4f}"
+    )
     if "arms_flen64" in res:
         print(f"  [post-freeze flen=64 > w=16] max_chunk_vs_normal_logit_diff = {res['max_chunk_vs_normal_logit_diff_flen64']:.2e}")
         for mode in ARMS:
             a = res["arms_flen64"][mode]
-            print(f"    {mode:28s}: live={a['live']:2d}/16 rb={a['rollback']:2d}/16 rel={a['release']:2d}/16 ow={a['overwrite']:2d}/16 comp={a['complete']:2d}/16")
+            print(f"    {mode:28s}: live={a['live']:2d}/16 rb={a['rollback']:2d}/16 rel_live={a['release']:2d}/16 ow={a['overwrite']:2d}/16 comp={a['complete']:2d}/16")
+        nr64 = res["nested_release_flen64"]
+        print(
+            f"    {'nested_release_continuation':28s}: live={nr64['nested_live']:2d}/16 rel_live={nr64['live_after_release']:2d}/16 "
+            f"direct_rb={nr64['direct_inner_rollback']:2d}/16 rel_then_rb={nr64['rollback_after_inner_release']:2d}/16 "
+            f"delayed_rel_rb={nr64['delayed_release_then_rollback']:2d}/16 max_p_rel={nr64['max_p_rel']:.4f}"
+        )
     print(f"  WikiText-103 prose (2,048 tok): {res['prose_wt103_2048']}")
 
 
