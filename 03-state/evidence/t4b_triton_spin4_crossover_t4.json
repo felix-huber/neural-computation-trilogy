@@ -1,0 +1,218 @@
+{
+  "schema_version": "t4b_triton_spin4_crossover_t4_v1",
+  "git_sha": "1876347",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "has_triton": true,
+  "config": {
+    "lengths": [
+      64,
+      256,
+      1024,
+      4096,
+      8192
+    ],
+    "batch_size": 16,
+    "warmup": 5,
+    "iters": 20
+  },
+  "param_counts": {
+    "Spin4_Triton_Fused": 99980,
+    "Spin4_PyTorch_Ref": 99980,
+    "CausalGRU1L": 101700,
+    "PaTH_H2": 102284
+  },
+  "triton_ast": {
+    "ast_valid": true,
+    "int32_clean": true,
+    "kernels": [
+      "spin4_bwd_final_kernel",
+      "spin4_bwd_single_kernel",
+      "spin4_bwd_vsum_kernel",
+      "spin4_fwd_chunk_kernel",
+      "spin4_fwd_merge_kernel",
+      "spin4_fwd_single_kernel"
+    ],
+    "issues": []
+  },
+  "full_model_parity": {
+    "device": "cuda",
+    "used_triton_cuda": true,
+    "overall_max_logit_err": 0.0006947815418243408,
+    "overall_max_param_grad_err": 4.69014048576355e-05,
+    "overall_min_grad_cos": 0.99999876,
+    "by_len": {
+      "L64": {
+        "max_logit_err": 1.0132789611816406e-05,
+        "max_param_grad_err": 1.1026859283447266e-06,
+        "min_grad_cos": 1.0,
+        "logit_tol": 0.0001,
+        "passed": true
+      },
+      "L256": {
+        "max_logit_err": 4.38690185546875e-05,
+        "max_param_grad_err": 3.3974647521972656e-06,
+        "min_grad_cos": 1.0,
+        "logit_tol": 0.0001,
+        "passed": true
+      },
+      "L1024": {
+        "max_logit_err": 0.00018584728240966797,
+        "max_param_grad_err": 1.2323260307312012e-05,
+        "min_grad_cos": 0.99999997,
+        "logit_tol": 0.001,
+        "passed": true
+      },
+      "L4096": {
+        "max_logit_err": 0.0006947815418243408,
+        "max_param_grad_err": 4.69014048576355e-05,
+        "min_grad_cos": 0.99999876,
+        "logit_tol": 0.001,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "latency_by_len": {
+    "L64": {
+      "Spin4_Triton_Fused": {
+        "fwd_ms": 0.7157,
+        "bwd_ms": 1.2908,
+        "total_ms": 2.0496
+      },
+      "Spin4_PyTorch_Ref": {
+        "fwd_ms": 8.3352,
+        "bwd_ms": 19.2816,
+        "total_ms": 27.6598
+      },
+      "CausalGRU1L": {
+        "fwd_ms": 0.6226,
+        "bwd_ms": 1.0447,
+        "total_ms": 1.6833
+      },
+      "PaTH_H2": {
+        "fwd_ms": 14.6967,
+        "bwd_ms": 33.992,
+        "total_ms": 48.7505
+      },
+      "triton_vs_gru_ratio": 1.2176,
+      "triton_speedup_vs_gru_x": 0.8213,
+      "triton_speedup_vs_pytorch_ref_x": 13.4952,
+      "ref_vs_gru_ratio": 16.4319,
+      "triton_speedup_vs_path_x": 23.7854
+    },
+    "L256": {
+      "Spin4_Triton_Fused": {
+        "fwd_ms": 1.0486,
+        "bwd_ms": 1.619,
+        "total_ms": 2.6647
+      },
+      "Spin4_PyTorch_Ref": {
+        "fwd_ms": 13.7084,
+        "bwd_ms": 33.2157,
+        "total_ms": 46.806
+      },
+      "CausalGRU1L": {
+        "fwd_ms": 1.2061,
+        "bwd_ms": 1.5254,
+        "total_ms": 2.7306
+      },
+      "PaTH_H2": {
+        "fwd_ms": 41.7722,
+        "bwd_ms": 97.2871,
+        "total_ms": 139.202
+      },
+      "triton_vs_gru_ratio": 0.9759,
+      "triton_speedup_vs_gru_x": 1.0247,
+      "triton_speedup_vs_pytorch_ref_x": 17.5652,
+      "ref_vs_gru_ratio": 17.1413,
+      "triton_speedup_vs_path_x": 52.2393
+    },
+    "L1024": {
+      "Spin4_Triton_Fused": {
+        "fwd_ms": 2.1604,
+        "bwd_ms": 3.3403,
+        "total_ms": 5.4985
+      },
+      "Spin4_PyTorch_Ref": {
+        "fwd_ms": 13.2326,
+        "bwd_ms": 40.9054,
+        "total_ms": 54.1615
+      },
+      "CausalGRU1L": {
+        "fwd_ms": 2.3998,
+        "bwd_ms": 3.5011,
+        "total_ms": 5.886
+      },
+      "PaTH_H2": {
+        "fwd_ms": 168.7218,
+        "bwd_ms": 391.7584,
+        "total_ms": 559.0579
+      },
+      "triton_vs_gru_ratio": 0.9342,
+      "triton_speedup_vs_gru_x": 1.0705,
+      "triton_speedup_vs_pytorch_ref_x": 9.8502,
+      "ref_vs_gru_ratio": 9.2017,
+      "triton_speedup_vs_path_x": 101.6746
+    },
+    "L4096": {
+      "Spin4_Triton_Fused": {
+        "fwd_ms": 8.8903,
+        "bwd_ms": 13.7719,
+        "total_ms": 22.691
+      },
+      "Spin4_PyTorch_Ref": {
+        "fwd_ms": 67.5687,
+        "bwd_ms": 208.5412,
+        "total_ms": 276.1089
+      },
+      "CausalGRU1L": {
+        "fwd_ms": 9.007,
+        "bwd_ms": 13.4772,
+        "total_ms": 22.436
+      },
+      "PaTH_H2": {
+        "fwd_ms": 706.1842,
+        "bwd_ms": 4936.2046,
+        "total_ms": 5641.637
+      },
+      "triton_vs_gru_ratio": 1.0114,
+      "triton_speedup_vs_gru_x": 0.9888,
+      "triton_speedup_vs_pytorch_ref_x": 12.1682,
+      "ref_vs_gru_ratio": 12.3065,
+      "triton_speedup_vs_path_x": 248.6288
+    },
+    "L8192": {
+      "Spin4_Triton_Fused": {
+        "fwd_ms": 23.1815,
+        "bwd_ms": 36.259,
+        "total_ms": 59.3973
+      },
+      "Spin4_PyTorch_Ref": {
+        "fwd_ms": 143.4112,
+        "bwd_ms": 445.1045,
+        "total_ms": 588.4883
+      },
+      "CausalGRU1L": {
+        "fwd_ms": 21.6674,
+        "bwd_ms": 30.6044,
+        "total_ms": 52.4928
+      },
+      "PaTH_H2": null,
+      "triton_vs_gru_ratio": 1.1315,
+      "triton_speedup_vs_gru_x": 0.8838,
+      "triton_speedup_vs_pytorch_ref_x": 9.9077,
+      "ref_vs_gru_ratio": 11.2108
+    }
+  },
+  "crossover": {
+    "Spin4_Triton_Fused_L_par_star_discrete": 256,
+    "Spin4_Triton_Fused_L_par_star_interpolated": 219.68,
+    "Spin4_PyTorch_Ref_L_par_star_discrete": null,
+    "Spin4_PyTorch_Ref_L_par_star_interpolated": null,
+    "beats_cudnn_gru_at_or_below_4096": true
+  },
+  "verdict": "PASS",
+  "elapsed_s": 195.98,
+  "colab_cu_est": 0.1067
+}

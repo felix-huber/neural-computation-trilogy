@@ -1,0 +1,83 @@
+{
+  "benchmark": "Native 81a00c6 4-Arm All-CUDAGraph (incl. HeadReduced-CG) + Mixed-Op/Restore/FreeGen Parity (125M Tesla T4 FP32)",
+  "mixed_op_restore_freegen_parity": {
+    "max_logit_err": 0.0,
+    "max_state_err": 0.0
+  },
+  "sizes": {
+    "125m": {
+      "L512": {
+        "arms": {
+          "RoPE-CG": {
+            "decode_ms_per_tok_median": 4.4164,
+            "decode_tok_per_sec_median": 226.43,
+            "parity_max_logit_err": 0.0,
+            "peak_cuda_vram_mb": 750.68
+          },
+          "DeltaNet-CG": {
+            "decode_ms_per_tok_median": 3.337,
+            "decode_tok_per_sec_median": 299.67,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 661.08
+          },
+          "HeadReduced-CG": {
+            "decode_ms_per_tok_median": 3.3342,
+            "decode_tok_per_sec_median": 299.92,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 667.5
+          },
+          "HeadSub-81a00c6-ParStream-CG": {
+            "decode_ms_per_tok_median": 3.4981,
+            "decode_tok_per_sec_median": 285.87,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 681.16
+          }
+        },
+        "ratios": {
+          "vs_headreduced": 0.9532,
+          "vs_deltanet": 0.9539,
+          "vs_rope": 1.2625
+        }
+      },
+      "L4096": {
+        "arms": {
+          "RoPE-CG": {
+            "decode_ms_per_tok_median": 11.9294,
+            "decode_tok_per_sec_median": 83.83,
+            "parity_max_logit_err": 0.0,
+            "peak_cuda_vram_mb": 2483.22
+          },
+          "DeltaNet-CG": {
+            "decode_ms_per_tok_median": 3.3553,
+            "decode_tok_per_sec_median": 298.03,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 1798.28
+          },
+          "HeadReduced-CG": {
+            "decode_ms_per_tok_median": 3.3495,
+            "decode_tok_per_sec_median": 298.56,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 1799.35
+          },
+          "HeadSub-81a00c6-ParStream-CG": {
+            "decode_ms_per_tok_median": 3.5143,
+            "decode_tok_per_sec_median": 284.56,
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0,
+            "peak_cuda_vram_mb": 1845.14
+          }
+        },
+        "ratios": {
+          "vs_headreduced": 0.9531,
+          "vs_deltanet": 0.9548,
+          "vs_rope": 3.3945
+        }
+      }
+    }
+  }
+}

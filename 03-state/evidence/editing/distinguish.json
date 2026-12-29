@@ -1,0 +1,1112 @@
+{
+  "checkpoint": "94d91aa41c3a826568182c479413326f285dced4654f93273d43cc06fc590a5c",
+  "layer": "094d023c7b92afb02b5171e5d0c3f39e64d94e51",
+  "backbone": "cb0fce5d3c897955e6086526cf179079606b3d03",
+  "buckets": 32,
+  "rows": [
+    {
+      "mode": "reduced",
+      "i": 16,
+      "a": "chain",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04736796393990517,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 17,
+      "a": "wheel",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04372292757034302,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 18,
+      "a": "blade",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.047109950333833694,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 19,
+      "a": "arrow",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04781955108046532,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 20,
+      "a": "sword",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.043146103620529175,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 21,
+      "a": "staff",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.042270295321941376,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 22,
+      "a": "tower",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.044976234436035156,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 23,
+      "a": "forge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04523396119475365,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 24,
+      "a": "ridge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0498616099357605,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 25,
+      "a": "amber",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.044014573097229004,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 26,
+      "a": "flame",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04341510310769081,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 27,
+      "a": "orbit",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.046604592353105545,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 28,
+      "a": "budget",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.03927542641758919,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 29,
+      "a": "buffer",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0443011149764061,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 30,
+      "a": "pocket",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04690990969538689,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "reduced",
+      "i": 31,
+      "a": "dragon",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.043835632503032684,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "native",
+      "i": 16,
+      "a": "chain",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04736796393990517,
+      "logits_equal": false,
+      "max_logit": 0.17645573616027832
+    },
+    {
+      "mode": "native",
+      "i": 17,
+      "a": "wheel",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04372292757034302,
+      "logits_equal": false,
+      "max_logit": 0.2019193172454834
+    },
+    {
+      "mode": "native",
+      "i": 18,
+      "a": "blade",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.047109950333833694,
+      "logits_equal": false,
+      "max_logit": 0.21672463417053223
+    },
+    {
+      "mode": "native",
+      "i": 19,
+      "a": "arrow",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04781955108046532,
+      "logits_equal": false,
+      "max_logit": 0.2457878589630127
+    },
+    {
+      "mode": "native",
+      "i": 20,
+      "a": "sword",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.043146103620529175,
+      "logits_equal": false,
+      "max_logit": 0.15586256980895996
+    },
+    {
+      "mode": "native",
+      "i": 21,
+      "a": "staff",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.042270295321941376,
+      "logits_equal": false,
+      "max_logit": 0.202301025390625
+    },
+    {
+      "mode": "native",
+      "i": 22,
+      "a": "tower",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.044976234436035156,
+      "logits_equal": false,
+      "max_logit": 0.1728506088256836
+    },
+    {
+      "mode": "native",
+      "i": 23,
+      "a": "forge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04523396119475365,
+      "logits_equal": false,
+      "max_logit": 0.1677253246307373
+    },
+    {
+      "mode": "native",
+      "i": 24,
+      "a": "ridge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0498616099357605,
+      "logits_equal": false,
+      "max_logit": 0.2309112548828125
+    },
+    {
+      "mode": "native",
+      "i": 25,
+      "a": "amber",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.044014573097229004,
+      "logits_equal": false,
+      "max_logit": 0.170182466506958
+    },
+    {
+      "mode": "native",
+      "i": 26,
+      "a": "flame",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04341510310769081,
+      "logits_equal": false,
+      "max_logit": 0.22313213348388672
+    },
+    {
+      "mode": "native",
+      "i": 27,
+      "a": "orbit",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.046604592353105545,
+      "logits_equal": false,
+      "max_logit": 0.1568279266357422
+    },
+    {
+      "mode": "native",
+      "i": 28,
+      "a": "budget",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.03927542641758919,
+      "logits_equal": false,
+      "max_logit": 0.27294230461120605
+    },
+    {
+      "mode": "native",
+      "i": 29,
+      "a": "buffer",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0443011149764061,
+      "logits_equal": false,
+      "max_logit": 0.16640543937683105
+    },
+    {
+      "mode": "native",
+      "i": 30,
+      "a": "pocket",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.04690990969538689,
+      "logits_equal": false,
+      "max_logit": 0.20342302322387695
+    },
+    {
+      "mode": "native",
+      "i": 31,
+      "a": "dragon",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": false,
+      "vs_clean": false,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.043835632503032684,
+      "logits_equal": false,
+      "max_logit": 0.16168594360351562
+    },
+    {
+      "mode": "full",
+      "i": 16,
+      "a": "chain",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 17,
+      "a": "wheel",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 18,
+      "a": "blade",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 19,
+      "a": "arrow",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 20,
+      "a": "sword",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 21,
+      "a": "staff",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 22,
+      "a": "tower",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 23,
+      "a": "forge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 24,
+      "a": "ridge",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 25,
+      "a": "amber",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 26,
+      "a": "flame",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 27,
+      "a": "orbit",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 28,
+      "a": "budget",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 29,
+      "a": "buffer",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 30,
+      "a": "pocket",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    },
+    {
+      "mode": "full",
+      "i": 31,
+      "a": "dragon",
+      "actions": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "actions2": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "all_state_equal": true,
+      "vs_clean": true,
+      "secret_tx": 0.0,
+      "vs_clean_tx": 0.0,
+      "logits_equal": true,
+      "max_logit": 0.0
+    }
+  ]
+}

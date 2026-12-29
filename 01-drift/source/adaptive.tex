@@ -1,0 +1,64 @@
+
+\section{When the first answer selects the last test}\label{app:adaptive}
+The fixed and adaptive policies in Appendix~\ref{app:stop} tied. Here is a family where a gap is unavoidable. Consider $0+1$ and $1\times1$ modulo ten. Both return 1, then 2 if either operand alone increases by one. Increasing both gives 3 and 4. A test can miss an interaction even after perturbing every input.
+
+\lead{Reset access.} A hidden pair $a,b$ and operation $\circ\in\{+,-,\times\}$ define
+\[
+  F(u,v)=(a+u)\circ(b+v)\quad\text{in }\mathbb Z/m\mathbb Z,\qquad m\ge3.
+\]
+Every probe starts from the same pair. Identify the whole function. The task is related to adaptive experimental design \citep{javdani}. We count exact point observations in the worst case and assume the family is known.
+
+\begin{prop}[One bit of feedback]
+Four fixed probes are necessary and sufficient. Three adaptive probes suffice and are necessary. Only the test $F(0,0)=0$ need affect probe selection.
+\end{prop}
+\begin{proof}
+With $r=F(0,0)$ the three forms are $r+u+v$, $r+u-v$ and $r+bu+av+uv$. Their mixed unit differences are $0,0,1$. The unit square identifies the form and coefficients. There are $2m+m^2$ functions, more than the $m^2$ transcripts of two tests.
+
+Read $r$ and $y=F(0,1)$. Choose the third point by the following rule.
+\[
+ \boxed{\quad h=
+ \begin{cases}
+ F(1,0) & r=0,\\
+ F(1,1)-y & r\ne0.
+ \end{cases}\qquad d=y-r\quad}
+\]
+The pairs $(h,d)=(1,1),(1,-1)$ identify addition and subtraction. For a product $d=a$. When $r=0$, $h=b$, and $b=1$ implies $a=0$. Otherwise $h=b+1$ cannot equal 1 since $ab\ne0$. Thus the remaining pairs uniquely identify the product, even for composite moduli.
+
+For necessity translate one fixed point to the origin and use the other two offsets as rows of a matrix $A$. If $A(c,d)^\top=0$ for a nonzero vector, the products with operands $(d,0)$ and $(0,-c)$ differ by $cu+dv$ and agree on the triple. Otherwise $A$ is bijective by finiteness. Solve $bu+av=u+v-uv$ at both rows for $(b,a)$. The product then agrees with $ab+u+v$ at all three points despite its different mixed difference.
+\end{proof}
+\lead{Exhaustion.} Modulo ten, the best of $\binom{99}{2}=4{,}851$ normalized fixed triples separates 118 of 120 profiles. Searching follow-up pairs by initial answer yields the rule above. The proof generalizes the search. The companion Lean formalization checks recovery, state separation, edit composition and the normalized triple obstruction.
+
+
+\section{How many tests can tolerate one wrong answer?}
+One bad observation can turn a test into a source of error. Suppose we demand exact recovery of the function even if one of the returned digits is arbitrarily wrong. Count fixed probes, including repetitions, modulo ten.
+
+\begin{prop}
+Seven fixed probes are necessary and sufficient to tolerate one substitution.
+\end{prop}
+\begin{proof}
+Write the ordered replies as a word. Two words at Hamming distance at most two admit a common observation after at most one substitution in each. Distance three suffices by unique decoding.
+
+Consider just the products. Replacing $a$ by $a+5$ changes the response by $5(b+v)$. This is nonzero exactly when $b+v$ is odd. Using both parities of $b$ forces at least three probes on each parity of $v$. Changing $b$ instead gives the same requirement on $u$. Changing both gives $5(a+b+u+v+1)$ modulo ten, imposing the same condition on $u+v$.
+
+Six probes would therefore have to split three against three along all three cuts. If $n_{ij}$ counts probes with parities $i,j$, the first two cuts require $n_{01}=n_{10}$. The third requires $n_{01}+n_{10}=3$, a contradiction.
+
+For the upper bound take the following ordered probes.
+\[
+ (0,0),\ (0,1),\ (1,0),\ (1,1),\ (0,2),\ (1,2),\ (2,3).
+\]
+The finite verification below enumerates all unordered pairs of distinct profiles and counts the positions where their replies differ.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Distance &3&4&5&6&7\\
+\midrule
+Pairs &93&349&960&2,856&2,882\\
+\bottomrule
+\end{tabular}
+\end{center}
+For replication, form the ten words $r+u+v$, the ten $r+u-v$ and the hundred $(a+u)(b+v)$ on these points. The counts sum to $\binom{120}{2}=7{,}140$. The minimum is three.
+\end{proof}
+
+\lead{Stopping with a guarantee.} Keep every profile with at most one mismatch on the prefix observed so far. The true profile stays in this set under the stated error budget. Stop as soon as one candidate remains. Reject if none remains. This rule can save observations on individual histories. The lower bound above concerns fixed lists only.
+
+\lead{What breaks.} Once two replies may be wrong, a unique surviving candidate can be false. The accompanying finite verification script measures both the savings and these false commitments. The distance computation is a finite executable check in \texttt{studies/twenty.py}, separate from the Lean proofs for exact replies.

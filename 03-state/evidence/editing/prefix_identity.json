@@ -1,0 +1,116 @@
+{
+  "checkpoint": "94d91aa41c3a826568182c479413326f285dced4654f93273d43cc06fc590a5c",
+  "layer": "094d023",
+  "backbone": "3ae6c73",
+  "buckets": 32,
+  "rows": [
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    }
+  ]
+}

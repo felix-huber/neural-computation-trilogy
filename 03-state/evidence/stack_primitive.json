@@ -1,0 +1,36 @@
+{
+  "2.0": {
+    "initial": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 0.381935715675354
+    },
+    "edited": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 0.381935715675354
+    },
+    "quoted": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 0.381935715675354
+    }
+  },
+  "32.0": {
+    "initial": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 2.03048147480666e-42
+    },
+    "edited": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 2.03048147480666e-42
+    },
+    "quoted": {
+      "histories": 64,
+      "quartets": 16,
+      "max_error": 2.03048147480666e-42
+    }
+  }
+}

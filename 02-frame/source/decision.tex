@@ -1,0 +1,48 @@
+
+\normalsize
+\section{What does an editable answer represent?}
+Address transport preserves the meaning of a write when coordinates move. A smaller example asks what has to move with a recommendation when the user can revise the premises. A decision procedure can be shared by every user. The situation to which it applies can differ even when two users receive the same answer.
+
+\lead{The contract.} Let $x\in\{0,1\}^6$ encode Grandma, rain, children, a tight budget, no car and a late start in that order. A toggle of switch $i$ sends $x$ to $x\oplus e_i$. A deterministic six-switch scoring function $f$ chooses among museum, castle, park and caf\'e in that tie order. Observe the winner initially and after each of at most $h$ toggles. No source is available after encoding.
+
+\begin{prop}[The cost of a revisable answer]
+Let $P_h(x)=(f(x\oplus m))_{|m|\le h}$, indexed by masks of Hamming weight at most $h$. The minimum fixed-width instance record is $\lceil\log_2|\operatorname{im}P_h|\rceil$ bits given a shared decoder and the remaining horizon.
+\end{prop}
+\begin{proof}
+A differing coordinate gives a legal sequence by toggling its set bits once each. Equal profiles give identical observations at every prefix since repeated toggles cancel. Store the profile index. After toggle $i$, coordinate $m$ of the next profile is the old coordinate $m\oplus e_i$, available whenever $|m|\le h-1$. Thus the index can be updated without recovering $x$. Distinct profiles cannot share an index.
+\end{proof}
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Allowed toggles & 0 & 1 & 2 & 3 & Unlimited\\
+\midrule
+Distinct profiles & 4 & 28 & 57 & 64 & 64\\
+Minimum bits & 2 & 5 & 6 & 6 & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Direct enumeration and repeated splitting by the six successor classes agree. Three edits distinguish every pair in the worst case. Two already cost six bits because 57 classes exceed 32. The number of distinctions and the width of a physical field need not increase together.
+
+\lead{A simpler realization.} Keep the original six switches and pack the answers in $64\cdot2=128$ shared bits. For unrestricted toggles the six instance bits attain the bound. Asking for reasons or reconstructing the conversation changes the contract.
+
+\lead{After rollback.} Apply the profile to the reference state reached after resolving edits. A change of coordinates may leave two machine states physically different. To replace one by the other it suffices that they induce the same profile and that updates preserve this relation. In particular, two speculative branches must each match the clean profile. Agreement with each other is weaker.
+
+\input{outing.tex}
+\subsection{One undo, with the address chosen later}
+The planner makes a small distinction between the number of edits and the information needed to support them. A second construction separates the cost of making a correction from the cost of deciding \emph{where} to make it.
+
+Consider seven keys with decimal values. Every write, even of the same value, creates a new version. The reader keeps an ordered ring of the last eight writes and a recurrent matrix. At a boundary it may pop earlier writes and read the resulting values. Let $d_i$ be one plus the largest number of pops that may be spent on key $i$, with $1\le d_i\le8$. Each such version must be individually queryable and already present in the history. No other history is available.
+
+\begin{prop}[Extra information given the ring and matrix]
+Suppose the ring identifies its eight writes. Assume that for each key a suffix of at least eight writes to that key alone can bring all reachable matrices to the same matrix. Then the minimum extra fixed-width information is
+\[
+ \left\lceil m\log_2 10\right\rceil,\qquad
+ m=\sum_i d_i-\min_i d_i.
+\]
+\end{prop}
+\begin{proof}
+If the ring contains $c_i$ writes to key $i$, it supplies $\min(c_i,d_i)$ required values. These counts sum to at least $\min_i d_i$ since $\sum_i c_i=8$. Pack the missing digits in key and rank order. The ring supplies the shape. Conversely, choose a key of smallest depth. Write arbitrary version lists for all the other keys, then append its common suffix. The visible ring and matrix are fixed. Any two different lists can be separated by popping one key to the differing rank and reading it. All $10^m$ lists therefore need distinct extra messages.
+\end{proof}
+Current values cost 20 additional bits. One possible undo on a predetermined key costs 24. Leaving the key open costs 40, the same as allowing one undo on each key. The key set belongs to the shared contract. These are incremental costs given the existing block. A standalone symbolic store for two digits per key takes 47 bits in total.
+
+\lead{When does the hypothesis hold?} For five frozen small-model checkpoints, one calibrated half-precision value coordinate per checkpoint identified all 70 writes. In the single-write CPU path, the matrix update multiplies by a positive decay and adds a fixed atom with binary32 rounding. The cube $[-16,16]$ is invariant by the measured bound $16g+\max|A|<16$. Both operations are monotone. For each of 35 key--checkpoint pairs, a common digit stream made the two extreme matrices coincide componentwise within 365 CPU steps. This squeeze depends on the numerical path.

@@ -1,0 +1,155 @@
+{
+  "repo": "lil-lab/scone",
+  "repo_commit": "333cb2df91aa34ee527abc185198da3292406fe4",
+  "raw_counts": {
+    "train": 4189,
+    "dev": 199,
+    "test": 800
+  },
+  "clean_counts": {
+    "train": 4127,
+    "dev": 199,
+    "test_eligible": 768,
+    "sealed_test": 640
+  },
+  "dropped": {
+    "train_dev_overlap": 7,
+    "test_train_or_dev_overlap": 29,
+    "test_internal_duplicates": 3
+  },
+  "verified_zero_overlap_sealed_vs_train_dev": true,
+  "transition_verification": {
+    "train": {
+      "episodes": 4127,
+      "verified_legal_transitions": 20635,
+      "max_init_len": 5,
+      "steps_with_historical_alias_target": 5943
+    },
+    "dev": {
+      "episodes": 199,
+      "verified_legal_transitions": 995,
+      "max_init_len": 5,
+      "steps_with_historical_alias_target": 292
+    },
+    "sealed_640": {
+      "episodes": 640,
+      "verified_legal_transitions": 3200,
+      "max_init_len": 5,
+      "steps_with_historical_alias_target": 914
+    }
+  },
+  "dev_diagnostic_counts": {
+    "revisited_prior_state": 90,
+    "any_reinsertion": 138,
+    "multiple_outstanding_deletions": 52,
+    "non_latest_reinsertion": 33,
+    "no_reinsertion": 61
+  },
+  "dev_silent_lesson_collisions_count": 9,
+  "dev_silent_lesson_collisions_sample": [
+    {
+      "state": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "instruction": "add it back",
+      "distinct_next_boards": 2,
+      "examples": [
+        "dev-237@t5",
+        "dev-264@t4"
+      ]
+    },
+    {
+      "state": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "instruction": "swap the second and third figures",
+      "distinct_next_boards": 2,
+      "examples": [
+        "dev-246@t1",
+        "dev-286@t1",
+        "dev-426@t1"
+      ]
+    },
+    {
+      "state": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "instruction": "remove the third figure",
+      "distinct_next_boards": 2,
+      "examples": [
+        "dev-256@t1",
+        "dev-337@t1",
+        "dev-354@t1",
+        "dev-359@t1",
+        "dev-360@t1",
+        "dev-378@t1",
+        "dev-394@t1",
+        "dev-416@t1",
+        "dev-430@t3"
+      ]
+    },
+    {
+      "state": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "instruction": "swap them again",
+      "distinct_next_boards": 2,
+      "examples": [
+        "dev-269@t5",
+        "dev-291@t3",
+        "dev-291@t5"
+      ]
+    },
+    {
+      "state": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "instruction": "swap the 2nd and 3rd figure",
+      "distinct_next_boards": 2,
+      "examples": [
+        "dev-273@t1",
+        "dev-291@t1",
+        "dev-301@t1",
+        "dev-311@t1",
+        "dev-327@t1",
+        "dev-341@t1",
+        "dev-366@t1",
+        "dev-436@t1"
+      ]
+    }
+  ],
+  "sha256": {
+    "raw_train": "aba4f0b94b8bb4713d28d98bdca62be28b4cab6de21019c28dd4015dca27a680",
+    "raw_dev": "93da0b5489285a9621b480f5377f818cd64dd8e3d01600c7a0a5c5c1ec1e08f1",
+    "raw_test": "257066240b9e03081ee06c5b0dfaa084c46bdf48b577e6d478c18e173005a9b3",
+    "train_clean_jsonl": "b2b7b67562f2e9643b72f626296756e72e5dfc2fff2405ae72e576cf569ba9f2",
+    "dev_clean_jsonl": "7ba097bb3a8cf1ab1ae7f28c8c2d79aa0755ffb359aa5b7d3bd07700ae9fb890",
+    "sealed_inputs_jsonl": "1473b241403b49e970a4c54cf21d727902529bc845165d37cdab347a7e3641be",
+    "sealed_gold_jsonl": "f1e2eaa57e10b4f64dee903cc88231e23336fd87f624600b14f464481dec0298"
+  },
+  "grader_mutation_audit": {
+    "gold_episodes_accepted": "199/199",
+    "adversarial_mutations_tested": 1321,
+    "false_accepts": 0,
+    "verdict": "PASS"
+  }
+}

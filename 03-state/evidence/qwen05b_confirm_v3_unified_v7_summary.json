@@ -1,0 +1,43 @@
+{
+  "model_name": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "checkpoint": "unified_keep_the_state_v7_run8_s101.pt",
+  "checkpoint_sha256": "4fa3d9a642c72e8b04cebcc0b31fa7208391d046c01e7305ac0000c4f282a2ae",
+  "suite_id_passed_at_inference": false,
+  "v3_dev_score": {
+    "queries_exact": "268/268",
+    "episodes_exact": "112/112",
+    "by_suite_queries": {
+      "derived_depth2": "60/60",
+      "document": "24/24",
+      "python": "24/24",
+      "robin": "128/128",
+      "sqlite": "32/32"
+    },
+    "by_suite_groups": {
+      "derived_depth2": "12/12",
+      "document": "6/6",
+      "python": "6/6",
+      "robin": "8/8",
+      "sqlite": "2/2"
+    }
+  },
+  "v3_confirm_blind": {
+    "status": "EMITTED_ONE_SHOT_BLIND_CONFIRM_V3_UNIFIED",
+    "raw_inputs": "raw_inputs.jsonl",
+    "raw_inputs_sha256": "f5c12d58d86bee41979734e19d926aac762c57c31629a78bb23a13f8fb7b0dc5",
+    "predictions_path": "qwen05b_confirm_v3_unified_v7_predictions.jsonl",
+    "predictions_sha256": "8da149bcf7d1b41a17e8f09f5c2a780740990820821a04c86a1220ed5f0c4360",
+    "n_episodes": 348,
+    "n_queries": 912,
+    "total_elapsed_s": 78.8821,
+    "max_live_kv_bytes": 3145728,
+    "max_live_tensor_bank_bytes": 21620,
+    "max_streaming_chunk_hidden_bytes": 458752,
+    "peak_host_rss_bytes": 1907523584,
+    "readout_path_fired_counts": {
+      "direct_vote": 747,
+      "pass_through": 5,
+      "beta0_hidden_inject": 160
+    }
+  }
+}

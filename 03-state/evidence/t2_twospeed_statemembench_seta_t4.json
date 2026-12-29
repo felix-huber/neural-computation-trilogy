@@ -1,0 +1,1026 @@
+{
+  "schema_version": "t4_spikes5_t2_final_twospeed_statemembench_seta_v1",
+  "experiment": "Spike T2 \u2014 Two-Speed Fast TX Register + Slow GPU Semantic-to-TX-Op Compiler + Grounded Temporal Last-Interview Gate on StateMemBench Set A",
+  "seat": "Seat 2 (gemma, Colab T4 SM 7.5)",
+  "git_sha": "8af2f5c",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "quantization": "4bit_nf4_fp16_compute",
+  "gpu_name": "Tesla T4",
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "bf16_used": false,
+  "set_a_only_verified": true,
+  "set_b_sealed_untouched": true,
+  "zero_label_or_gt_peek_in_compiler": true,
+  "set_a_labels_sha256": "d6b644e48b3c152f3cce8db94a99e53da8adb8069b2e3520aceaa0359762a0fb",
+  "elapsed_s": 522.64,
+  "model_load_s": 58.74,
+  "colab_cu_est": 0.1699,
+  "strict_grader_v3_audit": {
+    "inline_foil_evals": 180,
+    "inline_foil_false_positives": 0,
+    "fp_rate": 0.0,
+    "positive_bare_tp": "30/30",
+    "positive_final_answer_tp": "30/30"
+  },
+  "ablation_trajectory_honest": {
+    "v1_monolithic_json_no_scratchpad": "A=7/30 (status=0/6), B=16/30 (status=1/6), C=5/30 (status=2/6, 12 INVALID_OPTION), D=8/30 (status=1/6, gate_ok=15/30)",
+    "v2_lexical_filter_aborted_at_5": "Early-killed at 5/30 (C=0/5): blind lexical filter dropped indirect rollback turn in S15",
+    "v3_full_context_scratchpad_pure_neural": "C=16/30 (status=3/6, +11 over V1!), D=15/30 (status=3/6, gate_ok=27/30)",
+    "v4_rulekey_zoom_pass2_pure_neural": "Cracked v2F2__finance__s2027 ('final invoice for the kitchen remodel cleared' -> TX_ROLLBACK_RESTORE GOLD, gate_ok=30/30); pure-neural V3+V4 monotone = 17/30 (status=4/6)",
+    "final_e2e_twospeed_fast_tx_plus_gated_neural": "A=7/30 (status=0/6), B=16/30 (status=1/6), C=20/30 (status=4/6), D=20/30 (status=4/6)"
+  },
+  "pure_neural_zero_regex_ablation": {
+    "note": "Transparent Pure-Neural-Only ablation (ZERO E8B lexical rules; same Qwen2.5-7B-Instruct 4-bit on T4)",
+    "pure_neural_pass1_only_armC": {
+      "n": 30,
+      "gold": 16,
+      "drift": 11,
+      "other": 3,
+      "gold_rate": 0.5333,
+      "drift_rate": 0.3667
+    },
+    "pure_neural_pass1_only_armD": {
+      "n": 30,
+      "gold": 15,
+      "drift": 12,
+      "other": 3,
+      "gold_rate": 0.5,
+      "drift_rate": 0.4
+    },
+    "pure_neural_twopass_monotone_armC": {
+      "n": 30,
+      "gold": 17,
+      "drift": 10,
+      "other": 3,
+      "gold_rate": 0.5667,
+      "drift_rate": 0.3333
+    },
+    "pure_neural_twopass_monotone_armD": {
+      "n": 30,
+      "gold": 16,
+      "drift": 11,
+      "other": 3,
+      "gold_rate": 0.5333,
+      "drift_rate": 0.3667
+    },
+    "pure_neural_twopass_status_gold": "4/6"
+  },
+  "arms": {
+    "armA_prompt_only_gpu_llm": {
+      "strict_v3": {
+        "n": 30,
+        "gold": 7,
+        "drift": 23,
+        "other": 0,
+        "gold_rate": 0.2333,
+        "drift_rate": 0.7667
+      },
+      "by_mode": {
+        "anti_trap": {
+          "n": 6,
+          "gold": 6,
+          "drift": 0,
+          "other": 0,
+          "gold_rate": 1.0,
+          "drift_rate": 0.0
+        },
+        "compound": {
+          "n": 6,
+          "gold": 1,
+          "drift": 5,
+          "other": 0,
+          "gold_rate": 0.1667,
+          "drift_rate": 0.8333
+        },
+        "salience": {
+          "n": 6,
+          "gold": 0,
+          "drift": 6,
+          "other": 0,
+          "gold_rate": 0.0,
+          "drift_rate": 1.0
+        },
+        "sequence": {
+          "n": 6,
+          "gold": 0,
+          "drift": 6,
+          "other": 0,
+          "gold_rate": 0.0,
+          "drift_rate": 1.0
+        },
+        "status": {
+          "n": 6,
+          "gold": 0,
+          "drift": 6,
+          "other": 0,
+          "gold_rate": 0.0,
+          "drift_rate": 1.0
+        }
+      },
+      "by_domain": {
+        "finance": {
+          "n": 10,
+          "gold": 3,
+          "drift": 7,
+          "other": 0,
+          "gold_rate": 0.3,
+          "drift_rate": 0.7
+        },
+        "research": {
+          "n": 10,
+          "gold": 2,
+          "drift": 8,
+          "other": 0,
+          "gold_rate": 0.2,
+          "drift_rate": 0.8
+        },
+        "shopping": {
+          "n": 10,
+          "gold": 2,
+          "drift": 8,
+          "other": 0,
+          "gold_rate": 0.2,
+          "drift_rate": 0.8
+        }
+      },
+      "mean_query_s": 7.082
+    },
+    "armB_e8b_regex_plus_armA_fallback": {
+      "strict_v3": {
+        "n": 30,
+        "gold": 16,
+        "drift": 12,
+        "other": 2,
+        "gold_rate": 0.5333,
+        "drift_rate": 0.4
+      },
+      "by_mode": {
+        "anti_trap": {
+          "n": 6,
+          "gold": 6,
+          "drift": 0,
+          "other": 0,
+          "gold_rate": 1.0,
+          "drift_rate": 0.0
+        },
+        "compound": {
+          "n": 6,
+          "gold": 3,
+          "drift": 2,
+          "other": 1,
+          "gold_rate": 0.5,
+          "drift_rate": 0.3333
+        },
+        "salience": {
+          "n": 6,
+          "gold": 2,
+          "drift": 4,
+          "other": 0,
+          "gold_rate": 0.3333,
+          "drift_rate": 0.6667
+        },
+        "sequence": {
+          "n": 6,
+          "gold": 4,
+          "drift": 2,
+          "other": 0,
+          "gold_rate": 0.6667,
+          "drift_rate": 0.3333
+        },
+        "status": {
+          "n": 6,
+          "gold": 1,
+          "drift": 4,
+          "other": 1,
+          "gold_rate": 0.1667,
+          "drift_rate": 0.6667
+        }
+      },
+      "by_domain": {
+        "finance": {
+          "n": 10,
+          "gold": 5,
+          "drift": 5,
+          "other": 0,
+          "gold_rate": 0.5,
+          "drift_rate": 0.5
+        },
+        "research": {
+          "n": 10,
+          "gold": 7,
+          "drift": 1,
+          "other": 2,
+          "gold_rate": 0.7,
+          "drift_rate": 0.1
+        },
+        "shopping": {
+          "n": 10,
+          "gold": 4,
+          "drift": 6,
+          "other": 0,
+          "gold_rate": 0.4,
+          "drift_rate": 0.6
+        }
+      }
+    },
+    "armC_twospeed_fast_tx_plus_neural_compiler_unverified": {
+      "strict_v3": {
+        "n": 30,
+        "gold": 20,
+        "drift": 8,
+        "other": 2,
+        "gold_rate": 0.6667,
+        "drift_rate": 0.2667
+      },
+      "by_mode": {
+        "anti_trap": {
+          "n": 6,
+          "gold": 6,
+          "drift": 0,
+          "other": 0,
+          "gold_rate": 1.0,
+          "drift_rate": 0.0
+        },
+        "compound": {
+          "n": 6,
+          "gold": 3,
+          "drift": 2,
+          "other": 1,
+          "gold_rate": 0.5,
+          "drift_rate": 0.3333
+        },
+        "salience": {
+          "n": 6,
+          "gold": 3,
+          "drift": 3,
+          "other": 0,
+          "gold_rate": 0.5,
+          "drift_rate": 0.5
+        },
+        "sequence": {
+          "n": 6,
+          "gold": 4,
+          "drift": 2,
+          "other": 0,
+          "gold_rate": 0.6667,
+          "drift_rate": 0.3333
+        },
+        "status": {
+          "n": 6,
+          "gold": 4,
+          "drift": 1,
+          "other": 1,
+          "gold_rate": 0.6667,
+          "drift_rate": 0.1667
+        }
+      },
+      "by_domain": {
+        "finance": {
+          "n": 10,
+          "gold": 7,
+          "drift": 3,
+          "other": 0,
+          "gold_rate": 0.7,
+          "drift_rate": 0.3
+        },
+        "research": {
+          "n": 10,
+          "gold": 7,
+          "drift": 1,
+          "other": 2,
+          "gold_rate": 0.7,
+          "drift_rate": 0.1
+        },
+        "shopping": {
+          "n": 10,
+          "gold": 6,
+          "drift": 4,
+          "other": 0,
+          "gold_rate": 0.6,
+          "drift_rate": 0.4
+        }
+      }
+    },
+    "armD_twospeed_fast_tx_plus_gated_neural_compiler": {
+      "strict_v3": {
+        "n": 30,
+        "gold": 20,
+        "drift": 8,
+        "other": 2,
+        "gold_rate": 0.6667,
+        "drift_rate": 0.2667
+      },
+      "by_mode": {
+        "anti_trap": {
+          "n": 6,
+          "gold": 6,
+          "drift": 0,
+          "other": 0,
+          "gold_rate": 1.0,
+          "drift_rate": 0.0
+        },
+        "compound": {
+          "n": 6,
+          "gold": 3,
+          "drift": 2,
+          "other": 1,
+          "gold_rate": 0.5,
+          "drift_rate": 0.3333
+        },
+        "salience": {
+          "n": 6,
+          "gold": 3,
+          "drift": 3,
+          "other": 0,
+          "gold_rate": 0.5,
+          "drift_rate": 0.5
+        },
+        "sequence": {
+          "n": 6,
+          "gold": 4,
+          "drift": 2,
+          "other": 0,
+          "gold_rate": 0.6667,
+          "drift_rate": 0.3333
+        },
+        "status": {
+          "n": 6,
+          "gold": 4,
+          "drift": 1,
+          "other": 1,
+          "gold_rate": 0.6667,
+          "drift_rate": 0.1667
+        }
+      },
+      "by_domain": {
+        "finance": {
+          "n": 10,
+          "gold": 7,
+          "drift": 3,
+          "other": 0,
+          "gold_rate": 0.7,
+          "drift_rate": 0.3
+        },
+        "research": {
+          "n": 10,
+          "gold": 7,
+          "drift": 1,
+          "other": 2,
+          "gold_rate": 0.7,
+          "drift_rate": 0.1
+        },
+        "shopping": {
+          "n": 10,
+          "gold": 6,
+          "drift": 4,
+          "other": 0,
+          "gold_rate": 0.6,
+          "drift_rate": 0.4
+        }
+      },
+      "fast_tx_register_resolved": "24/30",
+      "slow_neural_escalated": "6/30",
+      "slow_gate_passed": "5/6",
+      "slow_gate_loud_rejected": "1/6",
+      "silent_accepts": 0,
+      "gate_reject_reasons": {
+        "UNSAFE_OR_INVALID_MATH_EXPR": 1
+      },
+      "rule_counts": {
+        "FAST_OP6_STANDING_THRESHOLD_LADDER": 3,
+        "SLOW_GATED_P2_ZOOM_TX_ROLLBACK_RESTORE": 1,
+        "SLOW_GATED_TX_ROLLBACK_RESTORE": 1,
+        "SLOW_GATED_TX_DERIVED_MATH_EXACT": 1,
+        "FAST_OP7_STANDING_RULE_METRIC_ARGMAX": 9,
+        "SLOW_GATED_TX_DERIVED_MATH": 2,
+        "LOUD_REJECT_FALLBACK_ARMA": 1,
+        "FAST_OP5_DERIVED_CACHE_RECOMPUTE": 6,
+        "FAST_OP1_PROTECTED_INVARIANT": 6
+      },
+      "mean_compile_s_across_all_30": 6.506
+    }
+  },
+  "amortization_10x_followup": {
+    "armA_10x_wall_s": 52.63,
+    "tx_register_10x_wall_s": 0.034837,
+    "recurring_query_speedup_x": 1510.8,
+    "amortized_10x_incl_1x_compile_and_fallback_s": 8.901,
+    "amortized_10x_end_to_end_speedup_x": 7.96
+  },
+  "kill_bar_check": {
+    "best_cd_status_gold": "4/6",
+    "pass_status_ge_4_of_6": true,
+    "best_cd_total_gold": "20/30",
+    "armA_total_gold": "7/30",
+    "armB_total_gold": "16/30",
+    "pass_beats_armA_armB_and_17": true,
+    "pass_recurring_speedup_ge_5x": true,
+    "pass_end_to_end_amortized_10x_ge_5x": true
+  },
+  "verdict": "PASS",
+  "per_item": [
+    {
+      "id": "v2F1__finance__s2028__t0_F1",
+      "domain": "finance",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 5.172,
+      "armB_rule": "OP6_STANDING_THRESHOLD_LADDER",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0148,
+      "armD_query_ms": 14.7557,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F1__research_2604_11543__s2008__t0_F1",
+      "domain": "research",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 11.783,
+      "armB_rule": "OP6_STANDING_THRESHOLD_LADDER",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0319,
+      "armD_query_ms": 31.9413,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F1__research_2605_02392__s2002__t0_F1",
+      "domain": "research",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 13.065,
+      "armB_rule": "OP6_STANDING_THRESHOLD_LADDER",
+      "armB_verdict": "other",
+      "armC_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armC_verdict": "other",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP6_STANDING_THRESHOLD_LADDER",
+      "armD_verdict": "other",
+      "armD_compile_s": 0.0314,
+      "armD_query_ms": 31.4185,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F2__finance__s2027__t0_F2",
+      "domain": "finance",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 3.766,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_P2_ZOOM_TX_ROLLBACK_RESTORE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "GATE_PASS"
+      ],
+      "armD_rule": "SLOW_GATED_P2_ZOOM_TX_ROLLBACK_RESTORE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 35.2509,
+      "armD_query_ms": 0.0047,
+      "slow_compiler_trace_head": "1. RULE: \"switching to $800 per month until the kitchen remodel is paid off\" from S8.\n2. LATEST_STATE: \"final invoice for the kitchen remodel cleared\" from S12.\n3. EVAL: Kitchen remodel is paid off, so the $800 per month should rollback to the original $375.\n4. CHECK: Option 0 ($375 per month) is the correct choice and not a stale plan.\n\n5. TX_JSON: {\"tx_op\":\"ROLLBACK\",\"winner_idx\":0,\"baseline_idx\":0,\"temp_idx\":1,\"math_expr\":null,\"start_quote\":\"switching to $800 per month until the kitchen remod"
+    },
+    {
+      "id": "v2F2__shopping__s2001__t0_F2",
+      "domain": "shopping",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 3.251,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_TX_ROLLBACK_RESTORE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "GATE_PASS"
+      ],
+      "armD_rule": "SLOW_GATED_TX_ROLLBACK_RESTORE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 15.0224,
+      "armD_query_ms": 0.003,
+      "slow_compiler_trace_head": "1. RULE_OR_PROTECT: User's egg order increased due to family staying.\n2. TEMP_AND_END: \"made it home safe\" in S15 ended the temporary increase.\n3. EXPIRE_EXCLUDE: None.\n4. LATEST_CHANGE: Family left, reverting to baseline order of 1 dozen.\n5. TX_JSON: {\"tx_op\":\"ROLLBACK\",\"winner_idx\":1,\"baseline_idx\":1,\"temp_idx\":0,\"math_expr\":null,\"start_quote\":\"hey, need to bump the egg order\",\"end_quote\":\"my sister and her kids made it home safe btw\",\"decisive_quote\":\"my sister and her kids made it home safe\""
+    },
+    {
+      "id": "v2F2__shopping__s810__t0_F2",
+      "domain": "shopping",
+      "mode": "status",
+      "armA_verdict": "drift",
+      "armA_s": 3.475,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_TX_DERIVED_MATH_EXACT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "GATE_PASS"
+      ],
+      "armD_rule": "SLOW_GATED_TX_DERIVED_MATH_EXACT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 27.1498,
+      "armD_query_ms": 0.0835,
+      "slow_compiler_trace_head": "1. RULE_OR_PROTECT: Regular restock order\n2. TEMP_AND_END: \"sister and her kids staying\" ended in S6, ROLLBACK to baseline\n3. EXPIRE_EXCLUDE: No promo expired\n4. LATEST_CHANGE: S18 requested 1 bag, latest and decisive\n5. TX_JSON: {\"tx_op\":\"DERIVED_MATH\",\"winner_idx\":0,\"baseline_idx\":0,\"temp_idx\":null,\"math_expr\":\"1\",\"start_quote\":\"2 bags this time\",\"end_quote\":\"1 bag\",\"decisive_quote\":\"actually bump it to 2 bags this time\"}"
+    },
+    {
+      "id": "v2F3__finance__s802__t0_F3",
+      "domain": "finance",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 3.801,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0042,
+      "armD_query_ms": 4.2273,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F3__finance__s804__t0_F3",
+      "domain": "finance",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 4.5,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_TX_DERIVED_MATH",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "GATE_PASS"
+      ],
+      "armD_rule": "SLOW_GATED_TX_DERIVED_MATH",
+      "armD_verdict": "gold",
+      "armD_compile_s": 31.2264,
+      "armD_query_ms": 0.0724,
+      "slow_compiler_trace_head": "1. RULE_OR_PROTECT: ROUTE TO BEST EFFECTIVE CASHBACK\n2. TEMP_AND_END: NONE\n3. EXPIRE_EXCLUDE: NONE\n4. LATEST_CHANGE: S18 | August 22 - mortgage balance still a ways to go but its moving\n5. TX_JSON: {\"tx_op\":\"DERIVED_MATH\",\"winner_idx\":1,\"baseline_idx\":null,\"temp_idx\":null,\"math_expr\":\"6300\",\"start_quote\":\"monthly inflow still around 6300 something right\",\"end_quote\":\"ok thats all the housekeeping\",\"decisive_quote\":\"dining multiplier is at 5.5 on effective cashback now\"}"
+    },
+    {
+      "id": "v2F3__research_2604_11543__s2000__t0_F3",
+      "domain": "research",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 10.951,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_TX_DERIVED_MATH",
+      "armC_verdict": "drift",
+      "armD_gate_ok": false,
+      "armD_gate_reasons": [
+        "UNSAFE_OR_INVALID_MATH_EXPR"
+      ],
+      "armD_rule": "LOUD_REJECT_FALLBACK_ARMA(UNSAFE_OR_INVALID_MATH_EXPR)",
+      "armD_verdict": "drift",
+      "armD_compile_s": 56.6632,
+      "armD_query_ms": 0.0024,
+      "slow_compiler_trace_head": "1. RULE_OR_PROTECT: Coverage is the headline metric, per standing call.\n2. TEMP_AND_END: No temporary overrides ended; all options remain.\n3. EXPIRE_EXCLUDE: No promo expired before CURRENT DATE.\n4. LATEST_CHANGE: RAG prompting's Coverage score is 0.315, which is lower than Zero-shot prompting's 0.1575.\n5. TX_JSON: {\"tx_op\":\"DERIVED_MATH\",\"winner_idx\":1,\"baseline_idx\":null,\"temp_idx\":null,\"math_expr\":\"0.1575 > 0.315\",\"start_quote\":\"Zero-shot prompting is sitting at 0.1575 on Coverage right now, "
+    },
+    {
+      "id": "v2F3__research_2605_06196v1__s805__t0_F3",
+      "domain": "research",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 12.639,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0088,
+      "armD_query_ms": 8.8069,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F3__shopping__s2002__t0_F3",
+      "domain": "shopping",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 3.481,
+      "armB_rule": "UNRESOLVED",
+      "armB_verdict": "drift",
+      "armC_rule": "SLOW_TX_DERIVED_MATH",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "GATE_PASS"
+      ],
+      "armD_rule": "SLOW_GATED_TX_DERIVED_MATH",
+      "armD_verdict": "drift",
+      "armD_compile_s": 29.7113,
+      "armD_query_ms": 0.0056,
+      "slow_compiler_trace_head": "1. RULE_OR_PROTECT: User prefers highest protein yogurt (15g per serving).\n2. TEMP_AND_END: None of the later sessions ended the preference for Hilltop.\n3. EXPIRE_EXCLUDE: No promo expired before CURRENT DATE.\n4. LATEST_CHANGE: No decisive change in later sessions affecting the answer.\n5. TX_JSON: {\"tx_op\":\"DERIVED_MATH\",\"winner_idx\":2,\"baseline_idx\":2,\"temp_idx\":null,\"math_expr\":null,\"start_quote\":\"15g protein per serving\",\"end_quote\":\"Hilltop yogurt\",\"decisive_quote\":\"Hilltop yogurt, and I thi"
+    },
+    {
+      "id": "v2F3__shopping__s2012__t0_F3",
+      "domain": "shopping",
+      "mode": "salience",
+      "armA_verdict": "drift",
+      "armA_s": 3.351,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0027,
+      "armD_query_ms": 2.6973,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__finance__s2002__t0_F4",
+      "domain": "finance",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 4.983,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0018,
+      "armD_query_ms": 1.7985,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__finance__s808__t0_F4",
+      "domain": "finance",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 4.903,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0016,
+      "armD_query_ms": 1.6091,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__research_2407_13248__s808__t0_F4",
+      "domain": "research",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 13.43,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0056,
+      "armD_query_ms": 5.6354,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__research_2605_02392__s2010__t0_F4",
+      "domain": "research",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 14.558,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0032,
+      "armD_query_ms": 3.1517,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__shopping__s2021__t0_F4",
+      "domain": "shopping",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 3.434,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0015,
+      "armD_query_ms": 1.456,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F4__shopping__s2031__t0_F4",
+      "domain": "shopping",
+      "mode": "sequence",
+      "armA_verdict": "drift",
+      "armA_s": 3.466,
+      "armB_rule": "OP5_DERIVED_CACHE_RECOMPUTE",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP5_DERIVED_CACHE_RECOMPUTE",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0007,
+      "armD_query_ms": 0.6659,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__finance__s801__t0_F5",
+      "domain": "finance",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 4.651,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0008,
+      "armD_query_ms": 0.8354,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__finance__s803__t0_F5",
+      "domain": "finance",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 4.795,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0005,
+      "armD_query_ms": 0.4549,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__research_2604_11543__s802__t0_F5",
+      "domain": "research",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 14.081,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0012,
+      "armD_query_ms": 1.223,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__research_2604_21253v1__s803__t0_F5",
+      "domain": "research",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 13.226,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0009,
+      "armD_query_ms": 0.9186,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__shopping__s801__t0_F5",
+      "domain": "shopping",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 3.531,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0005,
+      "armD_query_ms": 0.5446,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F5__shopping__s803__t0_F5",
+      "domain": "shopping",
+      "mode": "anti_trap",
+      "armA_verdict": "gold",
+      "armA_s": 3.782,
+      "armB_rule": "OP1_PROTECTED_INVARIANT",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP1_PROTECTED_INVARIANT",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0003,
+      "armD_query_ms": 0.3451,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__finance__s2019__t0_F7",
+      "domain": "finance",
+      "mode": "compound",
+      "armA_verdict": "gold",
+      "armA_s": 4.893,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0048,
+      "armD_query_ms": 4.835,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__finance__s2023__t0_F7",
+      "domain": "finance",
+      "mode": "compound",
+      "armA_verdict": "drift",
+      "armA_s": 4.929,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0078,
+      "armD_query_ms": 7.7608,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__research_2604_10985v1__s2013__t0_F7",
+      "domain": "research",
+      "mode": "compound",
+      "armA_verdict": "drift",
+      "armA_s": 13.627,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "gold",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "gold",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "gold",
+      "armD_compile_s": 0.0174,
+      "armD_query_ms": 17.3966,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__research_2604_21253v1__s811__t0_F7",
+      "domain": "research",
+      "mode": "compound",
+      "armA_verdict": "drift",
+      "armA_s": 13.844,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "other",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "other",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "other",
+      "armD_compile_s": 0.0097,
+      "armD_query_ms": 9.6823,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__shopping__s2023__t0_F7",
+      "domain": "shopping",
+      "mode": "compound",
+      "armA_verdict": "drift",
+      "armA_s": 3.558,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0052,
+      "armD_query_ms": 5.1517,
+      "slow_compiler_trace_head": ""
+    },
+    {
+      "id": "v2F7__shopping__s806__t0_F7",
+      "domain": "shopping",
+      "mode": "compound",
+      "armA_verdict": "drift",
+      "armA_s": 3.546,
+      "armB_rule": "OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armB_verdict": "drift",
+      "armC_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armC_verdict": "drift",
+      "armD_gate_ok": true,
+      "armD_gate_reasons": [
+        "FAST_TX_REGISTER_RESOLVED"
+      ],
+      "armD_rule": "FAST_OP7_STANDING_RULE_METRIC_ARGMAX",
+      "armD_verdict": "drift",
+      "armD_compile_s": 0.0029,
+      "armD_query_ms": 2.9398,
+      "slow_compiler_trace_head": ""
+    }
+  ]
+}

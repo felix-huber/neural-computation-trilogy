@@ -1,0 +1,121 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== STEP 1: SHA256SUMS integrity check ===
+LICENSE: OK
+README.md: OK
+data/age.json: OK
+data/ages.py: OK
+data/boundary.tar.gz: OK
+data/check_tables.py: OK
+data/control17.pt: OK
+data/control29.pt: OK
+data/control43.pt: OK
+data/controls.json: OK
+data/endpoint.py: OK
+data/four.py: OK
+data/holdout.json: OK
+data/midrun.json: OK
+data/native_zero_decay_seed17.pt: OK
+data/native_zero_decay_seed29.pt: OK
+data/native_zero_decay_seed43.pt: OK
+data/native_zero_decay_seed61.pt: OK
+data/native_zero_decay_seed79.pt: OK
+data/offsets.json: OK
+data/packing.json: OK
+data/packing.py: OK
+data/query_boundary.jsonl: OK
+data/query_boundary.py: OK
+data/reflect.py: OK
+data/routing.py: OK
+data/run_branching_copy_marathon.py: OK
+data/run_colab_round2_orthonormal_5arm.py: OK
+data/traces.json: OK
+data/triples.py: OK
+data/triton_spindeltaswap.py: OK
+lean/EditMonoid.lean: OK
+lean/Paper2CapacityAndOnlineCert.lean: OK
+lean/int4_223b_binary_cert.lean: OK
+metadata.txt: OK
+move-the-frame-arxiv.tar.gz: OK
+move-the-frame.pdf: OK
+receipts/final_int4_223b_binary_cert.json: OK
+receipts/int4_223b_ckpts/int4_223b_s17.bin: OK
+receipts/int4_223b_ckpts/int4_223b_s29.bin: OK
+receipts/int4_223b_ckpts/int4_223b_s43.bin: OK
+receipts/int4_223b_ckpts/int4_223b_s61.bin: OK
+receipts/int4_223b_ckpts/int4_223b_s89.bin: OK
+receipts/paper2_a13_unprotected_birth_age_and_a18_chains.json: OK
+receipts/paper2_a18_closing_edge_and_a13_id_namespace.json: OK
+receipts/paper2_capacity_and_online_memory.json: OK
+receipts/paper2_scopes_alias_randomized_and_traces.json: OK
+receipts/paper2_sibling_call_twins_and_depth_bound.json: OK
+receipts/paper2_unified_4096_1m_hidden_intervention.json: OK
+replay_core_tables.py: OK
+reproduce.sh: OK
+source/move-the-frame.tex: OK
+source/terms.tex: OK
+strict.log: OK
+verify_paper2.py: OK
+=== STEP 2: Pure-kernel Lean 4.37.1 rebuild, receipts & hygiene audit ===
+PAPER2_VERIFY_ALL_OK receipts=7/7 lean_files=3/3 lean_thms=137 lean_certs=33 lean_faults_rej=3/3 authored_hygiene=9/9
+=== STEP 3: Receipt planted-fault fail-closed check ===
+=== STEP 4: Live core algorithmic table & scope replay ===
+{
+  "schema_version": "paper2_replay_core_tables_v1",
+  "elapsed_s": 0.0096,
+  "array_equivalence_live_bench": [
+    {
+      "n_slots": 16,
+      "horizon": 1024,
+      "exact_bit_parity": true,
+      "parallel_tree_depth_rounds": 10,
+      "array_ms": 0.0301,
+      "monoid_serial_ms": 0.6267,
+      "monoid_parallel_tree_ms": 1.7907,
+      "monoid_over_array_serial_time_ratio": 20.83,
+      "array_state_bytes_int64": 128,
+      "monoid_elem_bytes_tag_val": 256
+    },
+    {
+      "n_slots": 64,
+      "horizon": 1024,
+      "exact_bit_parity": true,
+      "parallel_tree_depth_rounds": 10,
+      "array_ms": 0.0519,
+      "monoid_serial_ms": 2.1448,
+      "monoid_parallel_tree_ms": 3.5942,
+      "monoid_over_array_serial_time_ratio": 41.35,
+      "array_state_bytes_int64": 512,
+      "monoid_elem_bytes_tag_val": 1024
+    }
+  ],
+  "int4_223b_binary_cert": {
+    "binary_exact_bytes": 223,
+    "seeds_verified": "5/5",
+    "long_stream_len": 1000000,
+    "zero_float_c11": true,
+    "lean_theorems_audited": 8,
+    "faults_rejected_total": 29
+  },
+  "archived_6_receipts_scope": {
+    "addressable_keyspace_log2_d512": 115,
+    "simultaneous_live_registers_verified": 4096,
+    "unified_1m_reads_exact": "24576/24576",
+    "unprotected_1m_reads_exact": "36864/36864",
+    "alias_chains_exact": "216/216",
+    "closing_edge_twins_exact": "72/72",
+    "scoped_alias_twins_exact": "36/36",
+    "cpython_sibling_programs_verified": 144,
+    "s43_raw_nop_counterexample_disclosed": "876_vs_321_fixed_by_skip_nop",
+    "honest_neural_over_indexed_time_ratio_range": [
+      191.62,
+      194.49
+    ],
+    "honest_neural_over_indexed_bytes_ratio": 9.0
+  }
+}
+REPLAY_CORE_TABLES_OK eq_parity=2/2(N=16,64@T=1024) int4=223B(5/5,faults=29) unified=24576/24576 unprot=36864/36864 s43_nop_disclosed=True elapsed_s=0.0096
+PAPER2_REPRODUCE_SH_OK strict=1
+17 467/467 467/467 [3, 3]
+29 425/453 453/453 [-3, -3]
+43 445/469 469/469 [-5, -5]
+Event counts, filtering, packed bytes and paired controls verified.

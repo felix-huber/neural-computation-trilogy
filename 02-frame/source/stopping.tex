@@ -1,0 +1,35 @@
+
+\section{When can an unknown input stay unknown?}\label{sec:stop}
+If a copy sends the same unknown value to cells $i$ and $j$, the difference $y_i-y_j$ is already determined. Tracking only whether a query touches an uncertain source misses this cancellation. It matters how much each source contributes after the frame moves.
+
+\begin{prop}[A certificate for a partial state]
+Let $U$ be a nonempty set of possible input vectors, $u_0\in U$, and $D$ a matrix whose columns span the differences $u-u_0$ for $u\in U$. A fixed edit program has affine semantics $y=Tu+b$. For a query $a^\top y$, one constant answers every input in $U$ exactly if and only if
+\[
+                        D^\top T^\top a=0 .
+\]
+When it exists, the answer is $a^\top(Tu_0+b)$.
+\end{prop}
+\begin{proof}
+Subtract the answer at $u_0$. The difference is $(T^\top a)^\top(u-u_0)$. It vanishes on all inputs exactly when the linear functional vanishes on their difference span. Pulling back a read therefore sums the signed weights of all copies of a source.
+\end{proof}
+
+\lead{A test with edits.} Ten programs on a $3\times3$ board combined rotations, copies from one snapshot, overwrites and masks. Five input supports made two offsets independent, equal, opposite, proportional or related only at the endpoints. Each condition used all 36 source pairs and 153 reads or two-cell contrasts. A separate interpreter physically moved the cells in each possible world. It checked the predicted answer and the decision to stop both before and after a common edit.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Reason the initial answer was fixed & Cases\\
+\midrule
+No uncertain source reached the read &187,800\\
+Weights of copies of one source canceled &760\\
+Uncertainty across different sources canceled &660\\
+\midrule
+Total fixed out of 275,400 &189,220\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Checking endpoints alone gave 440 false certificates. Recomputing the pullback after a rotation, a copy and a write certified 197,938 answers. Across both versions, enumeration found no missed or false certificates and no errors in 2,313,360 concrete answers.
+
+\lead{A certificate expires with its assumptions.} Among initially fixed answers, 51,290 became variable. A further 129,861 stayed fixed but changed value. Retain the query, input support and program version when caching the result. The guarantee covers the stated affine programs. A data-dependent branch needs its own justification. 
+
+\lead{A wrong answer in an invertible frame.} Two failed reflection formulas each emitted 16 codes on 1,024 inputs. The first gave 77 correct positions. Even a decoder choosing the most frequent true position for each code reaches only 86. The assisted formula got every position wrong, yet each code $y$ uniquely determined the true position $15-y$. Thus a change of output frame recovered all 1,024. This retrospective diagnostic uses the reference labels. 
+

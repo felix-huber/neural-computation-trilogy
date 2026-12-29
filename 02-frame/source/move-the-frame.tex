@@ -1,0 +1,235 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Felix Huber},pdftitle={Move the Frame: Householder Reflection Limits, Savepoint Transport and Exact Revision State}]{hyperref}
+\setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1}\enspace}
+\newcommand{\capline}[2]{\par{\small\textbf{\color{sea}#1}\enspace #2\par}}
+\newcommand{\src}{\operatorname{src}}
+\newcommand{\lit}{\operatorname{lit}}
+\newtheorem{prop}{Proposition}
+\pagestyle{myheadings}\markright{\small\color{ink}Move the Frame\hfill Felix Huber\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\huge\bfseries Move the Frame\par}
+\vspace{4pt}
+{\large Householder Reflection Limits, Savepoint Transport and Exact Revision State\par}
+\vspace{5pt}
+Felix Huber\par\vspace{2pt}
+{\footnotesize\color{sea}\sffamily RELIABLE NEURAL COMPUTATION\quad / \quad II\enspace INVARIANCE\par}
+{\footnotesize\color{ink}\copyright\ 2026 Felix Huber\enspace$\cdot$\enspace Manuscript: MITNC-1.1\enspace$\cdot$\enspace Code \& Lean (MIT): \href{https://github.com/felix-huber/neural-computation-trilogy}{\texttt{github.com/felix-huber/neural-computation-trilogy}}}
+\end{center}
+\begin{abstract}
+Householder reflections used in positional encoding and recurrent state tracking (PaTH, DeltaProduct) obey a sharp geometric ceiling: implementing all transpositions of $N$ keys in $\mathbb{R}^d$ via single reflections fixing other keys forces $N\le d+1$. For each even $m\ge 2$ there are four nearly orthogonal keys in $\mathbb{R}^4$ for which repeating two disjoint swaps $m$ times ($[(1\,2),(3\,4)]^m$) is symbolically the identity, yet the corresponding reflections flip every read to a wrong valid key (\textbf{0/4} at every tested $m\in\{2,16,128,1{,}024,8{,}192\}$; a drop-in \emph{Disjoint-Swap Reflection Stress Test}). Moving only the endpoints recovers \textbf{4/4} and \textbf{500/500} values on a Gaussian-key stream (versus \textbf{54/500} for reflections, with keys and routing rule supplied). For stack rollback across moving frames, restoring cells in place fails \textbf{6,336/9,216} cases versus \textbf{0/9,216} with name transport, and 72 of 96 read-identical frame pairs disagree on a write permission. Finally, for $n$ writes to $q$ cells under a fixed frame schedule, we prove the exact minimal state for up to $k$ point revisions has leading cost $(q-1)k\log_2 n$ bits (\textbf{573} bits for $k=4$ at $n=2^{20}$, $q=7$, $d=10$), and derive editable-planner state bounds (16-byte exact transport table over 4,096 pairs).
+\end{abstract}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.09\linewidth}p{.39\linewidth}p{.21\linewidth}p{.21\linewidth}@{}}
+\toprule
+Section & Main result & Target subfield & Offline check (MIT)\tabularnewline
+\midrule
+\raggedright \S\S1--3 & \raggedright Reflection ceiling ($N\le d+1$), Disjoint-Swap Stress Test (0/4 vs.\ 4/4), endpoint routing & \raggedright Householder / PaTH / SSMs & \raggedright \texttt{data/triples.py}, \texttt{routing.py}\tabularnewline
+\raggedright \S\S4--6 & \raggedright Savepoint transport (6,336/9,216 fail in-place), 72/96 rights split, copy monoid & \raggedright Transactional / stack memory & \raggedright \texttt{restore\_frame.py}, \texttt{lean/}\tabularnewline
+\raggedright \S\S7--11 & \raggedright Point-revision state ($573$\,b at $2^{20}$ writes), shift probes \& 16\,B planner & \raggedright Retroactive logs \& probing & \raggedright \texttt{studies/LastWrite}, \texttt{verify\_paper2.py}\tabularnewline
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\section{Which write answers a read?}
+Write red to $a$, swap $a$ and $b$, then write blue to $a$. Reading $b$ returns red. The two writes name the same register but reach different physical cells.
+\begin{center}
+\includegraphics[width=\linewidth]{address-transport.pdf}
+\end{center}
+\capline{Figure 1.}{Follow a row to track a physical cell. The swap changes the names. The red value stays in cell 1 and becomes readable at $b$.}
+
+Let $P_t$ map physical cells to logical names, initially by the identity. An edit that moves each name $a$ to $g_t(a)$ sets $P_t=g_t\circ P_{t-1}$. A write leaves $P_t$ unchanged. Let $M_t$ and $C_t$ denote the logical and physical arrays.
+\begin{prop}[Last write in the moving frame]
+A write to $a_t$ at step $t$ updates just $C_t(P_t^{-1}(a_t))$. A query for $b$ at time $T$ returns the value of the latest write at $t\le T$ satisfying $P_t^{-1}(a_t)=P_T^{-1}(b)$. If none exists it returns the initial value at $P_T^{-1}(b)$.
+\end{prop}
+\begin{proof}
+Initially $M_0=C_0$. Under a permutation, $M_t(b)=M_{t-1}(g_t^{-1}(b))=C_{t-1}(P_t^{-1}(b))$. A write changes the two corresponding entries, preserving $M_t=C_t\circ P_t^{-1}$. Each physical cell therefore contains precisely its latest write or its initial value.
+\end{proof}
+
+\section{When disjoint swaps interfere}
+Householder products appear in positional encoding \cite{path} and recurrent state tracking \cite{delta}. Consider a specific use of a reflection. To exchange unit keys $k_a,k_b$, reflect across the hyperplane normal to $k_a-k_b$. A correct swap must also fix every other key. We ask when this stronger condition holds.
+\begin{prop}[Single-reflection ceiling]
+If every transposition of $N$ distinct keys in $\mathbb R^d$ can be implemented by a Euclidean reflection fixing the remaining keys, then $N\le d+1$.
+\end{prop}
+\begin{proof}
+Each transposition preserves distances. As these generate every permutation, all pairwise distances between distinct keys equal some $r>0$. Subtract the last key from the others. Their Gram matrix is $(r^2/2)(I+\mathbf1\mathbf1^\top)$, which has rank $N-1$. This cannot exceed $d$.
+\end{proof}
+A regular simplex attains the bound. Even below it, nearly orthogonal keys give no uniform guarantee over sequence length.
+\begin{prop}[Two commuting swaps]
+For every even integer $m\ge 2$ there are four unit keys in $\mathbb R^4$ whose maximum absolute cross score is $\frac12\sin(\pi/(2m))$. Repeating the pair of disjoint swaps $m$ times gives the identity permutation. Implementing each swap by the reflection in its difference vector exchanges both pairs at the end.
+\end{prop}
+\begin{proof}
+Take orthonormal vectors $u,v,w,z$ and put $\theta=\pi/(2m)$, $c=\sin\theta\,u+\cos\theta\,v$. Set
+\[
+  k_{1,2}=(w\pm u)/\sqrt2,\qquad
+  k_{3,4}=(z\pm c)/\sqrt2.
+\]
+Within either pair the dot product is zero. Across pairs it is $\pm \frac12\sin\theta$. Reflecting in the hyperplane normal to a unit vector $a$ means applying $H_a=I-2aa^\top$. Each of $H_u,H_c$ exchanges its own pair. Both fix $w,z$. On the plane spanned by $u,v$, the product $H_c H_u$ rotates through $\pi-2\theta$, up to orientation. Its $m$th power therefore rotates through $(m-1)\pi$, a half-turn modulo $2\pi$. It negates both $u$ and $c$. Reversing the order of the reflections gives the same final half-turn. By contrast each symbolic swap occurs an even number of times.
+\end{proof}
+\lead{Disjoint-Swap Reflection Stress Test (why the error persists).} Write four distinct values and execute $[(1\,2),(3\,4)]^m$. Every reflected query lands exactly on a valid key, so improving nearest-key decoding cannot recover the intended address. For maximum absolute cross score $\mu$, all four reads are wrong at $2m=\pi/\arcsin(2\mu)$ swaps. This endpoint need not be the first error.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Pairs of swaps $m$ & Maximum absolute cross score & Reflection & Endpoint\\
+\midrule
+2 & 0.353553 & 0/4 & 4/4\\
+16 & 0.049009 & 0/4 & 4/4\\
+128 & 0.006136 & 0/4 & 4/4\\
+1,024 & 0.000767 & 0/4 & 4/4\\
+8,192 & 0.0000959 & 0/4 & 4/4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 1.}{Correct reads out of four. A float32 replay embeds the keys in 512 dimensions and uses the frozen controls of seeds 17, 29 and 43. All three give the counts shown. Section~3 defines the endpoint rule. The proof uses real arithmetic.}
+
+\section{Move only the endpoints}
+For the raw dot product $s$ define $h(s)=\min(1,\max(0,(s-0.55)/0.15))$ and $h_a(q)=h(\langle q,k_a\rangle)$. Suppose self scores are at least $0.70$ and cross scores at most $0.55$. Then
+\[
+ q\longmapsto q+(h_a(q)-h_b(q))(k_b-k_a)
+\]
+exchanges two distinct endpoint keys and fixes every other codeword. This is a case split on $q=k_a$, $q=k_b$, or neither. By induction the result stays on the codebook. The argument assumes exact codewords. An arbitrary vector between two keys need not obey it.
+\lead{A separated codebook.} Evaluate each polynomial of degree at most 22 over $\mathrm{GF}(32)$ at the 32 field elements, as in Reed--Solomon coding \cite{rs}. Represent the 32 symbols by the 32 signed coordinate vectors of length $5/32$ in 16 dimensions. Concatenation gives 512 coordinates. Self scores are $32(25/1024)=0.78125$. Distinct polynomials agree at most 22 times and unequal symbols have nonpositive dot product. Thus cross scores are at most $550/1024<0.55$. This gives $32^{23}=2^{115}$ possible addresses. The experiments store at most 4,096 key--value pairs.
+
+\lead{What the controller learns.} We supply the keys and the routing rule. A two-layer head with 16 hidden units maps learned operation embeddings to control strengths. The reader traces a query backward through swaps until it finds a matching write. Let $\gamma$ be the visible swap strength (visibility times half the head's swap output). Set $u=\gamma h_a(q)$ and $v=\gamma h_b(q)$. The reader computes
+\[
+ q'=(1-u)\big((1-v)q+v k_a\big)+u k_b.
+\]
+At $\gamma=1$ the three codeword cases above give exactly the stated swap. At $\gamma=0$ the query stays fixed. Fractional controls fall outside this guarantee.
+
+\lead{Fixed controls, different routing.} We initialize 500 names and complete a 4,096-step stream with writes and swaps. Both readers use the same controls and 512-dimensional normalized Gaussian keys. We also test three related queries on eight inputs per key family.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Keys and query protocol & Names & Reflection & Endpoint\\
+\midrule
+Gaussian, all final values & 500 & 54/500 & 500/500\\
+Gaussian, related triples & 500 & 1/24 & 24/24\\
+Orthogonal, related triples & 500 & 24/24 & 24/24\\
+Gaussian, related triples & 1,024 & 0/24 & 24/24\\
+\bottomrule
+\end{tabular}\end{center}
+\capline{Table 2.}{Exact payload matches on shared inputs. Seeds 17, 29 and 43 give identical relevant controls. These streams omit no-ops, which seed 43 misclassifies as calls.}
+
+\section{Which reads depend on the distant past?}
+A reader that ignores the prefix gets 24,564 of 24,576 reads right (99.95\%). All its errors occur on the very reads that distinguish the two histories.
+
+\lead{A million identical steps.} Each seed defines two streams with 4,096 initial writes and a short prefix. One stream swaps two protected values while the other swaps a different pair. Then both execute the same million instructions. Swaps move the protected values, and the generator redirects writes that would overwrite them. We query every final register in both streams.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Seed & Oldest read age & All reads & Changed reads & Suffix only, all\\
+\midrule
+17 & 1,001,889 & 8,192/8,192 & 4/4 & 8,188/8,192\\
+29 & 1,001,978 & 8,192/8,192 & 4/4 & 8,188/8,192\\
+43 & 1,002,321 & 8,192/8,192 & 4/4 & 8,188/8,192\\
+\bottomrule
+\end{tabular}\end{center}
+\capline{Table 3.}{Only 12 of 24,576 reads are at least a million steps old. Median ages per stream range from 13,931.5 to 14,394.5 steps. The suffix control scores 99.95\% overall and misses all 12 changed reads.}
+
+\lead{What any suffix-only reader must miss.} At each of two addresses per pair the two correct answers differ. A deterministic function of the common suffix and address produces the same answer twice. It must miss at least six of twelve reads across the three pairs. Missing all twelve is specific to the measured control. The archived counts do not specify its fallback for an absent write.
+
+\lead{Allowing overwrites.} With a separate $[32,17]$ code over $\mathrm{GF}(32)$, five of eight seeds learned operation identifiers. The middle write survived in 43/50 paired streams from these seeds. Both reads were correct on all 43 surviving pairs, aged at least 1,005,000 steps.
+
+\lead{When does the write take effect?} We test separate token-level models trained with answer-only loss. We restart 48 paired programs (96 variants) ending in assignments at each cutoff. The six query tokens supply no answer.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cutoff & Seed 17 & Seed 29 & Seed 43\\
+\midrule
+Final newline &96/96&0/96&0/96\\
+Two query tokens &96/96&0/96&0/96\\
+Complete query about written slot &96/96&96/96&96/96\\
+Complete query about copied slot &96/96&96/96&92/96\\
+Three-token no-op comment &96/96&0/96&96/96\\
+\bottomrule
+\end{tabular}\end{center}
+\capline{Table 4.}{All registers must be correct. The comment leaves seed 29 at 0/96. A separate 32-program audit reports minimum query no-op margins of 7.40, 7.06 and 0.0307. Its checkpoint files have different digests, so these margins cannot explain this table.}
+
+\section{What a savepoint must retain}
+Save $a$ over a red cell and $b$ over a blue one, then swap their names. Restoring the saved version \cite{persistent} can restore both colors and names. If several versions share the new address map, restoring only the colors makes $a$ blue. What must move instead?
+\begin{prop}[Restoration in a different frame]
+Let $C$ be a saved physical array and $P$ its saved cell-to-name permutation. To roll back while retaining the current frame $Q$, the restored physical array must be
+\[
+             C'(i)=C\bigl(P^{-1}(Q(i))\bigr).
+\]
+Reusing $C$ unchanged is correct precisely when $C$ is constant on every cycle of $P^{-1}\circ Q$.
+\end{prop}
+\begin{proof}
+For every $b$ we need $C'(Q^{-1}(b))=C(P^{-1}(b))$. Set $b=Q(i)$. Equality with $C(i)$ everywhere means precisely that each cell agrees with its successor on the cycle.
+\end{proof}
+
+\lead{Address information.} Fix $C$ and the current state. Allow all saved frames. If $n_v$ cells hold $v$, then $M(C)=N!/\prod_v n_v!$ logical snapshots remain distinguishable by reads. Permuting equal values changes no read. Any two distinct snapshots differ at some name after rollback. With no other history, a fixed-width index needs exactly $\lceil\log_2 M(C)\rceil$ bits. This counts storage alone.
+\begin{center}
+\includegraphics[width=\linewidth]{snapshot-accuracy.pdf}
+\end{center}
+\capline{Figure 2.}{All $16\times 24^2$ choices of four binary cells and two frames. A case passes only if every name has its saved color. In-place restoration fails in 6,336 cases.}
+
+\lead{Nested versions.} Fix the live array, the stack depth $d$ and the saved physical arrays $C_1,\ldots,C_d$ from the top down. Allow saved frames to vary independently. Release discards the top snapshot. Rollback restores it and pops it. An observer can issue up to $k\le d$ such commands and then read any name.
+\begin{prop}
+Two histories agree under every such test exactly when their top $k$ logical snapshots agree. There are $\prod_{j=1}^k M(C_j)$ distinguishable classes.
+\end{prop}
+\begin{proof}
+A read uses the live array or the snapshot at the last rollback, at depth at most $k$. Conversely, for a difference at depth $j\le k$, release $j-1$ times, roll back and read the differing name. Independent frame choices give the product.
+\end{proof}
+With two red and two blue cells per snapshot, there are six arrangements per frame. The counts at $k=0,1,2$ are 1, 6 and 36. Of 630 pairs of two-frame histories, $6\binom{6}{2}=90$ agree on the top frame and first separate on the second pop.
+
+\section{Execution cost and scope}
+A reader can follow a name backward through the instruction history. An online store can discard each edit as soon as it updates the frame or table.
+\lead{Why copies require more.} After copying $a$ into $b$, both outputs depend on the same input. A permutation cannot express that dependence. For a chunk of instructions store, for each output $j$, either a source $\src(k)$ in the incoming array or a literal $\lit(v)$. A copy changes the destination to the current source expression of the copied slot. A later write to the source replaces only that slot's expression.
+
+\lead{Composition.} If chunk $F$ precedes chunk $G$, substitute
+\[
+ (F\star G)(j)=
+ \begin{cases}
+ F(k) & G(j)=\src(k),\\
+ \lit(v)&G(j)=\lit(v).
+ \end{cases}
+\]
+The two cases above give pointwise agreement with executing $F$ then $G$ and associativity of substitution. Induction extends agreement to every finite sequence. Both executors commute with bijective renaming.
+
+\lead{Work and depth.} Dense parallel scan \cite{blelloch} costs $O(\log T)$ stages and $O(NT)$ work. An indexed array costs constant time per instruction.
+
+\lead{Serial cost.} On paired 200,000-step streams with disjoint identifiers, both implementations recovered all 24,576 reads. The continuous-key C implementation used 9,437,184 bytes against the indexed Python array's 1,048,576, excluding temporaries. It took 192.26, 191.62 and 194.49 times as long on seeds 17, 29 and 43.
+
+\lead{Verification.} Given decoded operations, Lean checks substitution, the signed-code rule and a 223-byte four-register implementation.
+
+\lead{Equal reads, different rights.} Of two red and two blue cells, one per color permits a flip. Each of six visible colorings admits four assignments of these rights. Exactly two extra bits identify the writable names. Of $24^2$ ordered pairs, 96 agree on all reads. A flip and read separate 72. Transporting both fields preserves all 576 cases.
+
+\lead{Precedents.} Experiments distinguish machine states \cite{moore}, predictive distributions group histories \cite{causal}, and revocations distinguish permissions \cite{residual}. We ask which fields must move with an address.
+
+
+\input{stopping.tex}
+\input{readout.tex}
+\input{shift.tex}
+\input{equality.tex}
+\input{revision.tex}
+\input{decision.tex}
+\input{interview.tex}
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\baselineskip}{10.6pt}
+\bibitem{persistent} J. R. Driscoll, N. Sarnak, D. D. Sleator and R. E. Tarjan. \href{https://www.cs.cmu.edu/~sleator/papers/making-data-structures-persistent.pdf}{Making Data Structures Persistent}. \emph{J. Comput. Syst. Sci.} 38, 86--124, 1989.
+\bibitem{retro} E. D. Demaine, J. Iacono and S. Langerman. \href{https://erikdemaine.org/papers/Retroactive_TALG/}{Retroactive Data Structures}. \emph{ACM Trans. Algorithms} 3(2), 2007.
+\bibitem{path} S. Yang et al. \href{https://arxiv.org/abs/2505.16381}{PaTH Attention: Position Encoding via Accumulating Householder Transformations}. 2025.
+\bibitem{delta} J. Siems et al. \href{https://arxiv.org/abs/2502.10297}{DeltaProduct: Improving State-Tracking in Linear RNNs via Householder Products}. 2025.
+\bibitem{rs} I. S. Reed and G. Solomon. \href{https://doi.org/10.1137/0108018}{Polynomial Codes over Certain Finite Fields}. \emph{J. Soc. Indust. Appl. Math.} 8, 300--304, 1960.
+\bibitem{blelloch} G. E. Blelloch. \href{https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html}{Prefix Sums and Their Applications}. CMU-CS-90-190, 1990.
+\bibitem{moore} E. F. Moore. \href{https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf}{Gedanken-experiments on Sequential Machines}. Automata Studies, 1956.
+\bibitem{causal} C. R. Shalizi and J. P. Crutchfield. \href{https://bactra.org/research/cmppss.pdf}{Computational Mechanics: Pattern and Prediction, Structure and Simplicity}. J. Stat. Phys., 2001.
+\bibitem{residual} M. Choi et al. \href{https://arxiv.org/html/2609.08062v2}{ResidualAuth}. arXiv:2609.08062v2, 2026.
+\bibitem{alain} G. Alain and Y. Bengio. \href{https://arxiv.org/abs/1610.01644}{Understanding intermediate layers using linear classifier probes}. 2016.
+\bibitem{hewitt} J. Hewitt and P. Liang. \href{https://aclanthology.org/D19-1275/}{Designing and Interpreting Probes with Control Tasks}. EMNLP-IJCNLP, 2019.
+\end{thebibliography}\endgroup
+\input{terms.tex}
+\end{document}

@@ -1,0 +1,40 @@
+
+\subsection{Which distinctions survive a change of symbols?}
+\small
+A writer who cannot rely on symbol names can still compare two observations. For a product $F(u,v)=(a+u)(b+v)$ modulo $2p$, moving an observation makes parity visible through equality alone:
+\[
+         F(0,0)=F(0,p)\quad\Longleftrightarrow\quad
+         2p\mid ap\quad\Longleftrightarrow\quad a\text{ is even}.
+\]
+This test survives every common permutation of the symbols. What other information can such a writer preserve?
+
+\begin{prop}[A limit of invariant writing]
+Modulo 30, record the seven products at
+\[
+ (0,0),\ (0,15),\ (1,0),\ (1,1),\ (0,2),\ (1,2),\ (2,3).
+\]
+Allow any reliable message computed from the pristine record that is invariant under every permutation of the symbol names. After up to two substitutions, no reader can always identify the product with one additional exact point query.
+\end{prop}
+\begin{proof}
+The following four records can all yield the last row. Bold entries are the only required substitutions.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Shifts $(a,b)$ & 0&1&2&3&4&5&6\\
+\midrule
+$(6,7)$   &12&12&\textbf{19}&26&24&3&\textbf{20}\\
+$(6,27)$  &12&12&9&\textbf{16}&24&\textbf{23}&0\\
+$(16,27)$ &12&12&9&26&\textbf{14}&\textbf{13}&0\\
+$(26,27)$ &12&12&9&\textbf{6}&\textbf{4}&3&0\\
+\midrule
+Received &12&12&9&26&24&3&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pristine row has exactly one equal pair, in slots 0 and 1. The correspondence between symbols in any two rows extends to a permutation, so the message is identical for all four. The reader must ask the same question. Both shifts are fixed modulo ten across the rows, so any reply lies in a single residue class modulo ten. That leaves at most three possible replies for four distinct functions.
+\end{proof}
+
+\lead{Change the addresses.} Keep the seven slots but replace $(0,2)$ and $(2,3)$ by $(0,10)$ and $(7,3)$. Now one bit suffices. Take the exclusive or of the comparisons of slot 0 with slots 1 and 4. The accompanying Lean proof suite checks complete recovery, including sums and differences. The reader knows the corresponding codebook. Arbitrary changes of naming between slots are outside this model.
+
+\lead{Scope.} The impossibility holds even with unlimited invariant storage on the original seven observations. It leaves open numeric summaries, context from other records and changes of observation. The supplement's \texttt{BitProof/Witness.lean} checks the common record and the obstruction for arbitrary messages derived from equality patterns.
+

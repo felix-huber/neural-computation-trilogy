@@ -1,0 +1,27 @@
+
+\subsection{Which examples tell us where to look?}
+\small
+Suppose we can choose the observations before training a reader. At modulus ten, write the seven values of $F$ at
+\[
+ (0,0),\ (0,1),\ (1,0),\ (1,1),\ (0,2),\ (1,2),\ (2,3).
+\]
+Here the contract changes. Up to two stored digits may be replaced. The writer also keeps one reliable bit computed before damage, and the reader may make one fresh, truthful query. We hold $(0,0)$ fixed and try replacing one other address by an unused $(u,v)$. The bit records whether $F(0,0)=F(u,v)$. Which tests identify promising replacements?
+
+\lead{The hard cases.} Take the four products obtained by independently adding zero or five to each shift in $(a,b)$, with $0\le a,b<5$. At any address all four replies agree modulo five. Exactly one product is odd. Thus every fresh question splits this quartet three to one. Whenever a damaged record admits all four, the protected bit must split them two to two. Otherwise even the best next question leaves a tie. We call such a comparison balanced.
+
+\lead{Why the quartet survives a change of address.} Require the clean records to have minimum Hamming distance at least three, so one substitution is correctable even without the bit. Let $c_i$ count slots where product $i$ gives the minority reply. The counts sum to seven, and each pair has distance $c_i+c_j$. Among any three counts the sum is at least five, by adding their three pairwise bounds. Thus each $c_i\le2$. The slotwise majority word lies within two errors of \emph{every} member. This makes balance necessary on every quartet, even after moving a slot.
+
+\begin{prop}[Two tests for balance]
+Among the 93 unused addresses, balance on the quartets based at $(0,0)$ and $(1,1)$ selects exactly the addresses balanced on all 25 quartets. No single quartet suffices.
+\end{prop}
+\begin{proof}
+More generally let the modulus be $2p$ with $p$ odd, and add $p$ instead of five. The product difference is $uv+av+bu$ modulo $p$ throughout a quartet. Modulo two the two factors vary independently, so the difference is even in exactly two cases if and only if $u$ or $v$ is odd. Thus the exact condition for balance is
+\[
+       p\mid uv+av+bu \quad\text{and}\quad (u\text{ odd or }v\text{ odd}).
+\]
+The two tests imply $p\mid uv$ and $p\mid u+v$, hence $p\mid u^2$. For squarefree $p$ this gives $p\mid u,v$. At $p=5$ the survivors are $(0,5),(5,0),(5,5)$. Enumerating the 93 addresses for each single quartet leaves at least ten each time.
+\end{proof}
+
+\lead{Selection matters.} Only 120 of 300 unordered pairs of quartets recover that set. All 53,130 choices of twenty do. The two-test shortcut fails for $p=9$, where $(3,6)$ passes both tests but fails at $(1,0)$. Testing $(0,0),(1,0),(0,1)$ works for every odd $p$ by subtraction.
+
+\lead{From balance to a record.} The 558 placements reduce to 18. Checking the minimum Hamming distance across all 7,140 pairs of decimal profiles leaves just one placement at distance at least three. Replace $(0,1)$ with $(0,5)$. This last screen uses the entire family. The two quartets teach balance alone. The accompanying finite verification suite checks actual recovery. The supplement gives the finite checks in \texttt{BitProof} (Teaching, Transfer and Placement) and the counts in \texttt{enumerate\_designs.py}.

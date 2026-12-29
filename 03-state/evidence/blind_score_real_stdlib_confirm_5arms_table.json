@@ -1,0 +1,52 @@
+{
+  "nolm_parser_dict": {
+    "episodes_exact": "2/92",
+    "groups_exact": "0/28",
+    "by_kind": {
+      "reassigned_local": "2/64",
+      "return_value": "0/28"
+    },
+    "elapsed_s": 0.0018,
+    "preds_sha256": "3ed298e66a21"
+  },
+  "local_w256": {
+    "episodes_exact": "2/92",
+    "groups_exact": "0/28",
+    "by_kind": {
+      "reassigned_local": "2/64",
+      "return_value": "0/28"
+    },
+    "elapsed_s": 4.489,
+    "preds_sha256": "bfc72e79da0c"
+  },
+  "full_kv": {
+    "episodes_exact": "1/92",
+    "groups_exact": "0/28",
+    "by_kind": {
+      "reassigned_local": "1/64",
+      "return_value": "0/28"
+    },
+    "elapsed_s": 8.7466,
+    "preds_sha256": "6e7eaae2d45b"
+  },
+  "adapted_full_kv_lora": {
+    "episodes_exact": "8/92",
+    "groups_exact": "0/28",
+    "by_kind": {
+      "reassigned_local": "4/64",
+      "return_value": "4/28"
+    },
+    "elapsed_s": 8.2335,
+    "preds_sha256": "85f2f53c52c5"
+  },
+  "unified_v7_run8": {
+    "episodes_exact": "2/92",
+    "groups_exact": "0/28",
+    "by_kind": {
+      "reassigned_local": "2/64",
+      "return_value": "0/28"
+    },
+    "elapsed_s": 12.8998,
+    "preds_sha256": "76119b6139b0"
+  }
+}

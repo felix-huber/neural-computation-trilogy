@@ -1,0 +1,260 @@
+{
+  "schema_version": "paper3_scone_tangrams_sealed_n640_v1",
+  "sealed_gold_sha256": "f1e2eaa57e10b4f64dee903cc88231e23336fd87f624600b14f464481dec0298",
+  "predictions_sha256": "4e7304e2844e30484dcf105830c528fc677f268572205cb4d6b2658a57f6702c",
+  "independent_replay_exact": "640/640",
+  "dev_selected_armC": "armC_ind",
+  "strongest_test_armC": "armE_minus",
+  "arms": {
+    "armA": {
+      "correct": 22,
+      "n": 640,
+      "em5": 0.0344,
+      "wilson_95ci": [
+        0.0228,
+        0.0515
+      ]
+    },
+    "armB": {
+      "correct": 111,
+      "n": 640,
+      "em5": 0.1734,
+      "wilson_95ci": [
+        0.1461,
+        0.2047
+      ]
+    },
+    "armC_ind": {
+      "correct": 384,
+      "n": 640,
+      "em5": 0.6,
+      "wilson_95ci": [
+        0.5616,
+        0.6372
+      ]
+    },
+    "armE_minus": {
+      "correct": 388,
+      "n": 640,
+      "em5": 0.6062,
+      "wilson_95ci": [
+        0.5679,
+        0.6434
+      ]
+    },
+    "armD": {
+      "correct": 427,
+      "n": 640,
+      "em5": 0.6672,
+      "wilson_95ci": [
+        0.6298,
+        0.7026
+      ]
+    },
+    "armE": {
+      "correct": 452,
+      "n": 640,
+      "em5": 0.7063,
+      "wilson_95ci": [
+        0.6698,
+        0.7402
+      ]
+    },
+    "armE_corrupt": {
+      "correct": 363,
+      "n": 640,
+      "em5": 0.5672,
+      "wilson_95ci": [
+        0.5285,
+        0.6051
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "E_vs_A": {
+      "memory_only_b": 433,
+      "baseline_only_c": 3,
+      "net_episodes": 430,
+      "gain": 0.6719,
+      "gain_pp": 67.19,
+      "paired_bootstrap_95ci": [
+        0.6344,
+        0.7078
+      ],
+      "mcnemar_exact_two_sided_p": 1.5569388581169736e-124,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_B": {
+      "memory_only_b": 346,
+      "baseline_only_c": 5,
+      "net_episodes": 341,
+      "gain": 0.5328,
+      "gain_pp": 53.28,
+      "paired_bootstrap_95ci": [
+        0.4922,
+        0.5719
+      ],
+      "mcnemar_exact_two_sided_p": 1.9085971958654757e-95,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_C_dev_selected": {
+      "memory_only_b": 86,
+      "baseline_only_c": 18,
+      "net_episodes": 68,
+      "gain": 0.1062,
+      "gain_pp": 10.62,
+      "paired_bootstrap_95ci": [
+        0.0766,
+        0.1375
+      ],
+      "mcnemar_exact_two_sided_p": 8.219918048937058e-12,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_C_strongest_test": {
+      "memory_only_b": 82,
+      "baseline_only_c": 18,
+      "net_episodes": 64,
+      "gain": 0.1,
+      "gain_pp": 10.0,
+      "paired_bootstrap_95ci": [
+        0.0703,
+        0.1297
+      ],
+      "mcnemar_exact_two_sided_p": 6.147806615047975e-11,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_C_ind": {
+      "memory_only_b": 86,
+      "baseline_only_c": 18,
+      "net_episodes": 68,
+      "gain": 0.1062,
+      "gain_pp": 10.62,
+      "paired_bootstrap_95ci": [
+        0.0766,
+        0.1375
+      ],
+      "mcnemar_exact_two_sided_p": 8.219918048937058e-12,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_E_minus_shared": {
+      "memory_only_b": 82,
+      "baseline_only_c": 18,
+      "net_episodes": 64,
+      "gain": 0.1,
+      "gain_pp": 10.0,
+      "paired_bootstrap_95ci": [
+        0.0703,
+        0.1297
+      ],
+      "mcnemar_exact_two_sided_p": 6.147806615047975e-11,
+      "pass_ge_5pp_and_p_lt_005": true
+    },
+    "E_vs_D_last_op": {
+      "memory_only_b": 44,
+      "baseline_only_c": 19,
+      "net_episodes": 25,
+      "gain": 0.0391,
+      "gain_pp": 3.91,
+      "paired_bootstrap_95ci": [
+        0.0156,
+        0.0625
+      ],
+      "mcnemar_exact_two_sided_p": 0.0022275315109880345,
+      "pass_ge_5pp_and_p_lt_005": false
+    },
+    "E_vs_E_corrupt_all": {
+      "memory_only_b": 103,
+      "baseline_only_c": 14,
+      "net_episodes": 89,
+      "gain": 0.1391,
+      "gain_pp": 13.91,
+      "paired_bootstrap_95ci": [
+        0.1078,
+        0.1703
+      ],
+      "mcnemar_exact_two_sided_p": 6.384202700912362e-18,
+      "pass_ge_5pp_and_p_lt_005": true
+    }
+  },
+  "corrupted_history_eligible_subset": {
+    "n_eligible": 183,
+    "clean_correct": 111,
+    "corrupt_correct": 22,
+    "comparison": {
+      "memory_only_b": 103,
+      "baseline_only_c": 14,
+      "net_episodes": 89,
+      "gain": 0.4863,
+      "gain_pp": 48.63,
+      "paired_bootstrap_95ci": [
+        0.3934,
+        0.5792
+      ],
+      "mcnemar_exact_two_sided_p": 6.384202700912362e-18,
+      "pass_ge_5pp_and_p_lt_005": true
+    }
+  },
+  "secondary_diagnostics": {
+    "revisited_prior_state": {
+      "n": 267,
+      "armA": 13,
+      "armB": 51,
+      "armC_ind": 160,
+      "armD": 197,
+      "armE": 207,
+      "armE_minus": 159,
+      "armE_corrupt": 154
+    },
+    "any_reinsertion": {
+      "n": 432,
+      "armA": 12,
+      "armB": 28,
+      "armC_ind": 237,
+      "armD": 270,
+      "armE": 290,
+      "armE_minus": 247,
+      "armE_corrupt": 214
+    },
+    "multiple_outstanding_deletions": {
+      "n": 142,
+      "armA": 3,
+      "armB": 7,
+      "armC_ind": 49,
+      "armD": 67,
+      "armE": 81,
+      "armE_minus": 51,
+      "armE_corrupt": 18
+    },
+    "non_latest_reinsertion": {
+      "n": 85,
+      "armA": 0,
+      "armB": 2,
+      "armC_ind": 27,
+      "armD": 31,
+      "armE": 44,
+      "armE_minus": 28,
+      "armE_corrupt": 9
+    },
+    "no_reinsertion": {
+      "n": 208,
+      "armA": 10,
+      "armB": 83,
+      "armC_ind": 147,
+      "armD": 157,
+      "armE": 162,
+      "armE_minus": 141,
+      "armE_corrupt": 149
+    }
+  },
+  "confirmatory_kill_bar": {
+    "pass_E_ge_70pct": true,
+    "pass_E_beats_A_ge_5pp_p005": true,
+    "pass_E_beats_B_ge_5pp_p005": true,
+    "pass_E_beats_strongest_C_ge_5pp_p005": true,
+    "pass_E_minus_degrades_ge_5pp": true,
+    "pass_E_beats_D_ge_2pp": true,
+    "pass_E_beats_D_mcnemar_p005_deep_history_claim": true,
+    "pass_corrupt_eligible_drop_ge_10pp": true,
+    "headline_verdict": "PASS"
+  }
+}

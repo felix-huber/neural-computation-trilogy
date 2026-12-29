@@ -1,0 +1,226 @@
+{
+  "benchmark": "Interleaved Paired-CI 4-Arm MegaFused-V2 All-CUDAGraph (Layer-0 Emb Overlap + Fused Add-FFN-Norm, 125M Tesla T4 FP32)",
+  "b2_mixed_parity": {
+    "max_logit_err": 6.556510925292969e-07,
+    "max_state_err": 4.76837158203125e-07,
+    "max_kh_err": 0.0
+  },
+  "rounds": 8,
+  "iters_per_round": 40,
+  "sizes": {
+    "125m": {
+      "L512": {
+        "arms": {
+          "DeltaNet-CG": {
+            "decode_ms_per_tok_median": 3.3883,
+            "decode_tok_per_sec_median": 295.13,
+            "round_medians_ms": [
+              3.3868,
+              3.3824,
+              3.3848,
+              3.3869,
+              3.3929,
+              3.392,
+              3.3898,
+              3.3909
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          },
+          "HeadReduced-CG": {
+            "decode_ms_per_tok_median": 3.3734,
+            "decode_tok_per_sec_median": 296.43,
+            "round_medians_ms": [
+              3.3613,
+              3.3769,
+              3.3741,
+              3.3642,
+              3.3728,
+              3.3853,
+              3.3634,
+              3.3771
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          },
+          "HeadSub-MegaFusedV2-CG": {
+            "decode_ms_per_tok_median": 3.458,
+            "decode_tok_per_sec_median": 289.18,
+            "round_medians_ms": [
+              3.4362,
+              3.4489,
+              3.4814,
+              3.4493,
+              3.4589,
+              3.4592,
+              3.4572,
+              3.4692
+            ],
+            "parity_max_logit_err": 1.385807991027832e-06,
+            "parity_max_ram_state_err": 0.0
+          },
+          "RoPE-CG": {
+            "decode_ms_per_tok_median": 4.171,
+            "decode_tok_per_sec_median": 239.75,
+            "round_medians_ms": [
+              4.168,
+              4.1706,
+              4.1737,
+              4.1726,
+              4.17,
+              4.1707,
+              4.1713,
+              4.1838
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          }
+        },
+        "paired_ci": {
+          "vs_deltanet": {
+            "ratio_median": 0.9807,
+            "ratio_ci95": [
+              0.9774,
+              0.9819
+            ],
+            "delta_us_median": 66.8,
+            "delta_us_ci95": [
+              62.5,
+              78.4
+            ]
+          },
+          "vs_headreduced": {
+            "ratio_median": 0.9752,
+            "ratio_ci95": [
+              0.9729,
+              0.9787
+            ],
+            "delta_us_median": 85.6,
+            "delta_us_ci95": [
+              73.8,
+              93.8
+            ]
+          },
+          "vs_rope": {
+            "ratio_median": 1.2063,
+            "ratio_ci95": [
+              1.2056,
+              1.2097
+            ],
+            "delta_us_median": -714.3,
+            "delta_us_ci95": [
+              -723.2,
+              -711.1
+            ]
+          }
+        }
+      },
+      "L4096": {
+        "arms": {
+          "DeltaNet-CG": {
+            "decode_ms_per_tok_median": 3.3921,
+            "decode_tok_per_sec_median": 294.8,
+            "round_medians_ms": [
+              3.3924,
+              3.3803,
+              3.4252,
+              3.3934,
+              3.3895,
+              3.3946,
+              3.3913,
+              3.3918
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          },
+          "HeadReduced-CG": {
+            "decode_ms_per_tok_median": 3.38,
+            "decode_tok_per_sec_median": 295.86,
+            "round_medians_ms": [
+              3.375,
+              3.3755,
+              3.3973,
+              3.3779,
+              3.3967,
+              3.3706,
+              3.3834,
+              3.3821
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          },
+          "HeadSub-MegaFusedV2-CG": {
+            "decode_ms_per_tok_median": 3.4683,
+            "decode_tok_per_sec_median": 288.33,
+            "round_medians_ms": [
+              3.4685,
+              3.4609,
+              3.478,
+              3.4653,
+              3.4894,
+              3.4681,
+              3.4735,
+              3.4569
+            ],
+            "parity_max_logit_err": 1.4007091522216797e-06,
+            "parity_max_ram_state_err": 0.0
+          },
+          "RoPE-CG": {
+            "decode_ms_per_tok_median": 11.3423,
+            "decode_tok_per_sec_median": 88.17,
+            "round_medians_ms": [
+              11.3438,
+              11.297,
+              11.3167,
+              11.3661,
+              11.3749,
+              11.3402,
+              11.3728,
+              11.3407
+            ],
+            "parity_max_logit_err": 0.0,
+            "parity_max_ram_state_err": 0.0
+          }
+        },
+        "paired_ci": {
+          "vs_deltanet": {
+            "ratio_median": 0.9784,
+            "ratio_ci95": [
+              0.9763,
+              0.9812
+            ],
+            "delta_us_median": 74.8,
+            "delta_us_ci95": [
+              65.1,
+              82.2
+            ]
+          },
+          "vs_headreduced": {
+            "ratio_median": 0.9744,
+            "ratio_ci95": [
+              0.973,
+              0.9762
+            ],
+            "delta_us_median": 88.8,
+            "delta_us_ci95": [
+              83.0,
+              93.6
+            ]
+          },
+          "vs_rope": {
+            "ratio_median": 3.2702,
+            "ratio_ci95": [
+              3.2599,
+              3.2799
+            ],
+            "delta_us_median": -7879.6,
+            "delta_us_ci95": [
+              -7893.2,
+              -7838.7
+            ]
+          }
+        }
+      }
+    }
+  }
+}

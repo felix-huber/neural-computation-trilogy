@@ -1,0 +1,306 @@
+{
+  "schema_version": "t3_gpu_consequence_spike_graph_16k_t4_v2",
+  "git_sha": "1876347",
+  "strategy_json_sha256": "488e2c96918c16a9bd898cde3a0c76fe77492f396bf3b5c6a2bf5b3a9632af43",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "catalog": {
+    "n_primitives": 20,
+    "n_vocab_2stage": 305,
+    "n_silent_lesson_quads": 16
+  },
+  "grid_1536": {
+    "rows": 48,
+    "cols": 32,
+    "n_routes": 1536,
+    "n_events": 200,
+    "event_counts": {
+      "entity_edit": 50,
+      "noop_nudge": 90,
+      "same_class_edit": 38,
+      "proc_swap": 10,
+      "silent_lesson_swap": 12
+    },
+    "silent_lesson_trials": {
+      "n_trials": 12,
+      "Arm2_naive_present_output_memo_corruptions": 12,
+      "Arm2_corruption_rate": 1.0,
+      "Arm3_spike_c_corruptions": 0,
+      "Arm4_native_cuda_corruptions": 0,
+      "Arm4_weightspace_fp16_corruptions": 0
+    },
+    "arms": {
+      "Arm0_dense_gpu_recompute": {
+        "median_ms": 46.8703,
+        "min_ms": 45.1337,
+        "p90_ms": 51.284,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm1_compiled_gpu_operators": {
+        "median_ms": 12.0218,
+        "min_ms": 11.5771,
+        "p90_ms": 12.4403,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm2_naive_present_output_memo": {
+        "median_ms": 5.7863,
+        "min_ms": 5.6443,
+        "p90_ms": 6.0785,
+        "output_mismatches_vs_arm0": 1960,
+        "exact_match": false
+      },
+      "Arm3_spike_c_consequence_graph": {
+        "median_ms": 17.6668,
+        "min_ms": 17.4284,
+        "p90_ms": 18.7114,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_native_cuda": {
+        "median_ms": 3.977,
+        "min_ms": 3.8731,
+        "p90_ms": 4.2505,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_native_cuda_eager_mat": {
+        "median_ms": 5.4723,
+        "min_ms": 5.1778,
+        "p90_ms": 6.4743,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_weightspace_fp16": {
+        "median_ms": 5.0666,
+        "min_ms": 4.8664,
+        "p90_ms": 5.1899,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      }
+    },
+    "silicon_zero_dispatch": {
+      "method": "torch.cuda.CUDAGraph_zero_python_dispatch",
+      "arms": {
+        "Arm0_dense_gpu_recompute": {
+          "cuda_graph": true,
+          "median_ms": 14.3466,
+          "min_ms": 7.1788,
+          "p90_ms": 14.3624,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_native_cuda": {
+          "cuda_graph": true,
+          "median_ms": 0.4157,
+          "min_ms": 0.4142,
+          "p90_ms": 0.4322,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_native_cuda_eager_mat": {
+          "cuda_graph": true,
+          "median_ms": 0.5591,
+          "min_ms": 0.5556,
+          "p90_ms": 0.5651,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_weightspace_fp16": {
+          "cuda_graph": true,
+          "median_ms": 0.4054,
+          "min_ms": 0.3994,
+          "p90_ms": 0.4095,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        }
+      },
+      "speedups": {
+        "Arm4_native_cuda_vs_Arm0_dense_x": 34.512,
+        "Arm4_native_cuda_eager_mat_vs_Arm0_dense_x": 25.66,
+        "Arm4_weightspace_fp16_vs_Arm0_dense_x": 35.389,
+        "native_cuda_vs_weightspace_fp16_speedup_x": 0.9752,
+        "native_cuda_vs_weightspace_fp16_winner": "Arm4_weightspace_fp16"
+      }
+    },
+    "speedups": {
+      "Arm4_native_cuda_vs_Arm0_dense_x": 11.785,
+      "Arm4_native_cuda_eager_mat_vs_Arm0_dense_x": 8.565,
+      "Arm4_weightspace_fp16_vs_Arm0_dense_x": 9.251,
+      "native_cuda_vs_weightspace_fp16_speedup_x": 1.274,
+      "native_cuda_vs_weightspace_fp16_winner": "Arm4_native_cuda",
+      "fp16_tensor_cores_active": true
+    }
+  },
+  "grid_16384": {
+    "rows": 128,
+    "cols": 128,
+    "n_routes": 16384,
+    "n_events": 200,
+    "event_counts": {
+      "entity_edit": 50,
+      "noop_nudge": 90,
+      "same_class_edit": 38,
+      "proc_swap": 10,
+      "silent_lesson_swap": 12
+    },
+    "silent_lesson_trials": {
+      "n_trials": 12,
+      "Arm2_naive_present_output_memo_corruptions": 12,
+      "Arm2_corruption_rate": 1.0,
+      "Arm3_spike_c_corruptions": 0,
+      "Arm4_native_cuda_corruptions": 0,
+      "Arm4_weightspace_fp16_corruptions": 0
+    },
+    "arms": {
+      "Arm0_dense_gpu_recompute": {
+        "median_ms": 63.6942,
+        "min_ms": 62.2572,
+        "p90_ms": 67.3026,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm1_compiled_gpu_operators": {
+        "median_ms": 18.2697,
+        "min_ms": 16.3942,
+        "p90_ms": 25.8782,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm2_naive_present_output_memo": {
+        "median_ms": 10.6083,
+        "min_ms": 7.8175,
+        "p90_ms": 11.1636,
+        "output_mismatches_vs_arm0": 11470,
+        "exact_match": false
+      },
+      "Arm3_spike_c_consequence_graph": {
+        "median_ms": 18.358,
+        "min_ms": 17.6435,
+        "p90_ms": 20.3593,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_native_cuda": {
+        "median_ms": 4.1571,
+        "min_ms": 3.942,
+        "p90_ms": 4.3663,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_native_cuda_eager_mat": {
+        "median_ms": 5.419,
+        "min_ms": 5.2694,
+        "p90_ms": 5.9095,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      },
+      "Arm4_weightspace_fp16": {
+        "median_ms": 5.0612,
+        "min_ms": 4.9111,
+        "p90_ms": 5.6733,
+        "output_mismatches_vs_arm0": 0,
+        "exact_match": true
+      }
+    },
+    "silicon_zero_dispatch": {
+      "method": "torch.cuda.CUDAGraph_zero_python_dispatch",
+      "arms": {
+        "Arm0_dense_gpu_recompute": {
+          "cuda_graph": true,
+          "median_ms": 11.285,
+          "min_ms": 11.2308,
+          "p90_ms": 17.5739,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_native_cuda": {
+          "cuda_graph": true,
+          "median_ms": 0.5971,
+          "min_ms": 0.5946,
+          "p90_ms": 0.6018,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_native_cuda_eager_mat": {
+          "cuda_graph": true,
+          "median_ms": 1.0368,
+          "min_ms": 1.0185,
+          "p90_ms": 1.0465,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        },
+        "Arm4_weightspace_fp16": {
+          "cuda_graph": true,
+          "median_ms": 0.5567,
+          "min_ms": 0.555,
+          "p90_ms": 0.5673,
+          "output_mismatches_vs_arm0": 0,
+          "exact_match": true
+        }
+      },
+      "speedups": {
+        "Arm4_native_cuda_vs_Arm0_dense_x": 18.9,
+        "Arm4_native_cuda_eager_mat_vs_Arm0_dense_x": 10.884,
+        "Arm4_weightspace_fp16_vs_Arm0_dense_x": 20.271,
+        "native_cuda_vs_weightspace_fp16_speedup_x": 0.9323,
+        "native_cuda_vs_weightspace_fp16_winner": "Arm4_weightspace_fp16"
+      }
+    },
+    "speedups": {
+      "Arm4_native_cuda_vs_Arm0_dense_x": 15.322,
+      "Arm4_native_cuda_eager_mat_vs_Arm0_dense_x": 11.754,
+      "Arm4_weightspace_fp16_vs_Arm0_dense_x": 12.585,
+      "native_cuda_vs_weightspace_fp16_speedup_x": 1.2175,
+      "native_cuda_vs_weightspace_fp16_winner": "Arm4_native_cuda",
+      "fp16_tensor_cores_active": true
+    }
+  },
+  "verifier_1ft_1536_strategy_json": {
+    "n_routes": 1536,
+    "n_addresses": 80,
+    "state_bytes": 20,
+    "max_queries": 168,
+    "tree_nodes": 329,
+    "n_batch": 256,
+    "basis_faults_tested": 160,
+    "tree_faults_tested": 8,
+    "clean_cases_tested": 88,
+    "recovered_exact": 256,
+    "recovery_rate": 1.0,
+    "median_ms_per_batch": 3.8344,
+    "median_us_per_state": 14.9781
+  },
+  "verifier_1ft_16384_hamming_secded": {
+    "n_routes": 16384,
+    "n_addresses": 256,
+    "state_bytes": 64,
+    "total_queries_hamming_secded": 523,
+    "n_batch": 540,
+    "data_faults_tested": 512,
+    "parity_faults_tested": 10,
+    "clean_cases_tested": 18,
+    "recovered_exact": 540,
+    "recovery_rate": 1.0,
+    "median_ms_per_batch": 0.4007,
+    "median_us_per_state": 0.742
+  },
+  "kill_bar": {
+    "arm4_zero_mismatches_and_zero_sl_corruptions": true,
+    "arm2_100pct_silent_lesson_corruption": true,
+    "verifier_1ft_100pct_recovery": true,
+    "eager_speedup_16k_x": 15.322,
+    "silicon_speedup_16k_x": 18.9,
+    "silicon_eager_mat_speedup_16k_x": 10.884,
+    "meets_ge_20x_eager_at_16k": false,
+    "meets_ge_20x_silicon_at_16k": false,
+    "eager_native_vs_weightspace_fp16_16k_x": 1.2175,
+    "eager_native_vs_weightspace_fp16_16k_winner": "Arm4_native_cuda",
+    "silicon_native_vs_weightspace_fp16_16k_x": 0.9323,
+    "silicon_native_vs_weightspace_fp16_16k_winner": "Arm4_weightspace_fp16"
+  },
+  "verdict": "KILL",
+  "elapsed_s": 7.387,
+  "colab_cu_est": 0.00402
+}

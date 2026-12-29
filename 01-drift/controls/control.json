@@ -1,0 +1,83 @@
+{
+  "command": "python3 ../controls/diagnostics.py",
+  "intervals": "Wilson 95 descriptive",
+  "scope": "Spectral normalization implemented and checked. Positive denominators. A zero reversal count can result from zero gains.",
+  "development": {
+    "sigma": [
+      1.0000000252797465,
+      1.0000004520856547
+    ],
+    "changed": {
+      "k": 209,
+      "n": 210,
+      "ci95": [
+        0.9735243141882094,
+        0.9991589117264055
+      ]
+    },
+    "ties": {
+      "k": 42,
+      "n": 42,
+      "ci95": [
+        0.916201209134296,
+        1
+      ]
+    },
+    "decreases": {
+      "k": 0,
+      "n": 42,
+      "ci95": [
+        0,
+        0.08379879086570392
+      ]
+    },
+    "orthogonal_reversal_min_repeat_ratio": 0.5943204868154158,
+    "orthogonal_at_least_10pct_loss_among_reversals": {
+      "k": 5,
+      "n": 10,
+      "ci95": [
+        0.236593090512564,
+        0.763406909487436
+      ]
+    }
+  },
+  "transfer": {
+    "sigma": [
+      1.0000000387418766,
+      1.0000003425304724
+    ],
+    "changed": {
+      "k": 93,
+      "n": 93,
+      "ci95": [
+        0.9603324973882649,
+        1
+      ]
+    },
+    "ties": {
+      "k": 16,
+      "n": 17,
+      "ci95": [
+        0.7301796936242461,
+        0.9895395990150025
+      ]
+    },
+    "decreases": {
+      "k": 1,
+      "n": 17,
+      "ci95": [
+        0.01046040098499759,
+        0.269820306375754
+      ]
+    },
+    "orthogonal_reversal_min_repeat_ratio": 0.9006622516556292,
+    "orthogonal_at_least_10pct_loss_among_reversals": {
+      "k": 0,
+      "n": 2,
+      "ci95": [
+        0,
+        0.6576197724933469
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+
+\section{When can the tester stop?}\label{app:stop}
+The label test above settles a particular ambiguity. A harder question is whether a tester can release a procedure while several explanations remain. Consider deterministic machines, reset access and noiseless traces. Let $S$ contain every candidate consistent with the observations. Reject an empty $S$ as a model failure.
+
+\begin{prop}[Releasing a table]
+Suppose the target belongs to the candidate class. A single table is guaranteed to reproduce every future output word from reset precisely when all machines in $S$ have the same behavior from reset.
+\end{prop}
+\begin{proof}
+If two survivors disagree, the same observations would have to select two different responses to their distinguishing word. Conversely the reachable part of any survivor implements the common response. Explore pairs of reachable states from the two starts. An edge with different outputs gives a witness. If no such edge exists, induction on input length proves agreement.
+\end{proof}
+
+\lead{A separate finite experiment.} We crossed a counter, bucket, suffix detector, debouncer and latch with ten testing policies. Each family has 32 candidate masks over four output edits and one transition edit. The main probe budget was three reset words of eight bits. We compiled a quotient table and audited it against the target by independent product exploration. The 50 conditions reuse machines across 3,040 episodes. Selected results follow.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Release rule & Correct & Wrong & Withheld & Probes\\
+\midrule
+Random words, first fit &409&231&0&1,920\\
+Same streams, full agreement &282&0&358&1,743\\
+Fixed greedy words, full agreement &160&0&0&235\\
+Adaptive words, full agreement &160&0&0&235\\
+Adaptive, skewed 95\% threshold &126&34&0&169\\
+Adaptive, agreement through two bits &124&36&0&166\\
+Delayed fault omitted &0&160&0&235\\
+Delayed fault represented &160&0&0&389\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{The cost of a missing explanation.} Each altered target flips the eighth output only on the prefix \texttt{10111101}. The ordinary class unanimously approved a wrong procedure for every altered target. Including the possible fault restored correctness. This deliberately chosen failure measures the scope of the guarantee. Its frequency in deployed models is unknown.
+
+The fixed and adaptive designs tied in total probes. We measured observations, excluding the cost of designing probes. These are symbolic experiments separate from the network edits. The accompanying verification directory contains the policies, witnesses and replay. For tasks with several acceptable outputs, the relevant test becomes a common action across all survivors, as in \href{https://proceedings.mlr.press/v33/javdani14.html}{Javdani et al.\ (2014)}.

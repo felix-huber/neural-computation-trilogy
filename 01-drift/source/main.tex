@@ -1,0 +1,269 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Felix Huber},pdftitle={What Random Tests Miss: Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking}]{hyperref}
+\setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1}\enspace}
+\newcommand{\capline}[2]{\par{\small\textbf{\color{sea}#1}\enspace #2\par}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\SL}{\mathrm{SL}(2,3)}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\skewp}{\operatorname{skew}}
+\newtheorem{prop}{Proposition}
+\pagestyle{myheadings}\markright{\small\color{ink}What Random Tests Miss\hfill Felix Huber\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\huge\bfseries What Random Tests Miss\par}
+\vspace{4pt}
+{\large Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking\par}
+\vspace{5pt}
+Felix Huber\par\vspace{2pt}
+{\footnotesize\color{sea}\sffamily RELIABLE NEURAL COMPUTATION\quad / \quad I\enspace DETECTION\par}
+{\footnotesize\color{ink}\copyright\ 2026 Felix Huber\enspace$\cdot$\enspace Manuscript: MITNC-1.1\enspace$\cdot$\enspace Code \& Lean (MIT): \href{https://github.com/felix-huber/neural-computation-trilogy}{\texttt{github.com/felix-huber/neural-computation-trilogy}}}
+\end{center}
+\begin{abstract}
+Random-sequence benchmarks can conceal worst-case regressions in linear RNNs and Householder/Cayley state-tracking models (DeltaProduct, PaTH, Spin, Householder). Among 42 development networks tracking finite-group products, post-training drift correction raised the median random-input horizon ratio to $2.42$ while leaving the earliest constant-repeat ratio at $1.00$; 12 of 33 random-input gains coincided with earlier repeat failures (and 6 of 14 transfer gains reversed, alongside 10/22 development and 2/5 transfer reversals under standard orthogonal projection). Both panels were retrospective. Algebraically, canceling group-averaged commutant drift $P$ shifts cyclic generator drift to $B(K_g-P)$. On a separate $S_4$ checkpoint (seed 233), every constant repeat passed 262,145 steps while a short mixed cycle failed; Lean certifies nearest-center per-step projection in real arithmetic, and a 72-step Euler transition tour exposes arbitrary single-edge table faults. We package these into a drop-in \emph{Three-Check Post-Edit RNN Audit} (per-generator repeats, mixed cycles, Euler transition coverage) and extend the witness analysis to write-log replacements and edit-rank lower bounds.
+\end{abstract}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.09\linewidth}p{.38\linewidth}p{.20\linewidth}p{.23\linewidth}@{}}
+\toprule
+Section & Main result & Target subfield & Offline check (MIT)\tabularnewline
+\midrule
+\raggedright \S\S1--5 & \raggedright Paired random vs.\ repeat reversals (12/33 dev, 6/14 transfer); $P$ vs.\ $K_g$ algebra & \raggedright Linear RNN / SSM eval & \raggedright \texttt{repeats/}, \texttt{controls/standard.py}\tabularnewline
+\raggedright App.\ B--C & \raggedright $S_4$ Lean certificate, mixed-cycle failure, 72-step Euler tour, 2-symbol relabeling & \raggedright Formal RNN verification & \raggedright \texttt{certificate/}, \texttt{replay\_word.py}, \texttt{coverage.py}\tabularnewline
+\raggedright App.\ E--H & \raggedright Stopping criterion, adaptive probes, rewind witnesses \& edit-rank bounds & \raggedright Active testing \& logs & \raggedright \texttt{studies/cuts}, \texttt{BitProof}, \texttt{LastWrite}\tabularnewline
+\bottomrule
+\end{tabular*}
+\end{center}
+\section{One correction, opposite outcomes}
+A network tracks a running product of permutations. Before correction, its accuracy on 128 random sequences first fell below 95\% at step 1,062. After correction it lasted to step 22,600. Yet each of its four instructions, repeated alone, produced an earlier error. The first of those failures moved from step 1,290 to step 853.
+\begin{center}
+\includegraphics[width=.96\linewidth]{fig_paired.pdf}
+\end{center}
+\capline{Figure 1.}{Each point is a network. Both axes show the edited horizon divided by the original horizon. One means no change. Triangles mark random gains with earlier repeat failures. The darker band marks losses of at least 10\%. The horizontal scale is logarithmic. Some points coincide.}
+
+\lead{The test.} Repeat one instruction from a fixed start. Compare every prefix with the specified state, including prefixes before a correct final answer. One wrong prefix rules out an all-input guarantee~\citep{lee}.
+
+\section{Paired tests on the same networks}
+A word is a sequence of instructions from a generating set $S$. Its correct state after instruction $a_t$ is the product $H_t=a_t H_{t-1}$, starting at the identity. Each network applies a learned matrix $M_{a_t}$ to its state and predicts the product with an affine readout. The correction estimates drift shared by these matrices from short trajectories and multiplies them by a common factor. It can leave a block unchanged if the estimate is unreliable (Appendix A). We fix the initial state, readout and test words.
+
+\lead{Two horizons.} On 128 independent uniform random words, $T_{95}$ is the first step at which seven or more answers are wrong simultaneously. On constant words, $T_g$ is the first incorrect prefix of $gg\cdots$. We use $T_{\min}=\min_{g\in S}T_g$. This minimum ranges over four to six words per model. A mixed word could fail sooner. A \emph{reversal} means $T'_{95}>T_{95}$ and $T'_{\min}<T_{\min}$, where primes denote edited weights.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& Random gains & \multicolumn{3}{c}{Repeat outcome among gains} & Loss $\ge 10\%$\\
+\cmidrule(lr){3-5}
+Panel & $T'_{95}>T_{95}$ & Earlier & Same & Later & among gains\\
+\midrule
+Development & 33/42 & 12 & 2 & 19 & 3\\
+Transfer & 14/17 & 6 & 2 & 6 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 1.}{Each row counts networks. The earlier, same and later columns partition the random gains. The last column counts gains for which $T'_{\min}\le 0.9\,T_{\min}$. Both repeat analyses followed inspection of the development results.}
+
+\lead{Which models reversed?} Reversals affected 9/15 DeltaProduct, 2/10 PaTH and 1/8 Spin gains in development, then 4/7 Householder and 2/7 Spin gains in transfer. Every individual repeat worsened in three development cases and no transfer case. The mildest loss was one step, from 235 to 234. Five of 12 development losses reached 5\%. Overall 15/42 development models failed sooner on repeats; across all 42 development models, the median random-input horizon ratio $T'_{95}/T_{95}$ was $2.42$ ($2.4179$) whereas the median earliest-repeat ratio $T'_{\min}/T_{\min}$ remained $1.00$ ($1.0000$). These counts do not establish a general trade-off.
+
+\lead{A new weakest move.} For Spin on $A_4\times C_5$ (seed 702), $T_{95}$ rises from 170 to 1,861. Repeating only the original weakest move would suggest a gain from 129 to 420. The sixth move now fails at 71.
+\begin{center}
+\includegraphics[width=.94\linewidth]{weakest-move.pdf}
+\end{center}
+\capline{Figure 2.}{Open circles mark the original horizons and filled circles the edited ones. Each column's minimum is in bold.}
+
+\section{Do the reversals survive a fairer comparison?}
+The random test tolerates six errors at a time. The repeat test tolerates none. We remove that asymmetry, then match the number of paths.
+
+\lead{First error on both sides.} Let $T_{\rm any}$ be the first error on any of the 128 random words. The same 12 development and six transfer reversals remain, now among 32 and 13 gains respectively. In nine of the 12 development cases, every edited random word outlasts every unedited one. For the opening example (DeltaProduct on $A_5$, seed 17), the last unedited word to fail did so at step 1,257. The first edited word to fail lasted until step 11,169.
+
+\lead{Equal numbers of paths.} For $k$ moves, compare the earliest error on the $k$ repeats with that on each size-$k$ subset of random words. In 11/12 development and 5/6 transfer reversals, \emph{every} matched random subset improves after editing. In the remaining development case, 6,295,842 of 10,668,000 improve. The subsets overlap.
+
+To count improvements exactly, let $x_i,y_i$ be the first errors before and after. For each distinct observed $t$ among the $x_i$, set $a_t=\#\{i:x_i\ge t,\ y_i>t\}$ and $b_t=\#\{i:x_i>t,\ y_i>t\}$. The count is $\sum_t[\binom{a_t}{k}-\binom{b_t}{k}]$. The difference selects precisely those subsets with original minimum $t$ and edited minimum above $t$.
+
+\lead{Fresh inputs.} We draw three new samples of 128 random words per checkpoint. Eleven of the original 12 development reversals and all six transfer reversals recur on every sample. Reusing the weights tests sensitivity to the words alone.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{\qquad}rr@{}}
+\toprule
+&\multicolumn{2}{c}{Development}&\multicolumn{2}{c}{Transfer}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Input seed & Reversals/gains & Median ratio & Reversals/gains & Median ratio\\
+\midrule
+72001 & 12/34 & 2.6703 & 6/14 & 2.5100\\
+72002 & 12/33 & 2.4475 & 6/14 & 2.5743\\
+72003 & 12/34 & 2.6165 & 7/15 & 2.2919\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 2.}{Each median is the ratio $T'_{95}/T_{95}$ taken across all eligible fits. A stable count can conceal a change in which networks reverse.}
+
+\lead{Changing the pattern.} Repeating every ordered pair of distinct moves instead gives earlier minimum errors in only 1 of 33 development gains and 2 of 14 transfer gains. These minima range over more paths. The choice of pattern matters even among short periodic inputs.
+
+\lead{Changing the edit.} For each matrix $M=U\Sigma V^\top$, replace it independently by $UV^\top$ using a float64 decomposition and float32 replay. This orthogonal projection also gives reversals, in 10 of 22 development gains and 2 of 5 transfer gains. Five of the ten development losses reach 10\%. Spectral normalization gives no random gains. Every development matrix already had spectral norm within $4.6\times10^{-7}$ of one.
+
+\lead{Uncertainty.} Descriptive 95\% Wilson intervals for the fraction of guarded gains that reverse are 22--53\% and 21--67\%. Checkpoints share tasks and inputs, and both panels select for short-sequence success. These fractions describe the tested models.
+
+\section{Why repetition can expose a different error}
+Let $R$ be an orthogonal representation of the finite group $G$, so $R_{gh}=R_gR_h$. The ideal state at $h$ is $R_h v$. Define the defect of a move, the group average and the shared defect by
+\[
+  D_a=M_aR_a^\top-I,\qquad
+  \Pi(X)=|G|^{-1}\sum_{h\in G}R_h X R_h^\top,\qquad
+  P=\Pi\left(|S|^{-1}\sum_{a\in S}D_a\right).
+\]
+Conjugating the sum by any $R_g$ permutes its terms. Thus $\Pi$ projects onto the matrices commuting with all $R_g$. It is an orthogonal projection in the Frobenius inner product since the conjugations are isometries.
+\begin{prop}[Shared drift]
+For independent uniform moves, the projected first-order \emph{operator} error in the moving frame has expectation $nP$ for any fixed start. Acting on $v$, this gives $nPv$. If $H_0$ is independently uniform on $G$, the unprojected operator error also has expectation $nP$.
+\end{prop}
+\begin{proof}
+Replace $D_a$ by $sD_a$ and put $z_t=R_{H_t}^\top y_t$ for the learned state in moving coordinates. Then $z_n=W_n(s)z_0$ with $W_n(s)=\prod_{t=n}^1(I+sR_{H_t}^\top D_{a_t}R_{H_t})$, later steps on the left. Differentiating $W_n$ at zero gives the sum of the conjugated defects. Projecting each summand removes the conjugation. With independently uniform $H_0$, the conditional law of $H_t$ given $a_t$ is uniform as well, so averaging that summand already performs the projection.
+\end{proof}
+\lead{The repeated test.} For a generator $g$ of order $m$, define
+\[
+ K_g=\frac1m\sum_{j=0}^{m-1}R_g^j D_g(R_g^j)^\top,\qquad
+ M_g^m=I+mK_g+E_g.
+\]
+To see the second equality, expand the product and collect the $m$ terms containing one defect. All higher orders together have operator norm at most
+$(1+\delta)^m-1-m\delta$ for $\delta=\norm{D_g}_2$. Here $K_g$ need only commute with $R_g$. It can retain a direction lost by averaging over $G$, or one canceled by a different generator.
+\begin{prop}[Exact cancellation and residual cycle]
+If $I+P$ is invertible, left-multiplying every $M_a$ by $B=(I+P)^{-1}$ gives $P'=0$ and $K'_g=B(K_g-P)$.
+\end{prop}
+\begin{proof}
+The inverse $B$ commutes with the representation. The new defect is $B(I+D_a)-I$. Taking the group and generator averages gives $B(I+P)-I=0$. Taking the cyclic average instead gives $B(I+K_g)-I=B(K_g-P)$.
+\end{proof}
+\lead{A reversal on the shortest repeat.} Represent $C_4$ by quarter turns and use all three nonidentity elements as moves. Add angular errors $(\eta,\eta,-\eta)$ with $\eta=.003$ radians. The complex scalar for $I+P$ is $\cos\eta+i\sin(\eta)/3$. Its inverse subtracts $\beta=\arctan(\tan(\eta)/3)$ from each error and multiplies all lengths by the same positive factor. With nearest-direction decoding, the shortest constant-input horizon falls from $\lceil\pi/(4\eta)\rceil=262$ to $\lceil\pi/[4(\eta+\beta)]\rceil=197$.
+
+Under uniform moves let $k\sim\mathrm{Binomial}(n,2/3)$. The angular error changes from $(2k-n)\eta$ to $(2k-n)\eta-n\beta$. At $n=900$, summing the binomial mass within $\pi/4$ of zero gives accuracy $0.08449$ before editing. Afterward the probability of error at any fixed $n\le900$ is below $10^{-16}$ by Hoeffding's inequality, since $2\exp[-2(\pi/4-900|\eta/3-\beta|)^2/(900(2\eta)^2)]<10^{-16}$. This example establishes possibility, not the cause of individual trained reversals.
+
+\section{Which part of the edit reproduces the failure?}
+Section~4 gives one way to create a reversal. If a move has $K_g=0$, canceling a nonzero shared defect $P$ introduces the cycle error $-BP$ into that move. Whether the decoder then fails depends on its decision boundary. In the four-state example only direction matters. The learned correction can also stretch the state differently along different axes. We separate these effects on the trained networks.
+
+\lead{Intervene on the update.} The guarded rule uses a common left factor $C$ across all moves within a checkpoint. From the archived matrices, solve $CX=Y$ by least squares with $X=[M_1\ \cdots\ M_{|S|}]$ and $Y$ the edited counterpart. For changed fits the rows of $X$ have full rank. We check reconstruction with absolute and relative tolerances $10^{-7}$ and $10^{-6}$. Write the right polar decomposition $C=UH$ with $U$ a proper orthogonal matrix and $H$ symmetric positive definite. Replace every $M_g$ by $UM_g$ alone or $HM_g$ alone. Keep unchanged fits fixed. Use the same input words, start and decoder as for the original experiment.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Panel and edit & Median $T_{95}$ ratio & Gains & Reversals & Original reversals retained\\
+\midrule
+Development, full & 2.4179 & 33 & 12 & 12/12\\
+Rotation only & 1.0562 & 27 & 3 & 3/12\\
+Stretch only & 1.0651 & 27 & 14 & 10/12\\
+\midrule
+Transfer, full & 2.2615 & 14 & 6 & 6/6\\
+Rotation only & 1.2418 & 11 & 2 & 2/6\\
+Stretch only & 1.0000 & 8 & 5 & 4/6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 3.}{Retention means the same network still improves on random words and fails earlier on repeats. Either component may reproduce the effect on a given network. The component edits can differ in size.}
+
+\lead{Two contrasting cases.} In the opening $A_5$ example, stretch alone duplicates the full $T_{95}$ change ($1{,}062\to22{,}600$) and all four edited repeat horizons. Rotation alone leaves all five scores unchanged. In the transfer example of Section~2, rotation alone shortens the repeat minimum from 129 to 71 and raises $T_{95}$ from 170 to 1,532. Stretch alone gives 132 and 170. In one case the stretch reproduces the failure. In the other, the rotation does.
+
+\lead{Intervene at readout.} An anisotropic stretch can change direction. At each prefix of the 18 reversal cases, write the original and edited states as $ru$ and $sv$ with unit directions. Score $su$ and $rv$ separately without feeding either back. In the opening case, the two hybrid repeat minima are 911 and 963, both below the original 1,290. Across the 18, only replacing length shortens the minimum in seven cases, only replacing direction in seven, both individually in three and neither alone in one. Requiring the same hybrid also to improve random $T_{95}$ changes these counts to five, six, three and four, respectively. These interventions establish sufficiency in the selected coordinates. They do not identify a unique cause.
+
+\lead{Implication for evaluation.} Report both horizons and the per-move changes. A gain on random inputs can coexist with failure on a single repeated instruction, even when both tests use the same error rule. Conversely, 19 of the 33 development gains improved the shortest repeat. Neither test certifies all words. Appendix B shows what such a guarantee requires for a separate, discretized network.
+
+\appendix
+\section{Correction and evaluation protocol}
+\lead{Development.} Of 54 fits in three families, 42 were perfect on 2,048 length-16 examples. These were 15 two-factor DeltaProduct, 15 PaTH and 12 Spin (Cayley update) models \citep{cayley} on $A_5$, $S_5$, $A_4\times C_5$, $S_4\times C_3$, $A_5\times C_3$ and $\SL$. The first two adapt rank-one updates and Householder products to a fixed matrix per symbol \citep{delta,path}.
+
+\lead{Transfer.} We trained Spin and a new family composing three gated rank-one factors on four groups with seeds 701--703. Both use two eight-dimensional blocks. We scored each position on length-16 walks using cross-entropy, AdamW, initial learning rate $.008$, batch size 128 and at most 5,500 updates. Seventeen of 24 fits were perfect on 1,024 length-16 walks, including the 512 used for early stopping. Eleven of the 17 used a new group or architecture. Both panels include abstentions, with ratio one. The editor uses neither labels nor the multiplication table.
+
+\lead{1. Locate a subspace that actually moves.} For each block, sample 256 random words of length 16 and collect the initial and visited states. Skip a block if the largest coordinate standard deviation is at most $.02$. Center the orbit and retain left singular vectors of its column matrix whose singular values are at least $.08$ times the largest. With $U$ the resulting basis, require rank at least two and
+\[
+ \max_a\norm{(I-UU^\top)M_aU}_2<.25 .
+\]
+\lead{2. Estimate near-returns.} Set $A_a=U^\top M_aU$. Assign zero defect when $\norm{A_a-I}_2<10^{-3}$. Otherwise take the first $k_a\in\{2,\ldots,60\}$ for which $\norm{A_a^{k_a}-I}_2<.35$ and form
+\[
+   F_a=k_a^{-1}\operatorname{Re}\log(A_a^{k_a}).
+\]
+Use the principal logarithm. Skip the block if any move lacks a return or the logarithm fails. A near-return estimates cyclic drift and need not identify the true order.
+
+\lead{3. Keep the shared component.} Stack the maps $X\mapsto A_aX-XA_a$. Project the mean of $F_a$ onto the right singular vectors with singular values at most $.08$ times the largest, retaining at least the last vector. Call the result $Q$. Skip the block if
+$\norm{Q}_2\ge .25$ or $\max_a\norm{QA_a-A_aQ}_F>10^{-4}$.
+These are empirical tolerances on a numerical estimate.
+\lead{4. Limit expansion.} Lift $L=UQU^\top$ and propose $M'_a=\exp(-L)M_a$. Write $s,s'$ for the largest operator norms across moves before and after the edit. If $\max_a\norm{M_a^\top M_a-I}_2<.02$ and $s'>\max(1.005,s+.005)$, use only $(L-L^\top)/2$ in the exponential. Otherwise, when $s'>\max(1.02,s+.02)$, try the skew edit and recheck this limit. A skew exponential is orthogonal, so $s'=s$ under this fallback in exact arithmetic.
+
+\lead{Approximation.} For a true order $m$ and sufficiently small defect, $m^{-1}\log M_g^m=K_g+O(\|D_g\|^2)$ and $\Pi(K_g)=\Pi(D_g)$. This motivates the estimator. The exponential edit need not equal the exact inverse in Section~4. A near-return can misidentify the order. The editor accepts a checkpoint if at least one block passes and leaves each skipped block unchanged.
+
+\lead{Abstentions and losses.} At least one block passed on 38/42 development and 16/17 transfer fits. The worst random ratios were 0.670 and 0.895. Without the guard, the development median rose to 2.680 but the worst ratio fell to 0.059.
+
+\section{Where testing ends and a certificate begins}
+\lead{A certificate for every finite word.} Consider a separate model trained on $S_4$ (seed 233). Its 24 states have centers $c_s\in\mathbb R^{32}$. Starting at a center, apply the learned update $F_a$ for one of three generators, then replace its output by the nearest center. Let $\delta$ be the target transition table. For each of the 72 state--generator pairs, the Lean proof establishes
+\[
+  \|F_a(c_s)-c_{\delta(s,a)}\|_2
+  < \|F_a(c_s)-c_j\|_2 \qquad (j\ne\delta(s,a)).
+\]
+The nearest center is unique. Projection therefore returns exactly the next table state. The table agrees with permutation multiplication, and the tied decoder at each center scores the correct permutation more than $6.55$ above every competitor. Induction gives the correct answer from every initial permutation after every finite word.
+
+\lead{Where the guarantee ends.} All 984 parameters lie within $2^{-17}$ of their exported dyadic values. Lean proves the projected rule over this box in real arithmetic. Hardware rounding and the paired edits lie outside the theorem.
+
+\lead{Three passing repeats miss a mixed failure.} Start at state 0. Each constant input passes all 262,145 prefixes in both precisions. On $2(0211)^{65,536}$ the continuous state first decodes incorrectly at step 236,688 in float64 and 235,640 in float32. Both end at 7 instead of 22. Projecting after each step gives 22 and agrees at every prefix. These zero-based tests use the same normalized quaternion weights, applied as eight $4\times4$ matrices per generator. First-error times depend on arithmetic order.
+
+\lead{How much do repeats cover?} The 24 centers and three generators give 72 transitions. From a single start, all constant inputs together reach only nine. Repeating every block of length at most two, three or four reaches 32, 63 or 72 transitions respectively. These counts hold for every starting center.
+
+\lead{One word of length 72.} Draw an edge from $s$ to $\delta(s,a)$ for each symbol $a$. Each generator permutes the states, so every vertex has three incoming and three outgoing edges. The generators reach the whole group. An Euler circuit therefore uses every edge once. From center 0 in the exported table, one such word is
+\begin{center}\small\ttfamily
+001001001001200110010012 001110022001110022111012 221222122212220222121212
+\end{center}
+With the state checked after every symbol, this word detects any change to the deterministic transition table on these labeled centers. At the first changed edge along the reference circuit, the machine arrives at the correct source and produces a different destination. A shorter word omits an edge. Redirecting just that edge leaves the entire observed sequence unchanged. Minimality here allows arbitrary table changes, including changes that break the group law.
+
+\lead{A random word of the same length.} For each edge $e$, let $A_e$ count transitions between vertices after deleting just $e$. Of the $3^{72}$ possible words, exactly $(A_e^{72}\mathbf 1)_0$ avoid $e$. Summing the probabilities of visiting each edge gives an expected $45.459$ distinct pairs for 72 independent uniform symbols from center 0.
+
+\lead{Three-Check Post-Edit RNN Audit.} Together, Sections~1--5 and Appendix~B yield a drop-in three-check audit for a recurrent or state-space layer after a post-hoc edit or benchmark claim: (1)~\emph{per-generator constant repeats} checking every prefix ($T_{\min}$ over all $g\in S$), (2)~\emph{short mixed cycles} (such as $2(0211)^m$) to expose failures invisible to constant inputs, and (3)~\emph{Euler transition coverage} over a length-$|Q||S|$ transition tour with intermediate state checks. Checks (1)--(2) require a task-specific reference or observable correctness criterion; check~(3) applies when an accessible finite reference machine admits an Euler tour with observable states and certifies that discrete transition table rather than continuous drift (general graphs may require resets, repeated edges or multiple words).
+
+\lead{Observation matters.} Exchange the destinations of symbol 0 at centers 0 and 23. The first state of the walk is wrong. The second is correct again, as are all 70 remaining states. A final check misses 459 of 1,656 single redirections and 459 of 828 same-symbol exchanges. For either class, 24 well-placed observations are necessary and sufficient on this walk. The companion program \texttt{coverage.py} checks a schedule against every fault and exhibits 24 disjoint sets of error positions in each class. Each set requires its own observation.
+
+\section{Can the checker share a mistake?}
+\lead{A shared error.} If a machine and its checker exchange the meanings of two instructions together, they can agree after every word. On the 24-state table of Appendix B, each such exchange changes 48 of 72 intended moves. At each state, distinct generators give distinct destinations, so both exchanged columns change in all 24 rows. The certificate checks the table against independently specified permutation multiplication.
+
+\lead{A shortest test for a labeling error.} Suppose only the assignment of the three instruction labels is unknown. A single symbol has at most three destinations from a known start. From center 0 the word \texttt{01} gives six.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Meaning of labels $0,1,2$ & 012 & 021 & 102 & 120 & 201 & 210\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+After \texttt{0} & \multicolumn{2}{c}{23} & \multicolumn{2}{c}{20} & \multicolumn{2}{c}{22}\\
+\midrule
+\color{sea}\textbf{After \texttt{01}} & \textbf{16} & \textbf{6} & \textbf{11} & \textbf{14} & \textbf{5} & \textbf{18}\\
+After the 72-step tour & 0 & 13 & 3 & 15 & 15 & 13\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Reading the table.}{Each column is a possible assignment of the input labels to the three generators. Under 102, the machine interprets 0 as generator 1 and 1 as generator 0. The entries are center identifiers.}
+
+The six endpoints remain distinct from each of the 24 starts. With an independent decoder, two symbols therefore identify the labeling. For example, from center 0 a final read of 11 identifies the exchange of symbols 0 and 1. This test assumes the table is otherwise correct.
+
+\lead{Detection and diagnosis.} The 72-step tour allows arbitrary transition faults. Its final state alone need not diagnose a relabeling. From center 0 the two cyclic reassignments 120 and 201 both end at center 15. The short test distinguishes them at 14 and 5. Thus a test that visits every transition under the intended interpretation can discard the evidence needed to tell two alternatives apart.
+
+\lead{Related work.} Length generalization studies ask how far beyond training lengths networks can execute formal tasks \citep{length}. Unitary recurrence constrains the transition during training \citep{unitary}. We instead hold each learned network fixed and compare the effect of a post-training edit under two input distributions. TALLY measures drift and verifies recovered group actions \citep{tally}. Automata extraction uses counterexamples to refine a discrete model \citep{weiss}. Gate set tomography repeats circuits to amplify errors \citep{gst}. The covering word in Appendix B is a transition tour in finite-state machine testing \citep{lee}.
+
+
+\section{Reproduction}
+\lead{Replay.} We score 128 random words through step 65,536 (seeds 99991225 and 2026122599) and all 210 development and 93 transfer repeats through step 16,384. Serial float32 replay recovers the original and guarded random horizons on both panels. All repeat failures were observed. We use the 17 matched weight sets because a partial refit on different hardware changed weight digests. Lee \citep{holdout} withholds transition pairs during training. We change the test word after fitting.
+
+\lead{Companion files.} The paired-input archive supplies the arrays and the replay for Tables 1--3. Run \texttt{controls/standard.py} beside the extracted \texttt{repeats/} directory for the independent matrix edits. The seed-233 archive separates the numerical parameter check from the proof. Run \texttt{replay\_word.py} to check the printed word in two precisions. Run \texttt{coverage.py} for the exhaustive checks in Appendices B and C.
+\input{stopping.tex}
+\input{adaptive.tex}
+\input{protected.tex}
+\input{teaching.tex}
+\input{witness.tex}
+\input{outing.tex}
+\input{interview.tex}
+
+\small\raggedright
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\input{terms.tex}
+\end{document}

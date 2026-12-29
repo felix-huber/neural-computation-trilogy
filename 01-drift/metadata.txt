@@ -1,0 +1,14 @@
+Title
+What Random Tests Miss: Worst-Case Drift, Reversals and Certification in Recurrent Group Tracking
+
+Author
+Felix Huber
+
+Abstract
+Random-sequence benchmarks can conceal worst-case regressions in linear RNNs and Householder/Cayley state-tracking models (DeltaProduct, PaTH, Spin, Householder). Among 42 development networks tracking finite-group products, post-training drift correction raised the median random-input horizon ratio to 2.42 while leaving the earliest constant-repeat ratio at 1.00; 12 of 33 random-input gains coincided with earlier repeat failures (and 6 of 14 transfer gains reversed, alongside 10/22 development and 2/5 transfer reversals under standard orthogonal projection). Both panels were retrospective. Algebraically, canceling group-averaged commutant drift P shifts cyclic generator drift to B(K_g - P). On a separate S_4 checkpoint (seed 233), every constant repeat passed 262,145 steps while a short mixed cycle failed; Lean certifies nearest-center per-step projection in real arithmetic, and a 72-step Euler transition tour exposes arbitrary single-edge table faults. We package these into a drop-in Three-Check Post-Edit RNN Audit (per-generator repeats, mixed cycles, Euler transition coverage) and extend the witness analysis to write-log replacements and edit-rank lower bounds.
+
+Comments
+16 pages including license terms. Verification code and Lean proofs available at https://github.com/felix-huber/neural-computation-trilogy
+
+Suggested primary category
+cs.LG (secondary: cs.FL)

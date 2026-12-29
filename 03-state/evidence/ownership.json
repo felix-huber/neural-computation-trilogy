@@ -1,0 +1,1302 @@
+{
+  "device": "cpu",
+  "torch": "2.16.0",
+  "rows": [
+    {
+      "width": 64,
+      "source": "profile",
+      "ids": [
+        0,
+        2
+      ],
+      "buckets": [
+        28,
+        31
+      ],
+      "cosine": 0.15625,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "release": {
+        "tagged": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      }
+    },
+    {
+      "width": 64,
+      "source": "profile",
+      "ids": [
+        0,
+        322
+      ],
+      "buckets": [
+        28,
+        28
+      ],
+      "cosine": 0.0,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 64,
+      "source": "profile",
+      "ids": [
+        0,
+        54
+      ],
+      "buckets": [
+        28,
+        28
+      ],
+      "cosine": 0.1875,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.12890625,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 64,
+      "source": "trainer",
+      "ids": [
+        0,
+        1
+      ],
+      "buckets": [
+        27,
+        9
+      ],
+      "cosine": 0.15625,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "release": {
+        "tagged": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      }
+    },
+    {
+      "width": 64,
+      "source": "trainer",
+      "ids": [
+        0,
+        671
+      ],
+      "buckets": [
+        27,
+        27
+      ],
+      "cosine": 0.0,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 64,
+      "source": "trainer",
+      "ids": [
+        0,
+        44
+      ],
+      "buckets": [
+        27,
+        27
+      ],
+      "cosine": 0.15625,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.09375,
+          1.09375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          1.09375,
+          1.09375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.1416015625,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.09375,
+          2.0595703125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          1.09375,
+          2.0595703125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 32,
+      "source": "profile",
+      "ids": [
+        0,
+        3
+      ],
+      "buckets": [
+        5,
+        12
+      ],
+      "cosine": 0.2499999850988388,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "release": {
+        "tagged": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          1.9999998807907104,
+          1.9999998807907104
+        ],
+        "joint": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.9999999403953552
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.9999999403953552
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      }
+    },
+    {
+      "width": 32,
+      "source": "profile",
+      "ids": [
+        0,
+        514
+      ],
+      "buckets": [
+        5,
+        5
+      ],
+      "cosine": 7.450580596923828e-09,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          -4.150404464553503e-10
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          -4.150404464553503e-10
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          0.9999997615814209
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          0.9999997615814209
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 32,
+      "source": "profile",
+      "ids": [
+        0,
+        128
+      ],
+      "buckets": [
+        5,
+        5
+      ],
+      "cosine": 0.1874999850988388,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.12890625,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 32,
+      "source": "trainer",
+      "ids": [
+        0,
+        3
+      ],
+      "buckets": [
+        25,
+        1
+      ],
+      "cosine": 0.1249999925494194,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "release": {
+        "tagged": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          1.9999998807907104,
+          1.9999998807907104
+        ],
+        "joint": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.9999999403953552
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          7.0,
+          0.0,
+          1.0
+        ],
+        "matrix": [
+          7.0,
+          0.0,
+          0.9999999403953552
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      }
+    },
+    {
+      "width": 32,
+      "source": "trainer",
+      "ids": [
+        0,
+        228
+      ],
+      "buckets": [
+        25,
+        25
+      ],
+      "cosine": 7.450580596923828e-09,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          -4.150404464553503e-10
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          -4.150404464553503e-10
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.0,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          0.9999998807907104
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          -4.150404464553503e-10,
+          0.9999998807907104
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    },
+    {
+      "width": 32,
+      "source": "trainer",
+      "ids": [
+        0,
+        44
+      ],
+      "buckets": [
+        25,
+        25
+      ],
+      "cosine": 0.1874999701976776,
+      "without_write": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": true
+      },
+      "rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          1.3125
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.0,
+        "tag_is_a": false
+      },
+      "release": {
+        "tagged": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "matrix": [
+          7.12890625,
+          2.0,
+          2.0
+        ],
+        "joint": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "payload_after_suffix": 2.0,
+        "tag_is_a": false
+      },
+      "weak_control": {
+        "tagged": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": true
+      },
+      "weak_rollback": {
+        "tagged": [
+          0.0,
+          7.0,
+          7.78125
+        ],
+        "matrix": [
+          7.0,
+          1.3125,
+          2.271484375
+        ],
+        "joint": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "payload_after_suffix": 7.78125,
+        "tag_is_a": false
+      }
+    }
+  ]
+}

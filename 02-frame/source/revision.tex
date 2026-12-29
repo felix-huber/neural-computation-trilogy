@@ -1,0 +1,70 @@
+\normalsize
+\section{Which positions must move with a write?}
+The last-write rule in Section~1 answers a query in a known frame. Now let the user correct earlier writes after the original stream has disappeared. Fix the frame schedule in advance. It must remain available, and edits may change assignments but never the schedule. A deletion makes the original write an identity at its original time. The resulting task differs from the later calculation where deleting a step also removes its decay. Translate each write to its physical cell using $P_t^{-1}$ and translate the final query using $P_T^{-1}$. These bijections preserve the edit budget. We can therefore work entirely in physical coordinates.
+
+Let $n$ writes address $q$ cells, each initially unset, using $d\ge2$ digits. A request may delete or replace up to $k$ distinct original positions, including changing the destination. Each request starts from the same unedited history and observes only the final map (a bounded-budget, fixed-schedule information model distinct from classical online retroactive data structures~\cite{retro}).
+
+\begin{prop}[Exact state for point revisions]
+For each cell retain the last $k$ writes with their positions and digits, or all writes if fewer. Also retain the digit of the next older write if present. Two histories answer every permitted request identically if and only if these records agree.
+\end{prop}
+\begin{proof}
+Ignore the originals at all touched positions. For each cell start with its newest untouched recorded write. If all $k$ dated writes were touched, every edit is spent. The older digit survives and every replacement is newer. If the record is exhausted without an older digit, use unset. Merge the replacements in their original order, comparing positions against the surviving dated write where needed.
+
+Conversely, fix a cell. Its ordinary read gives its latest digit $v$, or reports absence. Replace position $i$ by a write to this cell with digit $w\ne v$. The result is $w$ exactly when $i$ is at or after the last write. Thus the response function determines its date. Repeat after deleting that write, probing only positions still present. After $j<k$ deletions there is room for one more probe. After $k$ deletions the ordinary read reveals the older digit or absence. This recovers the record from the permitted answers.
+\end{proof}
+
+\lead{The position is observable.} Compare $A0,B0,A0,B0$ with $A0,B0,B0,A0$. Both cells have identical value histories. Even deleting any single write leaves the same map. Replace the third write by $A1$ instead. Only the first history ends with $A=1$. Any representation that keeps only the digits has lost the order needed to answer.
+
+\lead{Boundary.} Swaps that the user may revise, unknown past permutations, and arbitrary changes to a saved frame require additional state. A fixed frame schedule is side information. Its storage is excluded from this calculation.
+
+\subsection{The cost of choosing a correction later}
+Write $N_k(n)$ for the number of realizable records in the proposition. Any two different records have a distinguishing request. An enumeration therefore attains the exact fixed-width minimum $\lceil\log_2 N_k(n)\rceil$ bits with a shared decoder.
+
+\begin{prop}[Position cost]
+For fixed $q,d,k$ and increasing $n$,
+\[
+ \left\lceil\log_2 N_k(n)\right\rceil
+       =(q-1)k\log_2 n+O_{q,d,k}(1).
+\]
+\end{prop}
+\begin{proof}
+For $n\ge k$ all final $k$ global positions must occur in the record. At most $(q-1)k$ additional positions vary. The labels, digits and absence flags cost bounded space. Conversely, assign the last $k$ positions to one cell. Choose $(q-1)k$ earlier positions and in chronological order assign groups of $k$ to each other cell. Fill all remaining positions with the first cell. Even with identical digits these $\binom{n-k}{(q-1)k}$ records are distinct for sufficiently large $n$.
+\end{proof}
+
+\lead{Counting only feasible records.} Scan positions from newest to oldest. Record the cell and digit of each dated write. At the $k$th dated write to a cell also announce its older digit, or its absence. An announced digit is pending until an older position realizes it. An unmarked position must belong to a cell that has already announced an older digit. If any announcement is pending, satisfy the first pending cell in a fixed order. Otherwise allow the position only if some announcement has already been satisfied.
+
+This deterministic convention counts each record once. A pending cell can always take the current unmarked position. If a realization uses a different cell here, move that cell to the older position the pending cell would have used. Assign the respective fallback digits at their first unmarked occurrences. Subsequent occurrences are immaterial. Reject paths with any pending cell at the end.
+
+\lead{A working encoder.} Ignore optional unmarked repetitions when counting paths. For $i$ required positions and $j>0$ gaps allowing such repetitions, there are $\binom{n-i+j-1}{j-1}$ ways to distribute them. If $j=0$ require $n=i$. Rank by $(i,j)$, path and distribution. The decoder reverses these choices. At $q=7,d=10,n=2^{20}$ this gives 171, 308 and 573 bits for $k=1,2,4$. For $k=0$ and $n\ge q$, all $(d+1)^q-1$ nonempty maps occur, requiring 25 bits here. These are final record sizes. Working memory and time to rank are separate costs.
+
+\subsection{Deleting a step changes the frame of earlier errors}
+A physical address is one example of a quantity that must be transported. A change to a recurrent vector is another. Here deletion removes the entire update, including its decay. Keep the remaining maps fixed. For $s_i=g s_{i-1}+a_i$ with $g\ne0$, let $s$ be the original endpoint and $\delta_i=s_{\setminus i}-s$ the effect of deleting only step $i$.
+
+\begin{prop}[Composition of omissions]
+In exact arithmetic the endpoint after deleting a set $D$ of positions is
+\[
+ s_{\setminus D}=s+\sum_{i\in D}g^{-|\{j\in D:j>i\}|}\delta_i .
+\]
+\end{prop}
+\begin{proof}
+Delete in chronological order. Suppose earlier deletions have changed the input of step $i$ by $b$ and its untouched suffix acts as $z\mapsto uz+v$. The current endpoint displacement is $ugb$. Omitting $i$ changes it to $ub+\delta_i$. Thus every earlier effect is divided by $g$ each time a later step is removed.
+\end{proof}
+
+For an invertible linear part $A_i$ and an invertible suffix linear part $U_i$, the same argument transports the preceding displacement by $U_i A_i^{-1} U_i^{-1}$ before adding $\delta_i$. Applying the local inverse directly to a vector expressed in endpoint coordinates can give the wrong answer.
+
+\lead{Five frozen readers.} Each first-block probe used two fixed context writes and twelve editable writes. Calibration supplied the original endpoint and twelve single omissions. Each row counts masks on which at least one of seven winning digits differed from direct subsequence replay, among $5(2^{12}-13)=20{,}415$ remaining cases.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Reconstruction & Disagreements\\
+\midrule
+Transport the matrix and rebuild the eight slots & \textbf{0}\\
+Add single effects without correcting decay & 9,336\\
+Transport the matrix but keep the old slots & 19,802\\
+Rebuild slots and zero the matrix & 14,878\\
+Apply the transport formula directly to logits & 18,772\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The procedure retained per-event keys and values to rebuild the slots. Agreement with replay concerns winning digits. Floating-point states differed, and replay itself can be inaccurate. For $0<g<1$ the amplification grows with later deletions. Direct replay remains a baseline. See \texttt{FutureChoice/edits.py} and \texttt{LastWrite/codec.py} in the supplement for the numerical and finite examples respectively.
+

@@ -1,0 +1,50 @@
+
+\normalsize
+\section{Can every prefix pass and the implementation still fail?}
+Write $A0$ for assigning zero to $A$. Consider a log whose reader must return the latest value of each key, including an explicit unset symbol. The following two histories agree at \emph{every} prefix. Even an exhaustive test of ordinary rewind cannot tell them apart.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+History & After one & After two & Final map if write 2 becomes $A1$\\
+\midrule
+$A0,\ B0,\ A0$ & $(0,\bot)$ & $(0,0)$ & $(0,\bot)$\\
+$A0,\ B0,\ B0$ & $(0,\bot)$ & $(0,0)$ & $(1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last assignment is redundant on the original input. Changing what comes before it makes its destination observable. Repetition in Section~1 exposed a failure by changing the distribution of words. Here even testing every length fails until we change what a test is allowed to do.
+
+\begin{prop}[A complete test for the last writer]
+Suppose at least two digits are available. For any prefix of positive length, allow an ordinary read and, for length at least two, a repetition with its penultimate write replaced. The resulting response function determines the entire history.
+\end{prop}
+\begin{proof}
+The first prefix identifies its write. For each longer prefix read the ordinary map. For each populated key $a$ separately, replace the penultimate write by a write to $a$ with a digit different from its observed value. Exactly one tested key retains its value, namely the destination of the last write. Its ordinary value identifies the digit. Repeat for every prefix, starting each probe from the original history.
+\end{proof}
+In the two rows above, inspecting $A$ alone suffices. The construction uses the observed answer to choose a replacement that cannot pass accidentally. With $q$ keys, $d$ digits and length $n$, at most $n+q(n-1)$ complete-map observations identify any of $(qd)^n$ histories. An exact source-free archive for these tests therefore needs $\lceil n\log_2(qd)\rceil$ bits in the worst case.
+
+\lead{Exhaustive control.} With two keys, two digits and six writes there are 4,096 histories. Observing every ordinary prefix distinguishes 1,816 behaviors. Adding the replacement test distinguishes all 4,096. The supplement's \texttt{LastWrite/rewind.py} compares the reconstructed sequence with the source, including assignments that leave the map unchanged. The intervention changes the task. This count does not measure the failure rate of a trained network.
+
+
+\subsection{How many edits can a witness require?}
+The previous test can intervene at a special position. If the positions are unknown, a useful question is how many of them must be changed together. Fix a baseline computation and one alternative at each of $n$ positions. Let $f(u)$ be a scalar discrepancy over a field for the edit mask $u\in\{0,1\}^n$. Assume some mask fails, so $f$ is not identically zero.
+
+At cut $i$, form a matrix whose rows are prefixes of length $i$ and columns are the remaining suffixes. Its entry is $f(uv)$. Write $r_i$ for its rank. For $i>0$ let $s_i$ be the rank after keeping only prefixes ending in zero. Define
+\[
+  J=\{i:r_i>s_i\},\qquad L=\sum_{i=1}^n (r_{i-1}-s_i).
+\]
+Restricting the preceding matrix to suffixes beginning with zero gives this smaller matrix, hence $s_i\le r_{i-1}$.
+
+\begin{prop}[Support of a distinguishing test]
+Some failing mask uses only positions in $J$. In particular
+\[
+ \min_{f(u)\ne0}|u|_1 \ \le\ |J|\ \le\ L.
+\]
+\end{prop}
+\begin{proof}
+Start with any failing mask. Work from right to left. At a position outside $J$ the ordinary-ending rows span all rows. At the current suffix some ordinary-ending row must then have a nonzero entry. Replace the prefix by its index. Later positions remain fixed. Finally $r_0=r_n=1$, so $\sum_i(r_i-s_i)=L$. Each member of $J$ contributes at least one.
+\end{proof}
+
+\lead{When the implementation gives a bound.} Suppose a linear readout measures discrepancy in a $D$-dimensional state with a fixed nonzero start and two linear maps at each step. If every ordinary map is invertible, the reachable span cannot shrink. Whenever its dimension stays fixed, the ordinary image spans it, so that position lies outside $J$. At most $D-1$ positions can increase dimension.
+
+\lead{Where the shortcut ends.} The four-way product $f(u)=u_1u_2u_3u_4$ vanishes on every smaller edit. In \texttt{FutureChoice/order.py}, all 65,535 nonzero Boolean tables on four sites satisfy the bound over $\mathbb F_2$. In 1,033 cases the least edit count is positive and equals $L$. Computing ranks from the full table can itself require exhaustive access. This is a structural bound, with no claim of an efficient black-box search or of linear dynamics in the recurrent networks above.
+

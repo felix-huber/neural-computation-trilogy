@@ -1,0 +1,4 @@
+serial alternating 1 reversals median ratio 1.0 loss10 among gains 0
+serial displacement direction 119 / 175 checkpoint median 0.75 n 38 longer 79 shorter 96
+transfer alternating 2 reversals median ratio 1.0 loss10 among gains 1
+transfer displacement direction 62 / 82 checkpoint median 0.8333333333333334 n 16 longer 42 shorter 40

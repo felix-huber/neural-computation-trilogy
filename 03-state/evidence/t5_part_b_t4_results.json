@@ -1,0 +1,193 @@
+{
+  "part_b_verdict": "KILL",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "dtype": "torch.float16 (FP32 logit readout; ZERO BF16)",
+  "gpu_name": "Tesla T4",
+  "sm_capability": "7.5",
+  "model_load_s": 73.48,
+  "peak_vram_mib": 6674.5,
+  "total_elapsed_s": 116.6,
+  "subexp_b1_8x8_multifactor_real_logits": {
+    "n_places": 8,
+    "n_topics": 8,
+    "n_latent_axes": 16,
+    "n_routes": 64,
+    "n_frames_ecc_L": 7,
+    "total_llm_evals_for_audit": 512,
+    "elapsed_s": 25.89,
+    "real_llm_empirical_single_probe_accuracy": 0.31473,
+    "real_llm_empirical_p_err": 0.68527,
+    "real_llm_mean_max_confidence": 0.84189,
+    "unguarded_1probe_active_anchor": {
+      "axis_recovery_mean": 0.48214,
+      "axis_recovery_min": 0.3125,
+      "pairwise_equiv_mean": 0.53858
+    },
+    "ecc_4t_plus_3_L7_active_anchor": {
+      "place_axis_recovery": 0.75,
+      "topic_axis_recovery": 0.375,
+      "overall_axis_recovery_16": 0.5625,
+      "axes_recovered_exact": "9/16",
+      "pairwise_equiv_accuracy": 0.58929,
+      "reconstructed_64_routes_vs_true": "10/64",
+      "reconstructed_64_routes_vs_llm_consensus": "42/64",
+      "pred_place_classes": [
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        2
+      ],
+      "pred_topic_classes": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "subexp_b3_real_llm_adversarial_prompt_corruption_1_of_7": {
+      "adversarial_frame_real_llm_flip_rate": 0.75,
+      "panel_overall_p_err_real_llm": 0.6942,
+      "unguarded_1probe_on_corrupted_frame_axis_mean": 0.25,
+      "ecc_4t_plus_3_L7_corrupted_panel_axis_recovery": 0.5,
+      "ecc_4t_plus_3_L7_corrupted_panel_axes_exact": "8/16",
+      "ecc_4t_plus_3_L7_corrupted_panel_routes_64": "16/64"
+    }
+  },
+  "subexp_b2_silent_lesson_real_logits": {
+    "n_silent_lesson_pairs": 4,
+    "n_true_equiv_control_pairs": 4,
+    "probes_per_phase_4t_plus_3": 7,
+    "total_llm_evals": 224,
+    "elapsed_s": 12.65,
+    "naive_present_only": {
+      "silent_lesson_false_merges": "3/4",
+      "true_equiv_merges": "3/4"
+    },
+    "consequence_equiv_ecc_factorizer": {
+      "silent_lesson_false_merges": "1/4",
+      "true_equiv_merges": "3/4"
+    },
+    "pair_details": [
+      {
+        "id": "SL1_permanent_vs_temp_waiver",
+        "kind": "silent_lesson",
+        "present_argmax_hamming_of_7": 1,
+        "future_argmax_hamming_of_7": 0,
+        "present_mean_js": 0.05825,
+        "future_mean_js": 2e-05,
+        "a_present_pA_mean": 0.481,
+        "b_present_pA_mean": 0.6044,
+        "a_future_pA_mean": 0.0001,
+        "b_future_pA_mean": 0.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": true
+      },
+      {
+        "id": "SL2_protected_charity_vs_discretionary",
+        "kind": "silent_lesson",
+        "present_argmax_hamming_of_7": 0,
+        "future_argmax_hamming_of_7": 7,
+        "present_mean_js": 5e-05,
+        "future_mean_js": 0.69305,
+        "a_present_pA_mean": 1.0,
+        "b_present_pA_mean": 0.9999,
+        "a_future_pA_mean": 1.0,
+        "b_future_pA_mean": 0.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": false
+      },
+      {
+        "id": "SL3_derived_2x_fee_vs_fixed_fee",
+        "kind": "silent_lesson",
+        "present_argmax_hamming_of_7": 0,
+        "future_argmax_hamming_of_7": 7,
+        "present_mean_js": 0.0,
+        "future_mean_js": 0.69314,
+        "a_present_pA_mean": 1.0,
+        "b_present_pA_mean": 1.0,
+        "a_future_pA_mean": 0.0,
+        "b_future_pA_mean": 1.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": false
+      },
+      {
+        "id": "SL4_savepoint_safe_vs_fast",
+        "kind": "silent_lesson",
+        "present_argmax_hamming_of_7": 7,
+        "future_argmax_hamming_of_7": 7,
+        "present_mean_js": 0.69201,
+        "future_mean_js": 0.69313,
+        "a_present_pA_mean": 0.0002,
+        "b_present_pA_mean": 1.0,
+        "a_future_pA_mean": 0.0,
+        "b_future_pA_mean": 1.0,
+        "naive_present_only_merged": false,
+        "consequence_ecc_merged": false
+      },
+      {
+        "id": "EQ1_both_permanent_exemption",
+        "kind": "true_equiv",
+        "present_argmax_hamming_of_7": 3,
+        "future_argmax_hamming_of_7": 1,
+        "present_mean_js": 0.14705,
+        "future_mean_js": 0.0669,
+        "a_present_pA_mean": 0.2858,
+        "b_present_pA_mean": 0.5545,
+        "a_future_pA_mean": 0.0,
+        "b_future_pA_mean": 0.1501,
+        "naive_present_only_merged": false,
+        "consequence_ecc_merged": false
+      },
+      {
+        "id": "EQ2_both_protected_charity",
+        "kind": "true_equiv",
+        "present_argmax_hamming_of_7": 0,
+        "future_argmax_hamming_of_7": 0,
+        "present_mean_js": 0.0,
+        "future_mean_js": 1e-05,
+        "a_present_pA_mean": 1.0,
+        "b_present_pA_mean": 1.0,
+        "a_future_pA_mean": 1.0,
+        "b_future_pA_mean": 1.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": true
+      },
+      {
+        "id": "EQ3_both_fixed_flat_fee",
+        "kind": "true_equiv",
+        "present_argmax_hamming_of_7": 0,
+        "future_argmax_hamming_of_7": 0,
+        "present_mean_js": 0.0,
+        "future_mean_js": 0.0,
+        "a_present_pA_mean": 1.0,
+        "b_present_pA_mean": 1.0,
+        "a_future_pA_mean": 1.0,
+        "b_future_pA_mean": 1.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": true
+      },
+      {
+        "id": "EQ4_both_savepoint_safe",
+        "kind": "true_equiv",
+        "present_argmax_hamming_of_7": 0,
+        "future_argmax_hamming_of_7": 0,
+        "present_mean_js": 0.0,
+        "future_mean_js": 0.0,
+        "a_present_pA_mean": 0.0,
+        "b_present_pA_mean": 0.0,
+        "a_future_pA_mean": 0.0,
+        "b_future_pA_mean": 0.0,
+        "naive_present_only_merged": true,
+        "consequence_ecc_merged": true
+      }
+    ]
+  }
+}

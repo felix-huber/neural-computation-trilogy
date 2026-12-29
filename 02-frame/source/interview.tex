@@ -1,0 +1,29 @@
+
+\section{Which operation travels with a symbol?}
+Paper I recovered a bijection from 70 opaque symbols to seven keys and ten digits. We can now translate each write into a common frame. Before retiring the original machine, we must establish which operations the translation preserves.
+
+\lead{Validate the names.} A trusted checker accepts a seven-write packet only if it covers each key once and all digits agree with the proposed translation. Give each symbol its signature of packet memberships. Equal signatures hide a swap. Seventeen packets cannot give 70 distinct signatures. At most one is empty and 17 have weight one, so at least $17+2(70-18)=121$ incidences are needed. Only 119 fit.
+
+Eighteen suffice. Label packets by $\mathbb Z_{17}$ and $\infty$. For key $i=0,\ldots,6$, start with the nine pairs
+\[
+   (\infty,i),\qquad (i+j,i-j)\pmod {17}\quad (1\le j\le8).
+\]
+Split the pair at $j=4$ into singletons. Assign the ten blocks to the ten digits. Each key occurs once per packet. Pair midpoints identify keys and all fourteen singleton endpoints differ. Distinct signatures force the translation. The checker rejected all $50\binom{70}{2}=120{,}750$ single swaps.
+
+\lead{A perfect audit can leave the rule unknown.} First, last, minimum and maximum agree whenever a key occurs once. All $4^7$ per-key policies therefore pass the same audit. Ask a trusted reference about $(1,8)$ and $(8,1)$ at each key. The two replies are respectively $(1,8)$, $(8,1)$, $(1,1)$ and $(8,8)$. Pack the fourteen probes into five seven-write requests, using distinct keys in each request and padding with other keys. Exhaustive evaluation separates all 16,384 policies.
+
+\lead{Why five?} In a fixed schedule, a key needs four occurrences. Three in one request yield at most three distinct replies. Splitting three across requests allows at most one comparison. Four requests would use all 28 positions, forcing every key to occur four times, either together or in two pairs. Even groups cannot fill a packet of seven.
+
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Whole histories correct at depth & 1 & 2 & 4 & 8 & 16\\
+\midrule
+Assume last write wins & 1,052 & 63 & 1 & 0 & 0\\
+Use the five reference replies & 3,200 & 3,200 & 3,200 & 3,200 & 3,200\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We sampled one policy per dictionary for a separate test of 16,000 histories. Repeated writes combine inside a transaction. Release merges the result and rollback drops it. A chronological journal checks every read.
+
+\lead{What travels?} One write to empty state distinguishes different dictionaries. Two writes can distinguish different rules. Ranking the permutation and appending fourteen rule bits requires $\lceil\log_2(70!\,4^7)\rceil=347$ bits at fixed width. The record occupies 44 bytes. The shared interpreter has 2,281 source bytes. Live values and the stack cost extra. On the last-write panel the direct dictionary was slightly faster. The gain here is recovering an unknown translation.

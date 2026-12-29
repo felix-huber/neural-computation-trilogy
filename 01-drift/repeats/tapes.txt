@@ -1,0 +1,8 @@
+serial 72001 gains 34 reversals 12 median 2.6703
+serial 72002 gains 33 reversals 12 median 2.4475
+serial 72003 gains 34 reversals 12 median 2.6165
+serial reversals on all four tapes 11 ['deltaproduct_2_a4_c5_s29.pt', 'deltaproduct_2_a5_c3_s17.pt', 'deltaproduct_2_a5_c3_s29.pt', 'deltaproduct_2_a5_c3_s43.pt', 'deltaproduct_2_a5_s17.pt', 'deltaproduct_2_a5_s29.pt', 'deltaproduct_2_a5_s43.pt', 'deltaproduct_2_s4_c3_s29.pt', 'path_a5_c3_s17.pt', 'path_a5_s43.pt', 'spin_a4_c5_s29.pt']
+transfer 72001 gains 14 reversals 6 median 2.51
+transfer 72002 gains 14 reversals 6 median 2.5743
+transfer 72003 gains 15 reversals 7 median 2.2919
+transfer reversals on all four tapes 6 ['householder_3_a5_c5_s701', 'householder_3_a5_c5_s702', 'householder_3_s4_c5_s702', 'householder_3_s4_c5_s703', 'spin_a4_c5_s702', 'spin_a5_c5_s703']

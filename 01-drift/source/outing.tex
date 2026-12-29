@@ -1,0 +1,38 @@
+
+\normalsize
+\section{How far away is the first disagreement?}
+Two families receive the same recommendation, a castle. Only one brings children. Move the departure later. The family without children now gets the caf\'e, the other the park. A test that asked only where to go would have missed the distinction.
+
+We use a small six-switch decision planner. Six flags describe Grandma joining, rain, children, a tight budget, no car and a late start, in that bit order, least significant first. The highest effective score wins, with ties resolved in the order museum, castle, park, caf\'e. There are two tied worlds. The rules are fixed throughout. This is a finite test of a program, with no claims about family preferences.
+
+\lead{The shortest test.} Let $f(x)$ denote the winner. Group worlds first by $f$. At each round replace a world's label by the tuple of its old label and the labels reached by each named edit in order. Two labels agree after $d$ rounds exactly when no sequence of at most $d$ edits separates the worlds. Indeed, a nonempty sequence starts with a named edit and leaves at most $d-1$ more. This also constructs a shortest witness by following a disagreeing successor to an earlier round.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Maximum edits & 0 & 1 & 2 & 3\\
+\midrule
+Distinct profiles among 64 worlds & 4 & 28 & 57 & 64\\
+Unseparated pairs among 2,016 & 651 & 113 & 9 & 0\\
+Pairs first separated at this depth & 1,365 & 538 & 104 & 9\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We checked the counts separately for toggles and assignments to either value. Exhaustive terminal maps give the same counts as refinement. There are $2^6$ toggle masks and $3^6$ assignment maps, since each field is untouched, set or cleared. Intermediate responses are covered by including every prefix.
+
+\lead{One of the nine pairs.} Begin with rain and a tight budget in both worlds. In the second, Grandma and the children also join. Toggle Grandma, then rain, then late start. Each row gives the output after that prefix.
+\begin{center}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Last change & World 10 & World 15\\
+\midrule
+None & Caf\'e & Caf\'e\\
+Grandma & Caf\'e & Caf\'e\\
+Rain & Park & Park\\
+Late start & Caf\'e & Park\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The rows agree on all $1+6+15=22$ masks through weight two. This exhausts shorter tests because toggles commute and cancelling pairs do nothing. Paper II transports the edits; Paper III prices selective undo on the same planner.
+
+\lead{Reverse the test.} Fix the legitimate inputs and vary a change that is later cancelled. Keep a third execution that never made the change. Comparing only two cancelled runs without an uninterrupted reference can reward a shared error.

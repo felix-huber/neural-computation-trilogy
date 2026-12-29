@@ -1,0 +1,37 @@
+
+\section{The last interview}
+Suppose a failing machine is about to disappear. Can its wrong answers teach a replacement how to read its inputs? The choice of test determines what survives.
+
+\lead{Hide the alphabet.} For each of 50 frozen two-pass networks, independently permute 70 symbols encoding seven keys and ten digits. Each test writes seven symbols into each of two banks and asks for the digits in named key order. The primary test uses the same packet in both banks and asks for release. The extractor sees only symbols and replies, with the bijection constraint supplied.
+
+Count the occurrences of symbol $u$ in packet $t$ as $X_{tu}$. Set $Y_{t,(k,d)}=1$ if the machine replies $d$ at key $k$, zero otherwise. Find a single dictionary by solving
+\[
+  \widehat\pi=\arg\max_{\pi\ {\rm bijective}}
+     \sum_{u=1}^{70}(X^\top Y)_{u,\pi(u)}.
+\]
+Our primary comparison used 640 packets per model. Repeating the same ten packets recovered zero complete dictionaries. Repartitioning the same symbols every ten packets recovered all 50. Choosing the best meaning for each symbol independently recovered 39.
+
+\lead{Remove every correct reply.} In an exploratory split, start each history with seven distinct keys, then issue seven writes whose keys may repeat. Take the first 256 release replies per model. The grader removes correct replies. The extractor sees only the second batch of writes and the remaining replies. Of 12,386 wrong answers, 52,138 of 86,702 individual digits were right.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Evidence for the assignment & Meanings recovered & Full dictionaries\\
+\midrule
+All first-half replies & 3,500/3,500 & 50/50\\
+Failed replies alone & 3,500/3,500 & 50/50\\
+Same failures, paired with the next reply & 55/3,500 & 0/50\\
+Same failures, paired with the previous reply & 38/3,500 & 0/50\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both cyclic shifts keep the replies and their frequencies intact. They break the link between a write and the answer it helped produce. Keeping all replies removes the need for a grader to select failures.
+
+\lead{Disconnect the machine.} On the remaining 256 histories per model, score both rollback and release, all fourteen digits together. The original networks passed 364 of 12,800 pairs. A fresh interpreter with the recovered dictionary and a supplied last-write rule passed all 12,800. A dictionary given the true meanings did equally well.
+
+\lead{What can an interview certify?} Let $Q(m)$ be the replies of candidate machine $m$ and $F(m)$ its required future behavior. A decoder of $F$ from $Q$ exists exactly when
+\[
+  Q(m)=Q(m')\ \Longrightarrow\ F(m)=F(m').
+\]
+Necessity follows by applying the decoder. For sufficiency, take any representative of each observed reply class. The implication makes its future independent of the choice. Our matching result is empirical. Paper II gives two rules no complete-write interview can separate.

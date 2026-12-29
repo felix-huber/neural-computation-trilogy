@@ -1,0 +1,26 @@
+{
+  "sealed_inputs_sha256": "1473b241403b49e970a4c54cf21d727902529bc845165d37cdab347a7e3641be",
+  "n_sealed": 640,
+  "model_meta": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "gpu_name": "Tesla T4",
+    "cuda_capability": [
+      7,
+      5
+    ],
+    "dtype": "4bit_nf4_fp16_compute",
+    "bf16_used": false,
+    "load_s": 59.45
+  },
+  "selected_armA_variant": "reason",
+  "selected_armB_k": 4,
+  "embedding_extraction_s": 300.18,
+  "armA_wall_s": 2135.81,
+  "armA_total_tokens": 641795,
+  "armB_wall_s": 797.02,
+  "armB_total_tokens": 627238,
+  "learned_arms_all5_rollout_wall_s": 47.14,
+  "independent_replay_exact": "640/640",
+  "total_sealed_wall_s": 3341.62
+}

@@ -1,0 +1,22 @@
+
+\subsection{Transporting the edits with the table}
+In the bit order just defined, the six flags run from least to most significant. Encode museum, castle, park and caf\'e as $0,1,2,3$. For the fixed six-switch rules the following sixteen bytes, in hexadecimal, encode every recommendation.
+\begin{center}
+\texttt{05 05 fa fa 0a 0a fa fa ff ca fe fa fa ca fa fa}
+\end{center}
+For byte array $T$ indexed from zero and active word $x$, read
+\[
+ f(x)=\left\lfloor T_{\lfloor x/4\rfloor}/4^{x\bmod 4}\right\rfloor\bmod 4.
+\]
+Only the active word changes at runtime. The 16 bytes are common to every instance. They suffice for the table, with no minimality claim about the program. A single byte-aligned instance plus its own copy uses 17 bytes before code and metadata.
+
+\lead{Transport the edit.} Suppose the new implementation stores $z=\pi x$ for a permutation of the six coordinates. It must decode $f(\pi^{-1}z)$ and toggle by $\pi m$ when the old mask is $m$. Indeed
+\[
+ \pi^{-1}(z\mathbin{\oplus}\pi m)=x\mathbin{\oplus}m .
+\]
+Induction carries the identity through every sequence. Holding the decoder fixed after transporting only the commands can invalidate even the initial recommendation. In the original order we compared packed reads with the scoring program for all $64\times64$ world--mask pairs. All 4,096 agreed. This enumeration revisits the same 64 terminal worlds.
+
+\lead{What was lost in translation?} A pairwise approximation omits the three-way interaction of Grandma, rain and a late start. With just these flags set, the museum and caf\'e scores change from 59 and 108 to 87 and 86. The winner switches. Across all worlds, omitting the interaction changes eight score vectors and four winners. Omitting only the budget penalty changes sixteen score vectors and zero winners. Thus one simplification is exact for every future recommendation under these edits, even though it fails as soon as the user requests the scores.
+
+\lead{What must travel?} The table encodes the rule. The six bits encode the situation. Replacing each world with one representative for its current winner reproduces all 64 immediate answers but loses 60 future profiles. The four winner classes have sizes 10, 4, 25 and 25. Keeping the winner verbatim takes two bits and can require five more for an index within a class. A joint encoding needs just six. Paper III asks how many \emph{previous} bits must travel as well.
+

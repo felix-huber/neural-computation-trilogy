@@ -1,0 +1,42 @@
+
+\subsection{The exact price of a wrong observation}
+\small Each observation starts from the original world. An adversary can substitute arbitrary digits on at most $t$ calls, including repeated calls. Count every call.
+
+\begin{prop}[A fixed list for every error budget]
+For each integer $t\ge1$, the shortest fixed list that always identifies the editable behavior has length
+\[
+                        \boxed{Q_{\rm fixed}(t)=4t+3.}
+\]
+One periodic list works for all positive budgets. For $1\le t\le24$ a different list attains the same bound without repeating a point.
+\end{prop}
+\begin{proof}
+Put $d=2t+1$. Two response words must differ in at least $d$ places. Otherwise splitting their disagreements produces a transcript within $t$ substitutions of both. Conversely this distance makes the radius-$t$ neighborhoods disjoint.
+
+The three product comparisons above require at least $d$ occurrences of each parity for each of $u,v,u+v$. At length $2d$ all three cuts must be balanced. The first two imply $n_{01}=n_{10}$, while the last requires $n_{01}+n_{10}=d$, odd. Hence the length is at least $2d+1$.
+
+Repeat these eight offsets in order, reading each two-digit entry as $(u,v)$.
+\[
+                   02,\ 63,\ 56,\ 73,\ 42,\ 81,\ 90,\ 39.
+\]
+Direct enumeration of the 7,140 profile pairs gives the following finite witnesses. The last row uses the first three points again.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Calls & Minimum distance & Pairs at minimum & Next distance\\
+\midrule
+7 & 3 & 77 & 4\\
+8 & 4 & 218 & 5\\
+11 & 5 & 77 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=2j+1$ take $j$ cycles and the seven-call prefix. For $t=2j+2$ take $j$ cycles and the eleven-call prefix. Each pair gains at least $2t+1$ differences. For distinct points, \texttt{independent.py} checks all 24 prefix minima of \texttt{cycle.json}.
+\end{proof}
+\lead{When can we omit the rest of the list?} We may want to reproduce the full decoder even when its error assumption fails. Let $e$ be the fewest mismatches so far and $r$ the remaining calls. If all digit suffixes are admissible, stop exactly when
+\[
+           e>t \quad\text{(refuse)}\qquad\text{or}\qquad e+r\le t \quad\text{(accept)}.
+\]
+In the first case no profile can recover. In the second, a minimizing profile survives every suffix and distance ensures uniqueness. Otherwise match that profile on all remaining calls or disagree on all. One suffix accepts it and the other cannot. No earlier decision based on that prefix preserves the decoder on both. This statement concerns the decoder, even if it is wrong about the world.
+
+\lead{Scope.} The seven retained bits are unchanged. Repetitions count separately. A persistent parser fault may corrupt many calls. The companion \texttt{Stop.lean} checks the stopping argument, parity bound and periodic arithmetic given the finite distances. No noisy adaptive optimum is claimed.
+

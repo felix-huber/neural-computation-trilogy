@@ -1,0 +1,341 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006964}
+\usepackage[colorlinks=true,allcolors=sea,pdfauthor={Felix Huber},pdftitle={Keep the State: What Must Survive Rollback, Machine Unlearning and Stateful Revision}]{hyperref}
+\setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1}\enspace}
+\newcommand{\capline}[2]{\par{\small\textbf{\color{sea}#1}\enspace #2\par}}
+\newtheorem{prop}{Proposition}
+\pagestyle{myheadings}\markright{\small\color{ink}Keep the State\hfill Felix Huber\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\huge\bfseries Keep the State\par}
+\vspace{3pt}
+{\large What Must Survive Rollback, Machine Unlearning and Stateful Revision\par}
+\vspace{4pt}
+Felix Huber\par\vspace{2pt}
+{\footnotesize\color{sea}\sffamily RELIABLE NEURAL COMPUTATION\quad / \quad III\enspace CONSTRUCTION\par}
+{\footnotesize\color{ink}\copyright\ 2026 Felix Huber\enspace$\cdot$\enspace Manuscript: MITNC-1.1\enspace$\cdot$\enspace Code \& Lean (MIT): \href{https://github.com/felix-huber/neural-computation-trilogy}{\texttt{github.com/felix-huber/neural-computation-trilogy}}}
+\end{center}
+\vspace{-4pt}
+\begin{abstract}
+When can a machine answer, and when can it discard the evidence? A system can match every present output yet fail when an abandoned branch is rolled back, a new lesson arrives (continual learning), or a multi-step investigation continues---a deterministic state-equivalence obstruction relevant to exact machine unlearning (distinct from approximate neural deletion). We formalize \emph{continuation equivalence} across online-learning rollback, planning, sequential investigation, human-written English and GPU execution. On our \emph{Silent Lesson} witness, 64 ridge learners identical on every present query produce 64 distinct binary16 answers after one shared lesson; weights-only rollback passes 0/256 interrupted fits versus 241/256 (original) and 244/256 (refit) when inverse precision is restored. In a six-switch planner, restoring active flags recovers 64/64 current winners while 18/384 next toggles fail without interaction rules, and undoing one overwritten field chosen later requires in the worst case 4 old bits before and 6 bits after one further edit. Extending continuation equivalence to horizon-$h$ optimal policies ($\forall z,\bigcap_{s:\sigma(s)=z}\mathcal{O}_h(s)\neq\varnothing$) yields exact two-step regret $3/16$ (0b), $1/8$ (1b) and $0$ (2b), plus a three-XOR non-Helly counterexample. On 640 sealed SCONE Tangrams episodes over frozen \texttt{Qwen2.5-7B-Instruct}, a trained three-seed reversible-ledger ensemble (\texttt{E}, 70.63\%, 452/640) beats a shared-trunk no-ledger ensemble (\texttt{E$-$}, 60.63\%, $+10.00$\,pp, $p=6.15\times 10^{-11}$) and a last-op plus latest-outstanding-deletion memory (\texttt{D}, 66.72\%, $+3.91$\,pp, $p=0.00223$), dropping $-13.91$\,pp overall ($-48.63$\,pp on 183 changed-primitive episodes) when historical bindings are rotated. Separately, autonomous 18M-parameter control (3/3 non-quote, 2/3 full), consequence-gated GPU memoization ($20.27\times$ CUDA-Graph) and fused Triton $\mathrm{Spin}(4)$ scans quantify the architectural and hardware costs.
+\end{abstract}
+
+\begin{center}\small
+{\sffamily\bfseries\color{ink}Present equivalence versus consequence equivalence across four regimes}\par
+\vspace{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.19\linewidth}p{.22\linewidth}p{.26\linewidth}p{.24\linewidth}@{}}
+\toprule
+Regime & Present-only state & Consequence-preserving & Verified separation\tabularnewline
+\midrule
+\raggedright Learning (Silent Lesson) & \raggedright Weights only: 0/256 & \raggedright Weights + precision: 244/256 & \raggedright 64$\to$64 binary16 after 1 lesson\tabularnewline
+\raggedright GPU memoization (16K) & \raggedright Output cache: 12/12 corrupt & \raggedright Consequence gate: 0/12 corrupt & \raggedright 0 vs.\ 11,470 err; 20.27$\times$ (graph)\tabularnewline
+\raggedright Human language ($N=640$) & \raggedright Shared, no ledger (\texttt{E$-$}): 60.63\% & \raggedright Reversible ledger: \colorbox{sea!12}{\textbf{70.63\%}} & \raggedright $+10.00$\,pp ($p=6.15\times10^{-11}$)\tabularnewline
+\raggedright Policy ($h=2$) & \raggedright 0 bits (same $a_1^*$): $3/16$ regret & \raggedright 2 bits ($\bigcap\mathcal{O}_2\neq\varnothing$): $0$ regret & \raggedright Exact DP; 3-XOR non-Helly\tabularnewline
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Figure 1.}{Four separations between preserving the current answer and preserving what future revisions, lessons, instructions or investigations require. Offline verification (\texttt{verify.py}) recomputes the finite witnesses, exact rational DP and paired statistical tests from local evidence, and matches archived aggregate receipts for neural and GPU evaluations.}
+
+\lead{Why the next lesson matters.} Scalar ridge regression with unit penalty and $j$ copies of $(1,0)$ predicts zero everywhere. One common lesson $(1,1)$ yields $1/(j+2)$ at $x=1$, distinguishing every $j$. A machine that discards update curvature while keeping weights preserves every present answer and fails on the next update. The rest of this paper applies the same test---what can still change a permitted future?---to rollback, learning, decision revision, sequential investigation, human language and GPU execution.
+
+\section{When histories may share a state}
+
+Let $h$ denote a history of commands from a fixed initial state. For a continuation $c$, let $F_h(c)$ be the sequence of observable responses produced \emph{during} $c$, including errors so that every continuation is defined. Two histories are equivalent when $F_h(c)=F_{h'}(c)$ for every finite $c$. This is the continuation criterion underlying the Myhill--Nerode construction \cite{nerode}, applied here to a machine with outputs. Predictive state representations \cite{psr} and causal states \cite{causal} likewise characterize state through future tests, and forward simulation \cite{simulation} lifts the requirement to concrete implementations.
+
+\lead{Continuation independence.} Fix the task and its permitted continuations $\mathcal C_{\mathrm{adm}}$. Operation $a$ should map logical state $s$ to $T_a(s)$. Capture the machine state $\hat s$ at the end of the command, before revealing the continuation, and write $\operatorname{Obs}$ for the response sequence. A transition is observationally complete when
+\[
+\boxed{\displaystyle \forall c\in\mathcal C_{\mathrm{adm}},\quad
+  \operatorname{Obs}(\hat s,c)=\operatorname{Obs}(T_a(s),c).}
+\]
+With an encoder $E$, physical transition $K_a$ and decoder $D$, an implementation may compress or defer work whenever $D(K_a(E(s)))\equiv_{\mathcal C_{\mathrm{adm}}}T_a(s)$ after every step.
+
+\begin{prop}[A bound for nested undo]
+Suppose a deterministic machine stores one value from an alphabet of size $m\geq2$, saves it on a stack of depth at most $d$, and subsequently reads, overwrites, releases or rolls back. At fixed depth $d$ it needs at least $m^{d+1}$ distinguishable states. If all depths are reachable and an empty-stack rollback yields a distinct error, the exact minimum is $\sum_{j=0}^{d}m^{j+1}$ states (assuming overflow reports an error and leaves state unchanged).
+\end{prop}
+\begin{proof}
+Every tuple consisting of a live value and $j$ ordered saved values is reachable by alternating writes and saves, ending with a write. Reading once and repeating rollback followed by read exposes the tuple from newest to oldest, and distinguishes depths by the first empty-stack error. Two histories mapped to the same deterministic state would produce the same response sequence, proving the lower bound. Conversely, the tuple itself suffices: write replaces entry 1, save duplicates entry 1, rollback drops entry 1, and release drops entry 2, reporting errors at boundaries.
+\end{proof}
+
+\lead{Why average next-token loss hides state failures.} Give two histories differing in a saved value (say 17 versus 19 behind a live value 21) equal probability. If a single scored token distinguishes their rollback answers and all other predictions match, merging the histories adds at least $-\tfrac12\log p-\tfrac12\log(1-p)\geq\log 2$ nats. Over 4,096 scored tokens, optimal perplexity rises by only $100(2^{1/4096}-1)\%=0.0169\%$, while a deterministic reader fails half the rollbacks.
+
+\begin{prop}[One bit of observable memory]
+Suppose a writer sees two independent fair bits: $X$ (frequent convention) and $Y$ (saved rollback value). A reader sees one bit $M$ after a cut and is then queried for $X$ with probability $p\in(\tfrac12,1)$ and for $Y$ otherwise. Every predictor minimizing expected log loss preserves $X$ exactly and leaves $Y$ at chance.
+\end{prop}
+\begin{proof}
+Measure loss in bits and write $u=H(X\mid M)$, $v=H(Y\mid M)$. Since $X,Y$ contain two independent bits and $M$ conveys at most one, $u+v\ge H(X,Y\mid M)=2-H(M)+H(M\mid X,Y)\ge 1$. Hence $pu+(1-p)v=(1-p)(u+v)+(2p-1)u\ge 1-p$. Storing $X$ attains the bound, and equality forces $u=0$ and $v=1$.
+\end{proof}
+
+\lead{Ownership is part of the state.} A rollback is complete only if every permitted continuation behaves as if the abandoned branch had never run. Consider $A\gets 7$, $\mathrm{save}$, $[B\gets 2]$, $\mathrm{rollback}$, $\mathrm{read}(A)$, $\mathrm{read}(B)$, with intended answers $(7,0)$. In an indexed bucket memory storing a value alongside a separate key tag, writing $B$ to $A$'s bucket replaces both; rolling back only the value restores $7$ under $B$'s tag, returning $(0,7)$. Even in distinct buckets, a subsequent weak write ($32$ at strength $1/32$, below a $0.05$ tag threshold) exposes the stale tag in 4/4 cases. Saving and restoring tags with values resolves all 12 cases (Table~1).
+
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Placement (64-dim keys) & Separate tag & Matrix scan & Tag saved with value\\
+\midrule
+Different buckets & $(7,0)$ & $(7,0)$ & $(7,0)$\\
+Same bucket, orthogonal keys & $(0,7)$ & $(7,0)$ & $(7,0)$\\
+Same bucket, cosine $3/16$ & $(0,7)$ & $(7,1.3125)$ & $(7,0)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 1.}{Reads after rollback on supplied CPU scan operations. The tag error recurs in all eight same-bucket counterexamples across two key generators and widths 32 and 64. Matrix interference ($7\langle k_A,k_B\rangle=1.3125$) occurs even without the abandoned write, separating branch restoration from lookup interference.}
+
+\lead{A hidden backup can mask a broken rollback.} In a separate control, corrupting the inverse update matrix during rollback still returned 6/6 correct immediate answers, yet passed 0/6 on state, logits and the next update once an evaluator's backup copy was removed. Evaluating rollback therefore requires testing post-rollback updates without an external shadow copy.
+
+\section{What must a learner restore? The Silent Lesson}
+
+Neel et al.~\cite{delete} distinguish statistical guarantees for a learner's full state after deletion from guarantees for its observable output; subsequent work documents reversibility and plasticity collapse in neural unlearning \cite{relearn,plasticity}. We ask a deterministic question for an online linear learner \cite{fast,deltanet,precond,kalmandn}. Fix features in $\mathbb R^d$, penalty $\lambda>0$ and scalar targets:
+\[
+  \Lambda=\lambda I+\sum_i x_i x_i^\top,\qquad
+  b=\sum_i x_i y_i,\qquad w=\Lambda^{-1}b .
+\]
+A lesson $(x,y)$ adds $xx^\top$ to $\Lambda$ and $xy$ to $b$; a query $q$ returns $q^\top w$. Streaming linear prediction already carries quadratic space lower bounds \cite{streaminglb}.
+
+\begin{prop}[One lesson suffices]
+Allow every feature vector, real target and query. Two histories are equivalent under all future lessons and queries if and only if their pairs $(\Lambda,b)$ coincide. If the pairs differ, one common lesson followed by a query separates them.
+\end{prop}
+\begin{proof}
+Equal statistics remain equal under every common update. Conversely, suppose two learners agree on every query after every single lesson. For any desired readout $u$, set $x=\Lambda u-b$ and $y=1+x^\top u$ using the first learner's statistics. Then $(\Lambda+xx^\top)u=b+xy$, so the first learner's unique updated weight vector is $u$. Agreement on all queries forces the second learner to output $u$, so $\Lambda' u-b'=x=\Lambda u-b$. Setting $u=0$ identifies $b$; setting $u=e_j$ identifies every column of $\Lambda$.
+\end{proof}
+
+\lead{One lesson separates 64 learners in binary16.} Start with $\Lambda=I_d$ and $b=0$. For each pair $i<j$, choose $\sigma_{ij}\in\{-1,+1\}$ and present the zero-target lesson $(e_i+\sigma_{ij}e_j,0)$. Then $b=0$, $\Lambda_{ii}=d$ and $\Lambda_{ij}=\sigma_{ij}$ for $i\neq j$. Every precision matrix is positive definite, and all $2^{d(d-1)/2}$ learners predict zero everywhere ($d(d-1)/2$ bits required; 2,016 bits at $d=64$). At $d=4$, fix $x=(1,5,7,9)^\top/16$, give all 64 learners the single shared lesson $(x,1)$, and query $x$. The updated answer is $x^\top\Lambda^{-1}x/(1+x^\top\Lambda^{-1}x)$. Exact rational arithmetic separates all 64 learners with minimum gap $1/9{,}678$, and all 64 remain distinct after rounding to binary16 with minimum gap $1/8{,}192$ (Table~2).
+
+\begin{center}\small
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Readout on $d=4$ Silent Lesson witness & Distinct answers & Minimum separation\\
+\midrule
+Before the shared lesson (every query) & 1 & 0\\
+After $(x,1)$, exact rational arithmetic & 64 & $1/9{,}678$\\
+After rounding the final scalar to binary16 & 64 & $1/8{,}192$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 2.}{Exact rational normal-equation solves across all 64 sign assignments. The checker verifies each rounding interval against its neighboring binary16 values. Only the final scalar is rounded; accumulating statistics in half precision is not certified by this witness.}
+
+\lead{A lesson that leaves predictions unchanged.} We test whether restoring readout weights $W$ without inverse precision $P=\Lambda^{-1}$ restores learning capacity in a frozen 16-feature network (three hidden layers of width 192, trained on 76,800 nonlinear basis tasks) across 256 new competing pairs $(A,B)$ ($\lambda=0.003$, eight examples per task, relative Frobenius error $<0.10$ on 24 held-out inputs, transaction commands supplied). In Schedule~1, an untrained readout observes eight inputs of $B$ with zero targets---leaving $W\equiv 0$ identically---rolls back, and learns $A$. In Schedule~2, the learner sees four examples of $A$, saves, fits $B$ (with reset active $P$), rolls back, and finishes $A$. In both the original fit and a fresh refit with frozen pre-save prediction comparators, restoring $W$ alone passes \textbf{0/256} fits, whereas restoring $(W,P)$ matches uninterrupted learning (Table~3). In a separate sequential check (fit $A$, save, fit $B$, restore $A$), replacing one of the six generating basis functions drops full-restoration passes out of 256 from $(241\text{ on }A,\,245\text{ on }B,\,241\text{ on restored }A)$ to $(3,\,0,\,3)$, showing the eight-example regime depends on the shared basis.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Interrupted learning test (256 pairs) & Restore $(W,P)$ & Restore $W$ only & Uninterrupted $A$ & Fit $B$\\
+\midrule
+Original fit: learn $A$ after zero targets & 241/256 & \textbf{0/256} & 241/256 & ---\\
+Original fit: finish $A$ after fitting $B$ & 241/256 & \textbf{0/256} & 241/256 & 250/256\\
+Original fit: pass both $B$ and resumed $A$ & 236/256 & \textbf{0/256} & --- & 250/256\\
+\midrule
+Fresh refit (frozen pre-save check): both schedules & 244/256 & \textbf{0/256} & 244/256 & 242/256\\
+Fresh refit: pass both $B$ and resumed $A$ & 232/256 & \textbf{0/256} & --- & 242/256\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 3.}{Original fit and independent refit reported separately. In the fresh refit, full $(W,P)$ restoration matched the frozen pre-save predictions exactly on 256/256 problems in both schedules; the original fit captured its comparator post-rollback and is separated for provenance.}
+
+\lead{Can a better score conceal a lost outcome?} Under recursive resampling of an eight-outcome categorical distribution \cite{collapse} (32 draws per step, scored against uniform $u$ by the strictly proper score $S(p,u)=1-\tfrac12\|p-u\|_2^2$ \cite{proper}), starting from $(18,2,2,2,2,2,2,2)/32$ and moving to $(0,4,4,4,5,5,5,5)/32$ raises the true population score from $0.890625$ to $0.990234375$ while permanently erasing the mode. Across 64 paired runs (Figure~2), 103 of 576 validation-accepted updates removed outcomes (92 improving true population score), 59/64 true-population-gated runs lost at least one outcome, and 61/64 unconditional runs collapsed to a single outcome, whereas enforcing support preservation kept every outcome reachable in 64/64 runs (all ending above starting score, though 70/562 accepted updates dipped in population score). This finite resampling witness does not establish irreversible forgetting in neural language models, where smoothing or new data can restore mass.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{recursive-sampling.pdf}
+\end{center}
+\capline{Figure 2.}{Paired draws across 64 runs under four acceptance policies. Even gating every step by the exact population score loses outcomes in 59/64 runs; explicit support preservation prevents collapse.}
+
+\section{Editable decisions, selective undo and horizon-$h$ policies}
+
+We next test consequence preservation on a deterministic six-switch decision planner (four candidate actions, pairwise and three-way interaction rules, and a budget constraint; the same planner analyzed in Papers~I and II). Applying active switches in index order produces 64 configurations (with 651, 113, 9 and 0 unseparated world pairs through 0, 1, 2 and 3 edits) and 384 single-toggle follow-ups.
+
+\lead{Reload the situation, then change it.} Serializing only the compiled procedure zeroes the six active switches, changing the flags on 63/64 configurations and the winner on 60/64. Restoring the active flags recovers all 64/64 current winners, yet leaves \textbf{18/384} next toggles with the wrong winner (172 score errors, 186 uncertified) because a newly toggled switch can invoke a three-way interaction absent before the save (Table~4). With Grandma and rain active, adding a late start invokes a three-way term: the pairwise approximation scores museum 87 and caf\'e 86, whereas the full three-way rule subtracts 28 from museum and adds 22 to caf\'e (4/64 winner disagreements). Storing 6 bits of active state plus a shared 16-byte lookup table preserves winners across all 4,096 state--mask pairs. After all six switches are overwritten, undoing \emph{one} overwritten field chosen later requires in the worst case 4 old bits (16 equivalence classes) when no further edits follow, and all 6 old bits once one further edit is allowed (undoing an arbitrary subset of overwritten fields requires 6 bits immediately, 55 classes).
+
+\begin{center}\footnotesize
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Restored with compiled procedure + active flags (384 toggles) & Wrong winner & Wrong scores & Uncertified\\
+\midrule
+Neither rule function & 18 & 172 & 186\\
+Budget penalty only & 18 & 116 & 186\\
+Interaction evaluator only & 0 & 96 & 0\\
+Both functions & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 4.}{All 18 wrong winners were marked uncertified. Restoring present inputs suffices for 64/64 current recommendations but fails on 18/384 single-step revisions without the interaction rules.}
+
+\lead{A certificate must state its degree bound.} A snapshot verifier that enumerates all binary worlds through eight fields, but above eight checks only interactions through degree three, fails on degree-four terms: for option scores $(1,\,2x_1x_2x_3x_4)$ on $x\in\{0,1\}^9$, all 130 inputs of Hamming weight at most three evaluate to $(1,0)$, so the cubic interpolant chooses option 1 everywhere while option 2 wins in 32/512 worlds.
+
+\lead{From answer preservation to optimal investigation policies.} Even knowing the current answer and the optimal \emph{first} investigation action does not preserve optimal multi-step reasoning. Let $\mathcal{O}_h(s)$ denote the set of optimal conditional investigation policies for problem $s$ over the next $h$ decisions (with optimal continuation afterward).
+
+\begin{prop}[Horizon-$h$ policy preservation and pairwise non-sufficiency]
+A compressed state representation $\sigma$ permits a zero-regret deterministic $h$-step investigation policy if and only if
+\[
+\boxed{\displaystyle \forall z,\qquad \bigcap_{s:\,\sigma(s)=z}\mathcal{O}_h(s)\neq\varnothing.}
+\]
+Moreover, preserving optimal first actions ($h=1$, zero first-step regret) does not guarantee zero two-step regret, and pairwise compatibility ($\mathcal{O}_1(s)\cap\mathcal{O}_1(s')\neq\varnothing$ for all pairs) does not certify safe class merging.
+\end{prop}
+
+\lead{Exact rational witnesses (recomputed by \texttt{verify.py}).} For $h=2$, define four uniform six-bit Boolean functions $f_i(x_0,\ldots,x_5)=1$ if $x_0=0$ and $x_i\wedge\bigoplus_{j\in\{1..5\}\setminus\{i\}}x_j$ if $x_0=1$ ($i\in\{1,2,3,4\}$), each bit query costing 1. Exhaustive exact rational dynamic programming proves $x_0$ is the \emph{unique} optimal first query for all four problems ($V^*=5/2$, zero first-step regret across all 273 encodings over 0, 1 and 2 bits). Conditional on $x_0=1$, querying $x_i$ costs $3$ while any other bit costs $7/2$. Abandoning $x_0$ incurs at least $1/2$ first-step regret on every problem (unrestricted costs $5/2$ for $x_0$, $3$ for $x_i$, $13/4$ otherwise), whereas retaining $x_0$ incurs at most $1/4$ subsequent expected regret per problem, so $x_0$ is globally optimal for every encoding. Across all 15 nonempty subsets and 273 encodings, minimum expected two-step regret is exactly $3/16$ (0 bits), $1/8$ (1 bit) and $0$ (2 bits). For pairwise non-sufficiency, consider three XOR functions $x_1\oplus x_2$, $x_2\oplus x_3$ and $x_1\oplus x_3$ over three uniform bits: each has $V^*=2$ and optimal first-query sets $\{x_1,x_2\}$, $\{x_2,x_3\}$ and $\{x_1,x_3\}$. Every pair shares one optimal first query, yet the triple intersection is empty, forcing exact first-step regret $1/3$. Safe state merging is therefore a set-cover problem over optimality sets, never a pairwise compatibility graph.
+
+\section{Held-out human-written English: SCONE Tangrams ($N=640$)}
+
+To test whether continuation-preserving historical state improves accuracy on natural human-written instructions outside synthetic benchmarks, we evaluate on SCONE Tangrams \cite{scone,suhr2018} (pinned commit \texttt{333cb2df}), which pairs five-step crowd-written English instructions with ordered five-object boards. Utterances frequently reference prior actions and removed objects (e.g.\ ``swap them again'', ``add back the figure deleted in step 2 to where the last deleted figure was''). In the development split, 9 identical \texttt{(board, utterance)} pairs map to distinct gold next boards: several reflect genuine history dependence---for instance, \texttt{dev-269} and \texttt{dev-291} both reach $[1,2,3,4,5]$ before turn 5, receive ``swap them again'', and require $[1,5,3,4,2]$ versus $[1,3,2,4,5]$, while \texttt{dev-237} and \texttt{dev-264} diverge on ``add it back''---whereas others occur at turn 1 (zero prior history) and reflect crowd annotation ambiguity rather than history dependence.
+
+\lead{Split hygiene, sealing and scope.} Starting from 4,189 raw train, 199 raw dev and 800 raw test episodes, canonical deduplication (giving dev priority) dropped 7 train/dev overlaps and 55 internal train duplicates (4,127 clean train, 199 clean dev), and dropped 29 test/train-or-dev overlaps plus 3 internal test duplicates to yield 768 eligible test episodes. Sorting eligible test episodes deterministically by \texttt{SHA-256("PaperIII-SCONE-TAN-v1|" + id)} selected the first 640 episodes as the sealed test set. Gold labels for all 640 sealed episodes remained strictly local and were never uploaded to the GPU host. All 20,635 train, 995 dev and 3,200 sealed transitions verified legal, and 1,321/1,321 adversarial grader mutations were rejected with 0 false accepts. \emph{Leakage scope:} this establishes zero split overlap and zero test-label exposure during execution; because SCONE is public, pretraining exposure in \texttt{Qwen2.5-7B-Instruct} cannot be excluded.
+
+\lead{Metric, arms and exact disclosures.} Following the SCONE final-state scorer, $\mathrm{EM}_5$ measures \textbf{final-board exact match after five instructions}: an episode succeeds when the predicted board after step 5 equals the gold final board (intermediate errors subsequently corrected do not count as failures). Using frozen \texttt{Qwen2.5-7B-Instruct} (\texttt{rev a09a3545}, 4-bit NF4 weights, FP16 compute on Tesla~T4), we compare two prompted baselines against four \textbf{trained three-seed ensembles} (seeds 17, 29, 43 trained on the 4,127 clean train episodes over symmetric three-view prefix embeddings from layers $-1$, $-6$ and current-step mean pool via denotation-level marginal log-likelihood, zero regexes or English parsers; sealed probabilities averaged across seeds):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{A (3-shot full-context 7B CoT):} dev-selected reasoning prompt over direct prompting with 3 few-shot train examples; strict JSON parser rejected 329/640 sealed outputs (51.4\%, scored wrong; conditional accuracy on the 311 valid parses is 22/311 = 7.07\%; dev had 109/199 valid).
+\item \textbf{B (zero-shot 7B stepwise, full self-generated history):} zero-shot stepwise prompting (no few-shot examples); dev selected window $k=4$ over $k=2$, and because episodes have 5 turns (at most 4 prior steps), $k=4$ supplies the complete prior self-generated history at every step without retrieval (unparseable step outputs fall back to retaining the previous board).
+\item \textbf{C\textsubscript{ind} \& E$-$ (trained 3-seed full-text absolute ensembles, no ledger):} matched trained neural compilers mapping the full prefix embedding and current board to absolute board operations without a historical ledger, either independently trained (\texttt{C\_ind}, single-seed dev 56.78--59.80\%, ensemble 61.31\%) or sharing \texttt{E}'s trunk with the ledger disabled (\texttt{E$-$}, dev 59.30\%).
+\item \textbf{D (trained 3-seed last-op + latest-deletion memory ensemble):} retains $(B_t,B_{t-1},z_{t-1})$ plus the latest outstanding deleted object's identity and original position (\texttt{RESTORE\_LATEST}/\texttt{RESTORE\_LATEST\_ORIG}; single-seed dev 65.33--68.34\%, ensemble 68.34\%).
+\item \textbf{E (trained 3-seed Paper~III reversible ledger ensemble):} retains full reversible history $(B_t,H_t,D_t)$ with consequential-state probability marginalization (single-seed dev 69.85--70.85\%, ensemble 72.86\%).
+\end{itemize}
+Because the action catalogs also grow with memory structure ($40$ primitives for \texttt{C\textsubscript{ind}}/\texttt{E$-$}, $48$ for \texttt{D}, $156$ for \texttt{E}), Table~5 evaluates the end-to-end system advantage, while the fixed-interface binding-rotation intervention (\texttt{E$\pi$}) isolates reliance on historical bindings. For historical context, Suhr and Artzi~\cite{suhr2018} report Fried et~al.\ (2018) at 69.6\% on the full five-instruction Tangrams test split (not directly comparable to our deduplicated 640-episode sealed subset). All six dev gates prespecified in the scoring script passed on the first run; checkpoints were then frozen and evaluated once on the sealed 640 episodes (640/640 independent replay exact, 8/8 prespecified confirmatory gates passed; Tables~5--6).
+
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+System (sealed $N=640$, final-board $\mathrm{EM}_5$) & $\mathrm{EM}_5$ & 95\% Wilson & E $-$ Row & $b/c$ & McNemar $p$\\
+\midrule
+A: 3-shot full-context 7B CoT (311/640 valid) & 3.44\% (22) & [2.28, 5.15] & $+67.19$\,pp & 433/3 & $1.56\times 10^{-124}$\\
+B: Zero-shot 7B stepwise, full self-history & 17.34\% (111) & [14.61, 20.47] & $+53.28$\,pp & 346/5 & $1.91\times 10^{-95}$\\
+C\textsubscript{ind}: Trained 3-seed absolute ensemble & 60.00\% (384) & [56.16, 63.72] & $+10.63$\,pp & 86/18 & $8.22\times 10^{-12}$\\
+E$-$: Trained 3-seed shared, no ledger & 60.63\% (388) & [56.79, 64.34] & $+10.00$\,pp & 82/18 & $6.15\times 10^{-11}$\\
+D: Last-op + latest-deletion ensemble & 66.72\% (427) & [62.98, 70.26] & $+3.91$\,pp & 44/19 & $0.00223$\\
+\textbf{E: Trained 3-seed reversible ledger} & \textbf{70.63\% (452)} & \textbf{[66.98, 74.02]} & --- & --- & ---\\
+E$\pi$: Rotated historical bindings (all 640) & 56.72\% (363) & [52.85, 60.51] & $+13.91$\,pp & 103/14 & $6.38\times 10^{-18}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 5.}{One-shot sealed SCONE Tangrams ($N=640$, final-board exact match after five instructions; consistent half-up rounding and $\mathrm{E}-\mathrm{Row}$ sign convention). Archived paired bootstrap 95\% CIs: $+10.00$\,pp $[+7.03,+12.97]$\,pp vs.\ \texttt{E$-$}; $+3.91$\,pp $[+1.56,+6.25]$\,pp vs.\ D. Rotating historical bindings (\texttt{E$\pi$}) reduces final-board accuracy by $-13.91$\,pp across all 640 episodes; as a conditional diagnostic on the 183 episodes where the intervention changed at least one selected primitive (457 traces unchanged; 171 final boards changed, 12 same final board), accuracy fell from 111/183 (60.66\%) to 22/183 (12.02\%, $-48.63$\,pp, $p=6.38\times 10^{-18}$). Wilson CIs and exact two-sided McNemar $p$-values are recomputed offline from aggregate counts by \texttt{verify.py}; raw episode-level rescoring requires local gold labels.}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Diagnostic subset ($N=640$) & $n$ & C\textsubscript{ind} & D (latest-del) & \textbf{E (Ledger)} & E$\pi$ & E$-$D\\
+\midrule
+No reinsertion & 208 & 147 (70.7\%) & 157 (75.5\%) & \textbf{162 (77.9\%)} & 149 & $+5$\\
+Revisited ($B_t=B_{t-2}$) & 267 & 160 (59.9\%) & 197 (73.8\%) & \textbf{207 (77.5\%)} & 154 & $+10$\\
+Any reinsertion & 432 & 237 (54.9\%) & 270 (62.5\%) & \textbf{290 (67.1\%)} & 214 & $+20$\\
+Multiple deletions & 142 & 49 (34.5\%) & 67 (47.2\%) & \textbf{81 (57.0\%)} & 18 & $+14$\\
+Non-latest reinsertion & 85 & 27 (31.8\%) & 31 (36.5\%) & \textbf{44 (51.8\%)} & 9 & $+13$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 6.}{Trajectory breakdown on the identical frozen sealed predictions. Over half of E's $+25$ net episode gain over last-op + latest-deletion memory D ($+13$ episodes) concentrates in the 85 non-latest reinsertion episodes (51.8\% vs.\ 36.5\% for D and 31.8\% for \texttt{C\_ind}), where retaining only the latest outstanding deletion loses older removed objects.}
+\end{minipage}
+
+\section{Autonomous control and GPU hardware crossovers}
+
+\lead{Three-seed 18M-parameter autonomous fast-weight control.} We trained a sliding-window model with an internal six-plane transactional stack \cite{stack,dstack} and spherical-sparsemax write/stack gates ($\approx$18.0M parameters, 17,988,100 in the archived seed-202 training receipt, configuration preset \texttt{15m}; 8 attention heads, uniform next-token loss, zero operation labels, trained at nesting depth 2 for 4,500 steps) across three independent seeds (101, 202, 303). Evaluated over the full 50,257-token vocabulary without operation oracles, all three seeds pass 48/48 delayed-lookup, rollback and release checks (0 retired ghosts), 24/24 delimiter-freeze checks, 12/12 four-world and authorized-slot checks, 96/96 dead-branch sweeps ($K\in\{1,4,16,32\}$ abandoned branches), 36/36 long-context variable-tracking checks through 16,384 tokens, 96/96 zero-shot depth-4 rollbacks (48 nested + 48 mixed; versus 0/48 nested with stack disabled) and 0/6,144 stack operations on WikiText-103 prose \cite{merity} (99.12--99.22\% write skip). On two-line colon quotations (\texttt{Recall:}/\texttt{quote:}), seeds 202 and 303 pass 100\% across all suites (mean future KL $1.0\times 10^{-6}$ nats on clean vs.\ rolled-back continuations), whereas seed 101 fails the two-line quote veto (gate bias 2.668 vs.\ 2.561 for seed 202 and 2.423 for seed 303), scoring 0/8 on quoted-authority worlds and 0/4 on complete quoted placement and slot-reuse suites.
+
+\lead{Consequence-gated GPU memoization.} Evaluating 16,384 parallel worlds on Tesla~T4, naive present-output caching suffers \textbf{12/12} Silent-Lesson route corruptions and \textbf{11,470} output mismatches against dense GPU recomputation. Gating recomputation strictly on consequence equivalence ($\mathrm{Spike}_C(s,s')=\mathbf{1}[s\not\equiv_C s']$) achieves \textbf{0/12} corruptions and \textbf{0} mismatches. Under CUDA Graphs, the weight-space FP16 arm reaches a \textbf{20.27$\times$} speedup over dense recomputation (12.59$\times$ eager; 35.39$\times$ at 1,536 worlds), while the designated native CUDA arm reached 18.90$\times$ (15.32$\times$ eager), missing its preregistered 20$\times$ native-CUDA threshold (the archived receipt records verdict \texttt{KILL} for that native threshold). In the separate 16,384-world shortened Hamming(523,512) SECDED check (64-byte state, 523 queries), all \textbf{522/522} injected single-bit faults (512 data + 10 Hamming parity bits; the overall SECDED check bit was not separately faulted) and all \textbf{18/18} clean controls recovered exactly (540/540 cases; at 1,536 worlds, the 20-byte / 168-query check passed 256/256 cases: 168 faults + 88 clean).
+
+\lead{Fused Triton $\mathrm{Spin}(4)$ scan crossover.} Matching parameter counts ($\approx 100$K, $B=16$, FP32 on Tesla~T4, 20 CUDA-event iterations), a fused Triton associative scan for $\mathrm{Spin}(4)$ beats cuDNN \texttt{CausalGRU1L} in the mid-length band $L\in\{256,1{,}024\}$ (configuration-specific single-run median crossover $L^*=219.68$, $+2.4\%$ at $L=256$), runs 52.2$\times$ and 101.7$\times$ faster than Householder \texttt{PaTH\_H2} \cite{pathmodel} at $L=256$ and $L=1{,}024$, and reaches \textbf{248.63$\times$} faster than \texttt{PaTH\_H2} at $L=4{,}096$ (where cuDNN GRU is 1.1\% faster; GRU also leads at $L=64$ and $L=8{,}192$, while \texttt{PaTH\_H2} is recorded as unavailable/null at $L=8{,}192$ due to OOM; Table~7). On three-seed non-Abelian $A_5$ group tracking trained at length $k\le 7$, two-speed chunk-compiled $\mathrm{Spin}(4)$ with Hamming(13,8) holds 100.0\% clean accuracy and 75,264/75,264 single-bit fault recovery \emph{per seed} (225,792/225,792 across three seeds) at length 1,023, versus 6.9\% for pure-gradient $\mathrm{Spin}(4)$ and chance for \texttt{CausalGRU1L} (which reached 2.6\% even at training length 7, reflecting a training failure rather than length-generalization decay).
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Median fwd+bwd (ms, Tesla T4) & $L=64$ & $L=256$ & $L=1{,}024$ & $L=4{,}096$ & $L=8{,}192$\\
+\midrule
+Fused Triton $\mathrm{Spin}(4)$ & 2.05 & \textbf{2.66} & \textbf{5.50} & 22.69 & 59.40\\
+cuDNN \texttt{CausalGRU1L} & \textbf{1.68} & 2.73 & 5.89 & \textbf{22.44} & \textbf{52.49}\\
+PyTorch reference $\mathrm{Spin}(4)$ & 27.66 & 46.81 & 54.16 & 276.11 & 588.49\\
+\texttt{PaTH\_H2} \cite{pathmodel} & 48.75 & 139.20 & 559.06 & 5,641.64 & OOM\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 7.}{Matched $\approx$100K-parameter forward-plus-backward latencies ($B=16$, FP32). Bold marks the fastest kernel per length; all displayed latency cells are checked against the archived T4 receipt by \texttt{verify.py}.}
+
+\section{Diagnostic summary, honest boundaries and related work}
+
+Compression is safe exactly when no permitted continuation can distinguish two merged states. Table~8 summarizes the five falsifying continuations tested in this paper.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.33\linewidth}p{.62\linewidth}@{}}
+\toprule
+Named drop-in diagnostic & Continuation $c^*$ that exposes state loss\\
+\midrule
+\textbf{Ownership-After-Rollback Check} & After a same-bucket write and rollback, query both keys for stale tag ownership (Table~1).\\
+\textbf{Silent-Lesson Curvature Check} & Give restored/unlearned and uninterrupted learners one shared lesson and compare outputs (Tables~2--3).\\
+\textbf{Support-Preservation Check} & Under recursive sampling, test whether every previously reachable outcome retains positive mass (Figure~2).\\
+\textbf{Editable-Interaction \& Horizon-$h$ Check} & Toggle an inactive switch, undo a buried edit, or evaluate two-step investigation regret (Table~4, Prop.~4).\\
+\textbf{Non-Latest Reinsertion \& Rotation Check} & Issue an instruction referencing a non-latest deleted object or rotate historical bindings (Tables~5--6).\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Table 8.}{Five named, drop-in continuation diagnostics tying each state requirement to an explicit falsifying follow-up rather than present-time accuracy alone (MIT-licensed verification scripts in \href{https://github.com/felix-huber/neural-computation-trilogy}{the public repository}).}
+
+\lead{Honest failure boundaries.} Four negative results bound our claims:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \emph{Long multi-session prose (StateMemBench):} An exploratory lexical-wrapper pilot on 38-session fused conversational histories (StateMemBench \cite{statemem} \texttt{Set B}, one-shot sealed $N=30$) scored 10/30 versus 8/30 for direct prompting (0/6 on open-status queries; 0/180 negation-foil false positives) and is excluded from headline claims (receipt archived in \texttt{evidence/}).
+\item \emph{Small-model semantic oracle bottleneck:} On synthetic 1-bit error-corrected state factorization, an ECC ledger recovers 100\% of routes with 0/100 Silent-Lesson merges at 5\% noise, and on \texttt{Qwen2.5-3B} reduces Silent-Lesson merges from 3/4 to 1/4, yet 68.5\% zero-CoT oracle error caps single-axis recovery at 56.25\% (9/16).
+\item \emph{Excluded single-seed 125M pilot and open 18M failures:} An earlier unreplicated single-seed 125M checkpoint that failed composite learned control is excluded from this paper (archived in the companion repository). In single-seed diagnostics on the 18M-class controllers, delayed held-out arithmetic (seed 202) and full internal value-swap (earlier seed 303) remain 0/16.
+\item \emph{SCONE domain scope:} SCONE Tangrams tests real crowd-written English, but over a closed five-object world with five-turn episodes scored on final-board exact match; generalizing autonomous transactional compilers to open-ended multi-session language remains open.
+\end{enumerate}
+
+\lead{Related work.} Neural Turing Machines \cite{ntm}, differentiable stacks \cite{stack,nsrnn,dstack,length}, fast-weight linear recurrences \cite{fast,deltanet,delta,gated,ngram} and reversible optimization \cite{rev,checkpoint} address neural storage and state tracking; concurrent work analyzes capacity interference under edits \cite{edits}, KV-cache leakage on aborted rollbacks \cite{aborted}, transaction boundaries for agent memory \cite{memtxn,memtx,memo,rwttt,undo} and authorization history under revocation \cite{griffiths,residual,authmem,gatemem,atlas}. Recent external agent frameworks gate episodic memory with falsification probes \cite{fgse,popper,falca} or route decisions across code, bounded learned skills and language models \cite{harness}. This paper supplies the state-preservation laws underneath those stacks: which historical bindings, update-curvature statistics and horizon-$h$ investigation distinctions must survive rollback, revision and learning.
+
+\begin{center}\color{ink}\normalsize\itshape
+The past is everything that happened. State is everything that can still make a difference.
+\end{center}
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}\setlength{\baselineskip}{9.6pt}
+\bibitem{nerode} A. Nerode. \href{https://doi.org/10.1090/S0002-9939-1958-0135681-9}{Linear automaton transformations}. \emph{Proc. Amer. Math. Soc.} 9, 541--544, 1958.
+\bibitem{psr} M. L. Littman, R. S. Sutton and S. Singh. \href{https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html}{Predictive Representations of State}. \emph{NeurIPS}, 2001.
+\bibitem{causal} C. R. Shalizi and J. P. Crutchfield. \href{https://bactra.org/research/cmppss.pdf}{Computational Mechanics: Pattern and Prediction, Structure and Simplicity}. \emph{J. Stat. Phys.}, 2001.
+\bibitem{simulation} N. Lynch and F. Vaandrager. \href{https://doi.org/10.1006/inco.1995.1134}{Forward and Backward Simulations. Part I: Untimed Systems}. \emph{Information and Computation}, 1995.
+\bibitem{ntm} A. Graves, G. Wayne and I. Danihelka. \href{https://arxiv.org/abs/1410.5401}{Neural Turing Machines}. 2014.
+\bibitem{stack} E. Grefenstette, K. M. Hermann, M. Suleyman and P. Blunsom. \href{https://arxiv.org/abs/1506.02516}{Learning to Transduce with Unbounded Memory}. \emph{NeurIPS}, 2015.
+\bibitem{nsrnn} B. DuSell and D. Chiang. \href{https://arxiv.org/abs/2010.04674}{Learning Context-Free Languages with Nondeterministic Stack RNNs}. \emph{CoNLL}, 2020.
+\bibitem{dstack} A. T. Nguyen et al. \href{https://proceedings.mlr.press/v306/nguyen26i.html}{Push, Pop, Parallelize: Stack-Augmented Linear Attention via the Delta Rule}. \emph{ICML}, 2026.
+\bibitem{length} B. Kasz\'as, S. Roy and M. Murray. \href{https://arxiv.org/abs/2612.16736}{Length Generalisation Failure in Differentiable Stacks}. arXiv:2612.16736, 2026.
+\bibitem{fast} I. Schlag, K. Irie and J. Schmidhuber. \href{https://proceedings.mlr.press/v139/schlag21a.html}{Linear Transformers Are Secretly Fast Weight Programmers}. \emph{ICML}, 2021.
+\bibitem{deltanet} S. Yang et al. \href{https://arxiv.org/abs/2406.06484}{Parallelizing Linear Transformers with the Delta Rule over Sequence Length}. 2024.
+\bibitem{gated} S. Yang, J. Kautz and A. Hatamizadeh. \href{https://arxiv.org/abs/2412.06464}{Gated Delta Networks: Improving Mamba2 with Delta Rule}. 2024.
+\bibitem{delta} J. Siems et al. \href{https://arxiv.org/abs/2502.10297}{DeltaProduct: Improving State-Tracking in Linear RNNs via Householder Products}. 2025.
+\bibitem{pathmodel} S. Yang et al. \href{https://arxiv.org/abs/2505.16381}{PaTH Attention: Position Encoding via Accumulating Householder Transformations}. 2025.
+\bibitem{ngram} H. Wu. \href{https://arxiv.org/abs/2610.31125}{Delta N-gram: Forward-Only Continual Writing into a Language Model's Native N-gram Memory}. arXiv:2610.31125, 2026.
+\bibitem{precond} N. Tumma, N. Loo and D. Rus. \href{https://proceedings.mlr.press/v306/tumma26a.html}{Preconditioned DeltaNet: Curvature-aware Sequence Modeling for Linear Recurrences}. \emph{ICML}, 2026.
+\bibitem{kalmandn} N. Bui, T. Huang and R. Ying. \href{https://arxiv.org/abs/2609.07816}{Kalman Delta Networks: Uncertainty-aware Associative Memory}. 2026.
+\bibitem{streaminglb} Y. Dagan, G. Kur and O. Shamir. \href{https://arxiv.org/abs/1902.03498}{Space Lower Bounds for Linear Prediction in the Streaming Model}. \emph{COLT}, 2019.
+\bibitem{merity} S. Merity et al. \href{https://arxiv.org/abs/1609.07843}{Pointer Sentinel Mixture Models}. 2016.
+\bibitem{rev} D. Maclaurin, D. Duvenaud and R. P. Adams. \href{https://proceedings.mlr.press/v37/maclaurin15.html}{Gradient-based Hyperparameter Optimization through Reversible Learning}. \emph{ICML}, 2015.
+\bibitem{checkpoint} T. Chen, B. Xu, C. Zhang and C. Guestrin. \href{https://arxiv.org/abs/1604.06174}{Training Deep Nets with Sublinear Memory Cost}. 2016.
+\bibitem{delete} S. Neel, A. Roth and S. Sharifi-Malvajerdi. \href{https://proceedings.mlr.press/v132/neel21a.html}{Descent-to-Delete: Gradient-Based Methods for Machine Unlearning}. \emph{ALT}, 2021.
+\bibitem{relearn} X. Xu et al. \href{https://arxiv.org/abs/2505.16831}{Unlearning Isn't Deletion: Investigating Reversibility of Machine Unlearning in LLMs}. 2025.
+\bibitem{plasticity} Y. Shi et al. \href{https://arxiv.org/abs/2608.29513}{On the Plasticity Collapse in Continual Machine Unlearning}. 2026.
+\bibitem{collapse} I. Shumailov et al. \href{https://doi.org/10.1038/s41586-024-07566-y}{AI models collapse when trained on recursively generated data}. \emph{Nature} 631, 755--759, 2024.
+\bibitem{proper} T. Gneiting and A. E. Raftery. \href{https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf}{Strictly Proper Scoring Rules, Prediction, and Estimation}. \emph{JASA} 102, 359--378, 2007.
+\bibitem{scone} R. Long, P. Pasupat and P. Liang. \href{https://nlp.stanford.edu/pubs/long2016simpler.pdf}{Simpler Context-Dependent Logical Forms via Model Projections}. \emph{ACL}, 2016.
+\bibitem{suhr2018} A. Suhr and Y. Artzi. \href{https://aclanthology.org/P18-1193.pdf}{Situated Mapping of Sequential Instructions to Actions with Single-step Reward Observation}. \emph{ACL}, 2018.
+\bibitem{edits} Z. Hu et al. \href{https://arxiv.org/abs/2612.13272}{Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory}. 2026.
+\bibitem{aborted} G. Zhang and H. Yang. \href{https://arxiv.org/abs/2608.15939}{Aborted but Not Forgotten: KV-Cache Retention Breaks Rollback Consistency in Language Agents}. 2026.
+\bibitem{memtxn} H. Cui et al. \href{https://arxiv.org/abs/2607.27834}{MemTxn: A Transaction Boundary for Source-Supported Updates and Complete-State Recovery in Agent Memory}. arXiv:2607.27834, 2026.
+\bibitem{memtx} X. Li et al. \href{https://arxiv.org/abs/2607.23929}{MemTX: Transactional Belief Commit for Stateful Agent Memory}. arXiv:2607.23929, 2026.
+\bibitem{memo} P. Li. \href{https://arxiv.org/abs/2606.24040}{Towards Version-aware Operations and Transaction Memories for Multi-layer MeMo}. 2026.
+\bibitem{rwttt} J. Yang et al. \href{https://aclanthology.org/2026.emnlp-main.232/}{RW-TTT: Batched Serving for Request-Owned Test-Time Training State}. \emph{EMNLP}, 2026.
+\bibitem{undo} H. Zhou. \href{https://arxiv.org/abs/2604.05923}{The UNDO Flip-Flop: A Controlled Probe for Reversible Semantic State Management in State Space Model}. arXiv:2604.05923, 2026.
+\bibitem{statemem} X. Fan et al. \href{https://arxiv.org/abs/2608.19652}{Can Agent Memory Systems Track Evolving State? (StateMemBench)}. arXiv:2608.19652, 2026.
+\bibitem{griffiths} P. P. Griffiths and B. W. Wade. \href{https://research.ibm.com/publications/an-authorization-mechanism-for-a-relational-database-system}{An Authorization Mechanism for a Relational Database System}. \emph{ACM TODS}, 1976.
+\bibitem{residual} M. Choi et al. \href{https://arxiv.org/html/2609.08062v2}{ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?} arXiv:2609.08062v2, 2026.
+\bibitem{authmem} Q. Zhan et al. \href{https://arxiv.org/abs/2608.01679}{When Memory Becomes Authority: Benchmarking Authority Collapse at the Memory Consolidation Boundary}. arXiv:2608.01679, 2026.
+\bibitem{gatemem} Z. Ren et al. \href{https://arxiv.org/abs/2606.18829}{GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents}. arXiv:2606.18829, 2026.
+\bibitem{atlas} C. Liu, X. Li and X. Liu. \href{https://arxiv.org/abs/2612.40629}{Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory}. arXiv:2612.40629, 2026.
+\bibitem{fgse} R. Tang, H. Gao, Y. Ding, J. Yao, Z. Zheng, Z. Sheng and L. Hou. \href{https://arxiv.org/abs/2611.14326}{When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents}. arXiv:2611.14326, 2026.
+\bibitem{popper} K. Huang, Y. Jin, R. Li, M. Y. Li, E. Cand\`es and J. Leskovec. \href{https://arxiv.org/abs/2502.09858}{Automated Hypothesis Validation with Agentic Sequential Falsifications}. \emph{ICML}, 2025.
+\bibitem{falca} Z. Dou, K. Luo, C. Li, S. Lu and Z. Liu. \href{https://arxiv.org/abs/2610.28361}{FALCA: Falsification-Aware Reinforcement Learning with Hierarchical Credit Assignment for Long-Horizon Deep Search Agents}. arXiv:2610.28361, 2026.
+\bibitem{harness} S. Xu et al. \href{https://arxiv.org/abs/2612.39739}{The Harness: One Agent Harness for Anything that Acts}. arXiv:2612.39739, 2026.
+\end{thebibliography}
+\endgroup
+\input{terms.tex}
+\end{document}

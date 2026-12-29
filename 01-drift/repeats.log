@@ -1,0 +1,51 @@
+Using CPython 3.14.6
+Creating virtual environment at: /clean-clone/what-random-tests-miss/.venv
+   Building gblock @ file:///clean-clone/what-random-tests-miss
+      Built gblock @ file:///clean-clone/what-random-tests-miss
+Installed 34 packages in 161ms
+42 rows
+j T95 2.31113 0.22506 21.2806 1.01072 0.66124 1.24483 random gains 34 reversals 10 reversal med 0.96641 loss10 2 censored 0
+j first 1.71142 0.20901 12.20656 1.01072 0.66124 1.24483 random gains 34 reversals 10 reversal med 0.96641 loss10 2 censored 0
+repeat cap 0
+g T95 2.41785 0.67041 23.04167 1.0 0.66124 1.32456 random gains 33 reversals 12 reversal med 0.96486 loss10 3 censored 0
+g first 1.71142 0.97838 12.20656 1.0 0.66124 1.32456 random gains 32 reversals 12 reversal med 0.96486 loss10 3 censored 0
+repeat cap 0
+c T95 0.67245 0.01872 2.15929 0.97419 0.28169 1.23721 random gains 6 reversals 1 reversal med 0.64954 loss10 1 censored 0
+c first 0.77012 0.04138 1.81596 0.97419 0.28169 1.23721 random gains 8 reversals 1 reversal med 0.64954 loss10 1 censored 0
+repeat cap 0
+s T95 1.14525 1.0 11.44408 1.01167 0.92105 1.3701 random gains 33 reversals 6 reversal med 0.97738 loss10 0 censored 0
+s first 1.05538 1.0 6.86044 1.01167 0.92105 1.3701 random gains 25 reversals 4 reversal med 0.97348 loss10 0 censored 0
+repeat cap 0
+deltaproduct 15 15 9
+path 15 10 2
+spin 12 8 1
+ratios [0.66124, 0.78329, 0.89858, 0.90581, 0.94017, 0.96262, 0.96711, 0.97931, 0.98179, 0.98286, 0.98383, 0.99574]
+repeat 262 197 random accuracy at 900 before 0.08448708142428349 after error 1.3042347493467262e-19
+failure upper bound through step 900, pointwise 5.813303506457623e-17
+Random horizon replay matched 126/126. Repeated inputs per variant 210.
+g min serial {(1, 1): 19, (1, -1): 12, (0, -1): 1, (0, 0): 5, (-1, -1): 2, (0, 1): 1, (1, 0): 2} median 1.0 reversal losses >=10% 3
+g fixed serial {(1, -1): 18, (1, 1): 14, (0, -1): 1, (0, 0): 5, (-1, -1): 2, (1, 0): 1, (0, 1): 1} median 0.998861047835991 reversal losses >=10% 11
+g min 32 {(1, 1): 19, (1, -1): 12, (0, -1): 1, (0, 0): 5, (-1, -1): 2, (0, 1): 1, (1, 0): 2} median 1.0 reversal losses >=10% 3
+g min 64 {(1, 1): 19, (1, -1): 12, (0, -1): 1, (0, 0): 5, (-1, -1): 2, (0, 1): 1, (1, 0): 2} median 1.0 reversal losses >=10% 3
+j min serial {(1, 1): 21, (1, -1): 10, (-1, -1): 4, (0, -1): 1, (-1, 1): 1, (1, 0): 3, (0, 0): 1, (0, 1): 1} median 1.0107150788363315 reversal losses >=10% 2
+j fixed serial {(1, -1): 18, (1, 1): 15, (-1, -1): 5, (0, -1): 1, (0, 0): 1, (0, 1): 1, (1, 0): 1} median 0.966775215631051 reversal losses >=10% 13
+j min 32 {(1, 1): 21, (1, -1): 10, (-1, -1): 4, (0, -1): 1, (-1, 1): 1, (1, 0): 3, (0, 0): 1, (0, 1): 1} median 1.0107150788363315 reversal losses >=10% 2
+j min 64 {(1, 1): 21, (1, -1): 10, (-1, -1): 4, (0, -1): 1, (-1, 1): 1, (1, 0): 3, (0, 0): 1, (0, 1): 1} median 1.0107150788363315 reversal losses >=10% 2
+Matched subsets verified for all 12 reversals.
+Transfer panel Counter({(1, 1): 6, (1, -1): 6, (1, 0): 2, (-1, 0): 1, (-1, -1): 1, (0, 0): 1}) Counter({(1, 1): 6, (1, -1): 6, (0, 0): 2, (-1, 0): 1, (-1, -1): 1, (1, 0): 1})
+Opening case {'id': 'deltaproduct_2_a5_s17.pt', 'm': [1062, [1443, 1539, 1290, 1293], 915], 'j': [22600, [1217, 1303, 959, 853], 11169], 'g': [22600, [1217, 1300, 959, 853], 11169], 'c': [524, [695, 699, 823, 767], 481], 's': [1062, [1443, 1539, 1287, 1296], 915]}
+m weakest repeat median 285.5
+j weakest repeat median 286.0
+g weakest repeat median 286.0
+EVERY_GENERATOR_OK
+Transfer replay matched all 17 weight digests and 34 random T95 values. All five result files match.
+tapes matched
+periodic matched
+components matched
+crossover matched
+cycle_swap matched
+18 paired interventions verified, joint partition 5/6/3/4
+edited minima on cycle boundaries 4
+serial capped random gains 22 median 1.141
+transfer capped random gains 9 median 1.012
+REPEAT_REPLAY_OK

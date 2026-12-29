@@ -1,0 +1,14 @@
+Title
+Move the Frame: Householder Reflection Limits, Savepoint Transport and Exact Revision State
+
+Author
+Felix Huber
+
+Abstract
+Householder reflections used in positional encoding and recurrent state tracking (PaTH, DeltaProduct) obey a sharp geometric ceiling: implementing all transpositions of N keys in R^d via single reflections fixing other keys forces N <= d + 1. For each even m >= 2 there are four nearly orthogonal keys in R^4 for which repeating two disjoint swaps m times ([(1 2),(3 4)]^m) is symbolically the identity, yet the corresponding reflections flip every read to a wrong valid key (0/4 at every tested m in {2, 16, 128, 1024, 8192}; a drop-in Disjoint-Swap Reflection Stress Test). Moving only the endpoints recovers 4/4 and 500/500 values on a Gaussian-key stream (versus 54/500 for reflections, with keys and routing rule supplied). For stack rollback across moving frames, restoring cells in place fails 6,336/9,216 cases versus 0/9,216 with name transport, and 72 of 96 read-identical frame pairs disagree on a write permission. Finally, for n writes to q cells under a fixed frame schedule, we prove the exact minimal state for up to k point revisions has leading cost (q-1)k log2(n) bits (573 bits for k=4 at n=2^20, q=7, d=10), and derive editable-planner state bounds (16-byte exact transport table over 4,096 pairs).
+
+Comments
+15 pages including license terms. Verification code and Lean proofs available at https://github.com/felix-huber/neural-computation-trilogy
+
+Suggested primary category
+cs.LG (secondary: cs.DS)

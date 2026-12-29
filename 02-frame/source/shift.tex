@@ -1,0 +1,31 @@
+
+\subsection{Moving the reference point}
+Even if a reader fails on a new format, its comparisons might still work after changing the origin. Let $h_f(x)$ be a column vector in format $f$, and let $W$ have one column per class. For calibration inputs $x_1,\ldots,x_k$, write $\mu_f=k^{-1}\sum_j h_f(x_j)$. Use the scores $W^\top(h_f(x)-\mu_f)$.
+
+\begin{prop}[Transport and a finite agreement test]
+If $h_f(x)=h(x)+b_f$ on the tested domain including calibration, the centered scores are independent of $f$. More generally suppose plausible changes of origin induce score shifts $s$ in the convex hull of a nonempty finite set $S$. A candidate $j$ strictly wins for every shifted score $z-s$ if and only if
+\[
+       z_j-z_i>\max_{s\in S}(s_j-s_i)\qquad(i\ne j).
+\]
+\end{prop}
+\begin{proof}
+Subtracting the calibration mean cancels the translation. A linear contrast attains its maximum over a finite convex hull at one of the supplied points. Apply this to each pair of scores. With lowest-index tie breaking, use a weak inequality against $i>j$.
+\end{proof}
+
+\lead{One probe, five surfaces.} A separate copy task uses two Python print demonstrations followed by a third print request. Each of three digits varies from 0 to 9. Read the final position after the first complete block of frozen Qwen2.5-Coder-0.5B-Instruct. For each held-out surface, fit a linear reader by pseudoinverse using the other four surfaces, ten examples each. Their two demonstrations print 1 and 1. Hold out the other 990 triples. The five surfaces have zero to three redundant pairs of parentheses or spaces around the digit.
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule & Correct & Wrong & Withheld\\
+\midrule
+Source origin only &1,041&3,909&0\\
+One matched zero reference &4,886&64&0\\
+Target mean, ten balanced examples &4,947&3&0\\
+Mean plus ten-reference agreement &4,520&0&430\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The last three rows use target-format observations. They keep the weights fixed. For reference $b$, translate the incoming vector by the difference between the average source vector for $b$ and its matched target vector. The last row requires the mean winner to agree under each such translation. A precomputed table reproduced every explicit agreement decision across 10,890 cases, including six additional surfaces.
+
+\lead{Agreement has a boundary.} Extra spaces inside one pair of parentheses gave 936 accepted and correct out of 990. Two pairs followed by a space gave no acceptances. A request to add zero also gave none. The test certifies invariance to specified shifts. It cannot certify the task semantics or a shared error. The 4,950 decisions reuse triples and one checkpoint. A literal digit reader suffices on the copy grammar.
+

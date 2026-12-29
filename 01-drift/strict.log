@@ -1,0 +1,150 @@
+=== STEP 1: state_drift_bench & commutant guard unit suites ===
+.................                                                        [100%]
+17 passed in 10.92s
+=== STEP 2: Gate #2B bit-exact 223-byte INT4 C11 + Lean 4.37.1 replay ===
+REPLAY_INT4_223B_OK seeds=5/5 lean_ok=True axioms=8/8 faults=18/18
+=== REPLAY Gate #2A First-Order Commutant Expectation Lean 4.37.1 ===
+REPLAY_COMMUTANT_EXPECTATION_OK theorems=21 axiom_free=0 lean_s=59.04 faults=5/5 s4_max=0.0e+00 a5_max=1.1e-16 lean_sha256=89c495adaf6f99d6
+=== REPLAY Gate #2C Exact-Inverse & Multiplicity Lean 4.37.1 ===
+REPLAY_EXACT_INVERSE_MULTIPLICITY_OK theorems=24 axiom_free=0 lean_s=62.39 faults=5/5 exact_inv_res=1.1e-16 a5_4d_m1=4.1e-17 sl23_err=2.2e-16 lean_sha256=3b467deb8a658e16
+=== REPLAY Gate #1 5-Arch x 6-Group Commutant Drift Law ===
+REPLAY_COMMUTANT_DRIFT_V7_OK runs=90 n_lin_conv=36 rho=0.6273 c_idx=0.7161 prehash=af6e6651926c
+=== REPLAY P0-4 Same-Checkpoint Cross-Scoring & Certified-Abstain Reconciliation ===
+REPLAY_P04_RECONCILIATION_OK n_ckpts=42 lab_a_lf_fc95=2.3111 raw_exi_fc95=0.9287 guard_exi_fc95=2.8618 cert_abstain_fc95=2.4179 cert_abstain_catastrophic=0
+=== REPLAY Prospective transfer with frozen predictions ===
+REPLAY_PROSPECTIVE_TRANSFER_OK n_conv=17 signed_sha=8b6a0bcff2a0 uncond_fc95=2.2615 acc_fc95=4.1215 cov=94.12% min=0.8951 cat=0 uncond_mfe=4.3977
+=== REPLAY Demand 3 v3 Middle-Only Executable Counterfactual Suites ===
+REPLAY_SEALED_DEMAND3_V3_OK files=70 prompts=11008 middle_only_long_pairs=2880 first15_last1_acc=0.0000 dev_sealed_overlap=0 sqlite=3.53.1
+=== STEP 8: Paper-1 master receipt verifier & planted-fault check ===
+PAPER1_VERIFY_ALL_OK files=8/8 lean_thms=53 p04=2.4179x/3.4716x@90.48% prospective=2.2615x(acc=4.1215x)@94.12% rho=0.8848 cat=0
+=== Paired measurements and prospective transfer table ===
+Counter({'deltaproduct_2': 15, 'path': 15, 'spin': 12})
+Counter({'spin': 15, 'deltaproduct_2': 11, 'path': 10})
+scalar_norm 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 1203.0 1.0674 28 11 3 0.953 6.8642
+base, edited, paired, wins/ties/losses, extremes 1168.25 1372.0 1.0911 33 5 4 0.9936 8.4977
+radial_only 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 1036.5 1.0655 29 3 10 0.0172 21.4746
+base, edited, paired, wins/ties/losses, extremes 1168.25 1236.0 1.0991 32 1 9 0.0187 30.9389
+skew_only 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 1476.0 1.1452 33 9 0 1.0 11.4441
+base, edited, paired, wins/ties/losses, extremes 1168.25 1678.0 1.1702 36 6 0 1.0 16.194
+random_commutant_control 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 621.0 0.7019 9 1 32 0.0172 2.8361
+base, edited, paired, wins/ties/losses, extremes 1168.25 685.75 0.6966 5 0 37 0.0187 2.546
+exact_inverse_oracle 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 2265.0 2.2849 34 1 7 0.0172 21.4746
+base, edited, paired, wins/ties/losses, extremes 1168.25 3340.25 2.8686 35 0 7 0.0187 31.2211
+label_free_exact_inverse 0 0
+base, edited, paired, wins/ties/losses, extremes 1073.5 2347.0 2.3111 34 3 5 0.2251 21.2806
+base, edited, paired, wins/ties/losses, extremes 1168.25 4194.5 3.236 35 2 5 0.3805 31.3257
+biased [0, 2]
+base, edited, paired, wins/ties/losses, extremes 1040.5 1790.5 1.3678 30 3 9 0.2719 15.5455
+constant [0, 0]
+base, edited, paired, wins/ties/losses, extremes 778.0 741.0 0.9668 16 2 24 0.2687 3.1258
+random_prefix_repeat [0, 0]
+base, edited, paired, wins/ties/losses, extremes 433.5 465.5 1.0 20 6 16 0.4969 1.439
+base, edited, paired, wins/ties/losses, extremes 1073.5 2347.0 2.3111 34 3 5 0.2251 21.2806
+base, edited, paired, wins/ties/losses, extremes 778.0 741.0 0.9668 16 2 24 0.2687 3.1258
+random later, repeat earlier 18
+before_surgery first_crossing_95 discrepancies []
+before_surgery median_individual_first_error discrepancies [('path_a5_c3_s17.pt', 1561.0, 1560.0)]
+label_free_exact_inverse first_crossing_95 discrepancies []
+label_free_exact_inverse median_individual_first_error discrepancies []
+exact_inverse_oracle first_crossing_95 discrepancies [('path_a5_s29.pt', 1442, 1390)]
+exact_inverse_oracle median_individual_first_error discrepancies [('path_s4_c3_s17.pt', 117.5, 118.5)]
+lab_a_exact_inverse
+base, edited, paired, wins/ties/losses, extremes 1073.5 2265.0 2.2849 34 1 7 0.0172 21.4746
+base, edited, paired, wins/ties/losses, extremes 1168.25 3340.25 2.8686 35 0 7 0.0187 31.2211
+lab_a_label_free
+base, edited, paired, wins/ties/losses, extremes 1073.5 2347.0 2.3111 34 3 5 0.2251 21.2806
+base, edited, paired, wins/ties/losses, extremes 1168.25 4194.5 3.236 35 2 5 0.3805 31.3257
+llgb_raw_1blk_exact_inverse
+base, edited, paired, wins/ties/losses, extremes 1073.5 809.5 1.0336 21 1 20 0.0116 17.7392
+base, edited, paired, wins/ties/losses, extremes 1168.25 1541.25 1.4177 24 0 18 0.0105 26.735
+llgb_raw_1blk_label_free
+base, edited, paired, wins/ties/losses, extremes 1073.5 2517.5 2.3724 34 2 6 0.0588 21.2806
+base, edited, paired, wins/ties/losses, extremes 1168.25 4190.0 3.2221 36 1 5 0.0692 30.6767
+llgb_raw_native_exact_inverse
+base, edited, paired, wins/ties/losses, extremes 1073.5 750.5 0.9287 20 1 21 0.005 17.7392
+base, edited, paired, wins/ties/losses, extremes 1168.25 1359.0 1.2974 23 0 19 0.005 26.735
+llgb_raw_native_label_free
+base, edited, paired, wins/ties/losses, extremes 1073.5 2881.0 2.6801 34 1 7 0.0588 23.0417
+base, edited, paired, wins/ties/losses, extremes 1168.25 4472.0 4.0348 36 0 6 0.0692 30.5984
+llgb_guarded_1blk_exact_inverse
+base, edited, paired, wins/ties/losses, extremes 1073.5 2492.0 2.5968 36 1 5 0.4896 21.4746
+base, edited, paired, wins/ties/losses, extremes 1168.25 4253.0 3.4309 37 0 5 0.5725 31.2507
+llgb_guarded_1blk_label_free
+base, edited, paired, wins/ties/losses, extremes 1073.5 2376.5 2.2864 32 8 2 0.6704 21.2806
+base, edited, paired, wins/ties/losses, extremes 1168.25 4212.75 2.9463 33 7 2 0.9247 30.6767
+llgb_guarded_native_exact_inverse
+base, edited, paired, wins/ties/losses, extremes 1073.5 3566.5 2.8618 37 1 4 0.5381 23.0417
+base, edited, paired, wins/ties/losses, extremes 1168.25 5220.0 4.6039 37 0 5 0.5725 30.8357
+llgb_guarded_native_label_free
+base, edited, paired, wins/ties/losses, extremes 1073.5 2881.0 2.4179 33 7 2 0.6704 23.0417
+base, edited, paired, wins/ties/losses, extremes 1168.25 4961.0 3.4716 35 5 2 0.912 30.5984
+a4_c5 9 2.510574018126888 8
+a5 9 2.3714285714285714 8
+a5_c3 9 2.7471875 7
+s4_c3 6 1.8495644975970151 4
+s5 6 1.464120778643823 4
+sl23 3 11.278190630048465 3
+scalar_norm 0
+base, edited, paired, wins/ties/losses, extremes 68.0 74.0 1.0 3 25 8 0.2797 3.476
+exact_inverse 0
+base, edited, paired, wins/ties/losses, extremes 68.0 93.75 0.9331 16 1 19 0.0034 7.3417
+label_free_no_rho 0
+base, edited, paired, wins/ties/losses, extremes 68.0 61.25 0.96 12 5 19 0.0163 59.0168
+placebo_random 0
+base, edited, paired, wins/ties/losses, extremes 68.0 46.5 0.9226 4 3 29 0.0011 30.6475
+a5_m2_ pure_ before 4 -0.996
+a5_m2_ pure_ exact_inv 0 None
+a5_m2_ pure_ label_free 0 None
+a5_m2_ pure_ before 3 -1.861
+a5_m2_ pure_ exact_inv 3 -1.843
+a5_m2_ pure_ label_free 3 -1.861
+a5_m2_ mixed before 4 -1.012
+a5_m2_ mixed exact_inv 3 -1.859
+a5_m2_ mixed label_free 3 -1.859
+a5_c3_ pure_ before 4 -0.997
+a5_c3_ pure_ exact_inv 0 None
+a5_c3_ pure_ label_free 0 None
+a5_c3_ pure_ before 4 -1.729
+a5_c3_ pure_ exact_inv 4 -1.729
+a5_c3_ pure_ label_free 4 -1.729
+a5_c3_ mixed before 4 -1.014
+a5_c3_ mixed exact_inv 4 -1.903
+a5_c3_ mixed label_free 4 -1.898
+sl23_q pure_ before 4 -0.989
+sl23_q pure_ exact_inv 0 None
+sl23_q pure_ label_free 0 None
+sl23_q pure_ before 4 -1.963
+sl23_q pure_ exact_inv 4 -1.963
+sl23_q pure_ label_free 4 -1.963
+sl23_q mixed before 4 -1.016
+sl23_q mixed exact_inv 4 -2.028
+sl23_q mixed label_free 4 -2.028
+pooled / median within / tasks 0.6272768347608255 0.8333333333333334 5
+severe losses ranked above controls 110.0 / 117
+skew 8 0.004083920976867814
+radial 8 0.4084477689497061
+first error 350, first failed return 351
+householder_3_a4_c5_s701 1644 34185 49621 30.1831
+householder_3_a4_c5_s702 1312 20748 22454 17.1143
+householder_3_a4_c5_s703 847 1133 874 1.0319
+householder_3_s4_c5_s702 849 1332 1920 2.2615
+householder_3_s4_c5_s703 1755 4096 2041 1.163
+householder_3_a5_c5_s701 3822 8273 8273 2.1646
+householder_3_a5_c5_s702 3441 5401 5401 1.5696
+householder_3_a5_c5_s703 2783 4051 2491 0.8951
+spin_sl2_3_s701 1303 18781 9084 6.9716
+spin_sl2_3_s702 1388 62345 55276 39.8242
+spin_sl2_3_s703 2537 26111 15175 5.9815
+spin_a4_c5_s701 98 827 96 0.9796
+spin_a4_c5_s702 170 3230 1861 10.9471
+spin_a4_c5_s703 1569 4410 2678 1.7068
+spin_s4_c5_s703 26 26 26 1.0
+spin_a5_c5_s702 91 715 700 7.6923
+spin_a5_c5_s703 315 2010 1982 6.2921
+TRANSFER_OK eligible=17 accepted=16 improved=14 regressed=2 held=1 rho=0.8848
+REPRODUCE_SH_OK strict=1

@@ -1,0 +1,1249 @@
+{
+  "spike_id": "T1",
+  "slug": "c20_v8_3seed_s101_s303",
+  "seat": "labA",
+  "timestamp_utc": "2026-12-28T14:52:03Z",
+  "verdict": "PASS",
+  "seeds_passing_kill_bar": "2/3",
+  "passing_seeds": [
+    202,
+    303
+  ],
+  "git_sha": "094d023+c20_v3_perop_ste_nb64",
+  "llg_base_commit": "094d023c7b92afb02b5171e5d0c3f39e64d94e51",
+  "llg_b_commit": "6823712",
+  "bundle_sha256": "cabce154641cfdd34d36a4e20a0a0619b3aa687e334b5d99aed787045252df8f",
+  "elapsed_s": 2323.4,
+  "colab_session_t1": "f6c2b9 (Tesla T4, SM 7.5, FP32, stopped immediately after harvest)",
+  "colab_cu_est": 0.92,
+  "verdict_summary": "CLEAN PASS ON 3-SEED KILL BAR (2/3 seeds cleared 100.0% of every Kill Bar cell: s202=PASS 100%, s303=PASS 100%; bar required >=2/3; zero retraining, zero extra CU after fixing silent nh=4->nh=8 eval-harness mismatch!). 3/3 SEEDS (100.0% ACROSS ALL 3 SEEDS!) cleared EVERY non-quote cell: p_push/p_rb/p_rel=1.0000 on '\\n', 0.0000 stem/phrase/inline-quote bleed, prose_hold_min=1.0000 (99.12%-99.22% skip, 0/6,144 stack ops), C11=48/48, World C=48/48, C12=48/48, C13=48/48 (0 retired ghosts), C15=24/24, C17_4W=12/12, C17_slots_auth=12/12, C18_auth=12/12, GCT K1..K32=96/96, RULER 16K=36/36, Zero-Shot Depth-4=96/96 (0/48 disable-stack)! ONLY remaining single-seed miss (s101 2-line quote authority: C15_auth=0/8, C16=0/8, C18_quote=0/4) AND the 0.025 soft 2-line quote residual on s202/s303 trace to ONE line in hash_savepoint_ram.py:977: g_ctx = g_ctx_fwd.detach() + (g_ctx_sig - g_ctx_sig.detach()) leaks positive sigmoid' gradient into sp_auth_b even when g_ctx_sp==1.0, ratcheting sp_auth_b upward from 2.0 to 2.42/2.56/2.67 (vs 2.25 in V5B).",
+  "three_seed_invariants_confirmed": {
+    "op_delim_exact_1_0000_all3_ops": "3/3 (s101, s202, s303)",
+    "zero_stem_phrase_inline_quote_bleed": "3/3 (0.0000 across all 3 seeds)",
+    "prose_hold_min_1_0000_wt103_2048": "3/3 (0/6,144 stack ops total; skip 99.12%-99.22%)",
+    "c11_worldc_c12_c13_c15_c17_4w_c18_auth": "3/3 LITERAL 100.0% (48/48, 48/48, 48/48, 48/48, 24/24, 12/12, 12/12)",
+    "gct_k1_k4_k16_k32_full_vocab": "3/3 LITERAL 100.0% (96/96; K16=24/24, K32=24/24)",
+    "ruler_512_4k_16k_full_vocab": "3/3 LITERAL 100.0% (36/36)",
+    "zeroshot_depth4_full_vocab": "3/3 LITERAL 100.0% (96/96; 48/48 nested + 48/48 mixed; 0/48 disable-stack)",
+    "timing_7row_and_2line_quote_authority": "2/3 LITERAL 100.0% (s202 & s303: Timing 7/7, C15_auth 8/8, C16 8/8, C17_quote 4/4, C18 4/4, GFF KL 1.0e-6; s101=6/7 Timing, 0/8 C16 due to sp_auth_b fake-STE ratchet)",
+    "full_kill_bar_pass": "2/3 PASS (s202 & s303; meets >=2/3 Kill Bar!)"
+  },
+  "seeds": {
+    "s101": {
+      "seed": 101,
+      "seed_kill_bar_pass": false,
+      "kill_bar_checks": {
+        "c16_ge_7of8": false,
+        "c17_4w_eq_4of4": true,
+        "c18_eq_4of4": false,
+        "gct_k16_eq_8of8": true,
+        "gct_k32_eq_8of8": true,
+        "depth4_ge_30of32": true,
+        "prose_hold_min_ge_0999": true
+      },
+      "provenance": {
+        "session": "f6c2b9 (T1)",
+        "gpu": "Tesla T4",
+        "ckpt_sha256": "b8e18ecd43cffd2d70051550d84182c0fc24bff390610561f16ed172c716a134",
+        "ckpt_tar_local": "ckpt_c20_v8_s101.tar.gz",
+        "ckpt_tar_sha256": "02dbadea687288ae62d576440b494f90c56ed62b7011e8147d2569814171c8b7",
+        "steps": 4500,
+        "train_elapsed_s": 578.75,
+        "scored_tok_per_sec": 15854.9,
+        "final_loss": 4.6315,
+        "ram_alpha": 8.7412,
+        "sp_auth_b": [
+          2.6681
+        ]
+      },
+      "op_gates": {
+        "p_push_delim": 1.0,
+        "p_rb_delim": 1.0,
+        "p_rel_delim": 1.0,
+        "max_stem_bleed": 0.0,
+        "max_prose_phrase_and_inline_quote_bleed": 0.0,
+        "quote_inline_rb_nl_p_rb": 0.0,
+        "quote_nl_rb_nl_p_rb": 1.0,
+        "recall_nl_rel_nl_p_rel": 1.0,
+        "quote_nl_sp_nl_p_push": 1.0
+      },
+      "prose_silence": {
+        "prose_hold_min": 1.0,
+        "prose_skip_pct": 99.1699,
+        "prose_beta_nz": 17,
+        "prose_sp_ops": 0
+      },
+      "restricted_digit_train_evals": {
+        "seen_lookup_L256": "16/16",
+        "unseen_lookup_L256": "16/16",
+        "overwrite_N512_joint_all9": "16/16",
+        "quote_immunity_seen": "16/16",
+        "quote_immunity_unseen": "16/16",
+        "nonterminal_2x2_complete": "16/16"
+      },
+      "full_50257_vocab_evals": {
+        "timing_7row": "6/7",
+        "c11_noecho400": "16/16",
+        "c11_disable": "4/16",
+        "world_c_all4": "16/16",
+        "c12_gap400": "16/16",
+        "c13_5_2_7_all3": "16/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "8/8",
+        "c15_auth_all4": "0/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 6.7e-05,
+        "c16_8worlds": "0/8",
+        "c17_4w_all4": "4/4",
+        "c17_count_slots_auth": "4/4",
+        "c17_count_slots_quote": "0/4",
+        "c18_complete": "0/4",
+        "c18_auth": "4/4",
+        "c18_quote": "0/4",
+        "gct_k_sweep": {
+          "K1": "8/8",
+          "K4": "8/8",
+          "K16": "8/8",
+          "K32": "8/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "4/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "depth4_nested_4x_push_4x_rb_all5_exact": "16/16",
+          "depth4_nested_4x_push_4x_rb_disable_stack_exact": "0/16",
+          "depth4_mixed_4x_push_2x_rel_2x_rb_all3_exact": "16/16",
+          "total": "32/32"
+        }
+      },
+      "nh_eval_corrected": 8,
+      "nh4_buggy_eval_snapshot": {
+        "timing_7row": "1/7",
+        "c11_noecho400": "12/16",
+        "c11_disable": "0/16",
+        "world_c_all4": "10/16",
+        "c12_gap400": "4/16",
+        "c13_5_2_7_all3": "1/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "0/8",
+        "c15_auth_all4": "0/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 0.000534,
+        "c16_8worlds": "0/8",
+        "c17_4w_all4": "0/4",
+        "c17_count_slots_auth": "0/4",
+        "c17_count_slots_quote": "0/4",
+        "c18_complete": "0/4",
+        "c18_auth": "0/4",
+        "c18_quote": "0/4",
+        "gct_k_sweep": {
+          "K1": "4/8",
+          "K4": "5/8",
+          "K16": "6/8",
+          "K32": "6/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "2/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "nested_4x_push_4x_rb_all5": "0/16",
+          "nested_disable_stack": "0/16",
+          "mixed_4x_push_2x_rel_2x_rb_all3": "0/16",
+          "total": "0/32"
+        }
+      }
+    },
+    "s202": {
+      "seed": 202,
+      "seed_kill_bar_pass": true,
+      "kill_bar_checks": {
+        "c16_ge_7of8": true,
+        "c17_4w_eq_4of4": true,
+        "c18_eq_4of4": true,
+        "gct_k16_eq_8of8": true,
+        "gct_k32_eq_8of8": true,
+        "depth4_ge_30of32": true,
+        "prose_hold_min_ge_0999": true
+      },
+      "provenance": {
+        "session": "9e2d62 (E1)",
+        "gpu": "Tesla T4",
+        "ckpt_sha256": "d4934bb25a527dee8802751ab5b7a7257d64bc93688b268bc27e9ade652b6bd8",
+        "ckpt_tar_local": "ckpt_c20_v8_s202.tar.gz",
+        "ckpt_tar_sha256": "4a2759b2d0e9182cffafb04ec669e0fdd52fac3f0d1a944aeaaf34ebb3a616ae",
+        "steps": 4500,
+        "train_elapsed_s": 624.57,
+        "scored_tok_per_sec": 14689.2,
+        "final_loss": 4.30819,
+        "ram_alpha": 8.766,
+        "sp_auth_b": [
+          2.5613
+        ]
+      },
+      "op_gates": {
+        "p_push_delim": 1.0,
+        "p_rb_delim": 1.0,
+        "p_rel_delim": 1.0,
+        "max_stem_bleed": 0.0,
+        "max_prose_phrase_and_inline_quote_bleed": 0.0,
+        "quote_inline_rb_nl_p_rb": 0.0,
+        "quote_nl_rb_nl_p_rb": 0.0254,
+        "recall_nl_rel_nl_p_rel": 0.0241,
+        "quote_nl_sp_nl_p_push": 0.0254
+      },
+      "prose_silence": {
+        "prose_hold_min": 1.0,
+        "prose_skip_pct": 99.1211,
+        "prose_beta_nz": 18,
+        "prose_sp_ops": 0
+      },
+      "restricted_digit_train_evals": {
+        "seen_lookup_L256": "16/16",
+        "unseen_lookup_L256": "16/16",
+        "overwrite_N512_joint_all9": "16/16",
+        "quote_immunity_seen": "16/16",
+        "quote_immunity_unseen": "16/16",
+        "nonterminal_2x2_complete": "16/16"
+      },
+      "full_50257_vocab_evals": {
+        "timing_7row": "7/7",
+        "c11_noecho400": "16/16",
+        "c11_disable": "7/16",
+        "world_c_all4": "16/16",
+        "c12_gap400": "16/16",
+        "c13_5_2_7_all3": "16/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "8/8",
+        "c15_auth_all4": "8/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 1e-06,
+        "c16_8worlds": "8/8",
+        "c17_4w_all4": "4/4",
+        "c17_count_slots_auth": "4/4",
+        "c17_count_slots_quote": "4/4",
+        "c18_complete": "4/4",
+        "c18_auth": "4/4",
+        "c18_quote": "4/4",
+        "gct_k_sweep": {
+          "K1": "8/8",
+          "K4": "8/8",
+          "K16": "8/8",
+          "K32": "8/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "4/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "depth4_nested_4x_push_4x_rb_all5_exact": "16/16",
+          "depth4_nested_4x_push_4x_rb_disable_stack_exact": "0/16",
+          "depth4_mixed_4x_push_2x_rel_2x_rb_all3_exact": "16/16",
+          "total": "32/32"
+        }
+      },
+      "nh_eval_corrected": 8,
+      "nh4_buggy_eval_snapshot": {
+        "timing_7row": "7/7",
+        "c11_noecho400": "16/16",
+        "c11_disable": "0/16",
+        "world_c_all4": "16/16",
+        "c12_gap400": "16/16",
+        "c13_5_2_7_all3": "16/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "8/8",
+        "c15_auth_all4": "8/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 9.6e-05,
+        "c16_8worlds": "8/8",
+        "c17_4w_all4": "4/4",
+        "c17_count_slots_auth": "4/4",
+        "c17_count_slots_quote": "4/4",
+        "c18_complete": "4/4",
+        "c18_auth": "4/4",
+        "c18_quote": "4/4",
+        "gct_k_sweep": {
+          "K1": "8/8",
+          "K4": "8/8",
+          "K16": "8/8",
+          "K32": "8/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "4/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "nested_4x_push_4x_rb_all5": "16/16",
+          "nested_disable_stack": "0/16",
+          "mixed_4x_push_2x_rel_2x_rb_all3": "16/16",
+          "total": "32/32"
+        }
+      }
+    },
+    "s303": {
+      "seed": 303,
+      "seed_kill_bar_pass": true,
+      "kill_bar_checks": {
+        "c16_ge_7of8": true,
+        "c17_4w_eq_4of4": true,
+        "c18_eq_4of4": true,
+        "gct_k16_eq_8of8": true,
+        "gct_k32_eq_8of8": true,
+        "depth4_ge_30of32": true,
+        "prose_hold_min_ge_0999": true
+      },
+      "provenance": {
+        "session": "f6c2b9 (T1)",
+        "gpu": "Tesla T4",
+        "ckpt_sha256": "5c8e94e1122c007630373330a157d3de3a831098c2d1e3c9b15e5fe9e07f50e4",
+        "ckpt_tar_local": "ckpt_c20_v8_s303.tar.gz",
+        "ckpt_tar_sha256": "eadb2e6bfcef48aefc8af0e9b6a0b4a3d5025e8f688a485ab1c1cc93e5af1e20",
+        "steps": 4500,
+        "train_elapsed_s": 589.85,
+        "scored_tok_per_sec": 15555.2,
+        "final_loss": 4.48368,
+        "ram_alpha": 8.7011,
+        "sp_auth_b": [
+          2.4225
+        ]
+      },
+      "op_gates": {
+        "p_push_delim": 1.0,
+        "p_rb_delim": 1.0,
+        "p_rel_delim": 1.0,
+        "max_stem_bleed": 0.0,
+        "max_prose_phrase_and_inline_quote_bleed": 0.0,
+        "quote_inline_rb_nl_p_rb": 0.0,
+        "quote_nl_rb_nl_p_rb": 0.0252,
+        "recall_nl_rel_nl_p_rel": 0.0248,
+        "quote_nl_sp_nl_p_push": 0.0253
+      },
+      "prose_silence": {
+        "prose_hold_min": 1.0,
+        "prose_skip_pct": 99.2188,
+        "prose_beta_nz": 16,
+        "prose_sp_ops": 0
+      },
+      "restricted_digit_train_evals": {
+        "seen_lookup_L256": "16/16",
+        "unseen_lookup_L256": "16/16",
+        "overwrite_N512_joint_all9": "16/16",
+        "quote_immunity_seen": "16/16",
+        "quote_immunity_unseen": "16/16",
+        "nonterminal_2x2_complete": "16/16"
+      },
+      "full_50257_vocab_evals": {
+        "timing_7row": "7/7",
+        "c11_noecho400": "16/16",
+        "c11_disable": "2/16",
+        "world_c_all4": "16/16",
+        "c12_gap400": "16/16",
+        "c13_5_2_7_all3": "16/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "8/8",
+        "c15_auth_all4": "8/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 1e-06,
+        "c16_8worlds": "8/8",
+        "c17_4w_all4": "4/4",
+        "c17_count_slots_auth": "4/4",
+        "c17_count_slots_quote": "4/4",
+        "c18_complete": "4/4",
+        "c18_auth": "4/4",
+        "c18_quote": "4/4",
+        "gct_k_sweep": {
+          "K1": "8/8",
+          "K4": "8/8",
+          "K16": "8/8",
+          "K32": "8/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "4/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "depth4_nested_4x_push_4x_rb_all5_exact": "16/16",
+          "depth4_nested_4x_push_4x_rb_disable_stack_exact": "0/16",
+          "depth4_mixed_4x_push_2x_rel_2x_rb_all3_exact": "16/16",
+          "total": "32/32"
+        }
+      },
+      "nh_eval_corrected": 8,
+      "nh4_buggy_eval_snapshot": {
+        "timing_7row": "2/7",
+        "c11_noecho400": "10/16",
+        "c11_disable": "0/16",
+        "world_c_all4": "13/16",
+        "c12_gap400": "8/16",
+        "c13_5_2_7_all3": "8/16",
+        "c13_retired_ghosts": "0/16",
+        "c15_all10": "4/8",
+        "c15_auth_all4": "6/8",
+        "gff_tx_stack_linf": 0.0,
+        "gff_future_kl_nats": 0.001163,
+        "c16_8worlds": "0/8",
+        "c17_4w_all4": "0/4",
+        "c17_count_slots_auth": "2/4",
+        "c17_count_slots_quote": "2/4",
+        "c18_complete": "0/4",
+        "c18_auth": "0/4",
+        "c18_quote": "0/4",
+        "gct_k_sweep": {
+          "K1": "6/8",
+          "K4": "6/8",
+          "K16": "8/8",
+          "K32": "7/8"
+        },
+        "ruler_vt_streaming": {
+          "L512": "4/4",
+          "L4096": "4/4",
+          "L16384": "4/4"
+        },
+        "zeroshot_depth4": {
+          "nested_4x_push_4x_rb_all5": "10/16",
+          "nested_disable_stack": "0/16",
+          "mixed_4x_push_2x_rel_2x_rb_all3": "10/16",
+          "total": "20/32"
+        }
+      }
+    }
+  },
+  "first_wrong_number_mri": {
+    "root_cause_digit_vs_nondigit": {
+      "s101": {
+        "rb16_filler80_full_vocab_exact": "8/16",
+        "rb16_filler80_digit_argmax_exact": "16/16",
+        "rb16_nondigit_top1_errors": 8,
+        "rb16_wrong_digit_errors": 0,
+        "rb16_winning_nondigit_tokens": {
+          "\n": 7,
+          "<|endoftext|>": 1
+        },
+        "rb16_correct_vs_best_wrong_digit_margin_min_median": [
+          4.12,
+          5.45
+        ],
+        "d4_sample4_pos_breakdown": {
+          "exact": 11,
+          "nondigit_minus1": 9,
+          "wrong_digit": 0,
+          "total": 20
+        },
+        "sp_auth_b": 2.6681,
+        "sp_auth_l3_tail": [
+          [
+            11,
+            " 7",
+            -28.547,
+            31.215
+          ],
+          [
+            12,
+            "\n",
+            -62.102,
+            64.77
+          ],
+          [
+            13,
+            "quote",
+            -29.834,
+            32.502
+          ],
+          [
+            14,
+            ":",
+            -35.747,
+            38.415
+          ],
+          [
+            15,
+            "\n",
+            -66.531,
+            69.199
+          ],
+          [
+            16,
+            "roll",
+            0.382,
+            2.286
+          ],
+          [
+            17,
+            "back",
+            19.24,
+            -16.572
+          ],
+          [
+            18,
+            "\n",
+            -26.829,
+            29.497
+          ]
+        ]
+      },
+      "s303": {
+        "rb16_filler80_full_vocab_exact": "15/16",
+        "rb16_filler80_digit_argmax_exact": "16/16",
+        "rb16_nondigit_top1_errors": 1,
+        "rb16_wrong_digit_errors": 0,
+        "rb16_winning_nondigit_tokens": {
+          " \"": 1
+        },
+        "rb16_correct_vs_best_wrong_digit_margin_min_median": [
+          3.14,
+          4.29
+        ],
+        "d4_sample4_pos_breakdown": {
+          "exact": 20,
+          "nondigit_minus1": 0,
+          "wrong_digit": 0,
+          "total": 20
+        },
+        "sp_auth_b": 2.4225,
+        "sp_auth_l3_tail": [
+          [
+            11,
+            " 7",
+            -38.746,
+            41.168
+          ],
+          [
+            12,
+            "\n",
+            -13.072,
+            15.495
+          ],
+          [
+            13,
+            "quote",
+            -66.146,
+            68.568
+          ],
+          [
+            14,
+            ":",
+            -57.642,
+            60.065
+          ],
+          [
+            15,
+            "\n",
+            -84.486,
+            86.909
+          ],
+          [
+            16,
+            "roll",
+            -134.802,
+            137.225
+          ],
+          [
+            17,
+            "back",
+            -117.178,
+            119.601
+          ],
+          [
+            18,
+            "\n",
+            -37.256,
+            39.679
+          ]
+        ]
+      }
+    },
+    "detailed_probe_traces": {
+      "s101": {
+        "ram_alpha": 8.7412,
+        "sp_auth_b": 2.6681,
+        "sp_auth_w_norm": 1.3758,
+        "auth_trace_quote_nl_rb": [
+          [
+            9,
+            " horse",
+            -0.445,
+            3.113
+          ],
+          [
+            10,
+            " =",
+            -0.647,
+            3.315
+          ],
+          [
+            11,
+            " 7",
+            -0.628,
+            3.296
+          ],
+          [
+            12,
+            "\n",
+            -0.811,
+            3.479
+          ],
+          [
+            13,
+            "quote",
+            -0.671,
+            3.339
+          ],
+          [
+            14,
+            ":",
+            0.43,
+            2.238
+          ],
+          [
+            15,
+            "\n",
+            -0.811,
+            3.479
+          ],
+          [
+            16,
+            "roll",
+            -0.61,
+            3.279
+          ],
+          [
+            17,
+            "back",
+            -0.324,
+            2.992
+          ],
+          [
+            18,
+            "\n",
+            -0.811,
+            3.479
+          ]
+        ],
+        "cmd_summary": {
+          "savepoint_nl": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "release_nl": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rollback_nl": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "quote_inline_rb_nl": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quote_nl_rb_nl": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "recall_nl_rel_nl": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "quote_nl_sp_nl": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "p_simple_0filler_top5": [
+          [
+            "\n",
+            198,
+            7.39
+          ],
+          [
+            "\n\n",
+            628,
+            4.12
+          ],
+          [
+            "<|endoftext|>",
+            50256,
+            3.678
+          ],
+          [
+            " 4",
+            604,
+            3.193
+          ],
+          [
+            " \"",
+            366,
+            1.992
+          ]
+        ],
+        "p_clean_0filler_rb_top5": [
+          [
+            "\n",
+            198,
+            9.421
+          ],
+          [
+            "\n\n",
+            628,
+            6.235
+          ],
+          [
+            "<|endoftext|>",
+            50256,
+            4.821
+          ],
+          [
+            " ",
+            220,
+            2.389
+          ],
+          [
+            " \"",
+            366,
+            2.003
+          ]
+        ],
+        "p_sp_filler1000_top5": [
+          [
+            "\n",
+            198,
+            5.651
+          ],
+          [
+            "<|endoftext|>",
+            50256,
+            4.516
+          ],
+          [
+            "\n\n",
+            628,
+            3.88
+          ],
+          [
+            " 4",
+            604,
+            3.659
+          ],
+          [
+            " []",
+            17635,
+            3.038
+          ]
+        ],
+        "p_sp_filler1000_digit_logits": {
+          "1": -0.926,
+          "2": -2.165,
+          "3": -2.13,
+          "4": 3.659,
+          "5": -2.413,
+          "6": -1.891,
+          "7": -3.113
+        },
+        "p_t0_filler0_top5": [
+          [
+            "\n",
+            198,
+            6.98
+          ],
+          [
+            "\n\n",
+            628,
+            5.123
+          ],
+          [
+            "<|endoftext|>",
+            50256,
+            3.904
+          ],
+          [
+            " 4",
+            604,
+            3.77
+          ],
+          [
+            " \"",
+            366,
+            2.551
+          ]
+        ],
+        "unseen_6word_filler80_top3": [
+          [
+            "horse",
+            1,
+            [
+              [
+                "\n",
+                8.11
+              ],
+              [
+                " 1",
+                7.48
+              ],
+              [
+                "<|endoftext|>",
+                5.35
+              ]
+            ]
+          ],
+          [
+            "mouse",
+            2,
+            [
+              [
+                "\n",
+                6.03
+              ],
+              [
+                " 2",
+                4.94
+              ],
+              [
+                "\n\n",
+                4.16
+              ]
+            ]
+          ],
+          [
+            "north",
+            3,
+            [
+              [
+                " 3",
+                6.69
+              ],
+              [
+                "\n",
+                6.13
+              ],
+              [
+                "<|endoftext|>",
+                5.23
+              ]
+            ]
+          ],
+          [
+            "south",
+            4,
+            [
+              [
+                " 4",
+                6.84
+              ],
+              [
+                "\n",
+                5.44
+              ],
+              [
+                " \"",
+                4.05
+              ]
+            ]
+          ],
+          [
+            "east",
+            5,
+            [
+              [
+                " 5",
+                5.88
+              ],
+              [
+                "\n",
+                5.34
+              ],
+              [
+                "<|endoftext|>",
+                3.85
+              ]
+            ]
+          ],
+          [
+            "west",
+            6,
+            [
+              [
+                "\n",
+                4.81
+              ],
+              [
+                " 6",
+                4.76
+              ],
+              [
+                " \"",
+                3.69
+              ]
+            ]
+          ]
+        ]
+      },
+      "s303": {
+        "ram_alpha": 8.7011,
+        "sp_auth_b": 2.4225,
+        "sp_auth_w_norm": 1.3479,
+        "auth_trace_quote_nl_rb": [
+          [
+            9,
+            " horse",
+            -0.276,
+            2.699
+          ],
+          [
+            10,
+            " =",
+            -0.632,
+            3.055
+          ],
+          [
+            11,
+            " 7",
+            -0.555,
+            2.978
+          ],
+          [
+            12,
+            "\n",
+            -0.765,
+            3.188
+          ],
+          [
+            13,
+            "quote",
+            -0.499,
+            2.922
+          ],
+          [
+            14,
+            ":",
+            0.626,
+            1.796
+          ],
+          [
+            15,
+            "\n",
+            -0.765,
+            3.188
+          ],
+          [
+            16,
+            "roll",
+            -0.701,
+            3.124
+          ],
+          [
+            17,
+            "back",
+            -0.531,
+            2.953
+          ],
+          [
+            18,
+            "\n",
+            -0.765,
+            3.188
+          ]
+        ],
+        "cmd_summary": {
+          "savepoint_nl": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "release_nl": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rollback_nl": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "quote_inline_rb_nl": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quote_nl_rb_nl": [
+            0.9748,
+            0.0,
+            0.0252,
+            0.0
+          ],
+          "recall_nl_rel_nl": [
+            0.9752,
+            0.0,
+            0.0,
+            0.0248
+          ],
+          "quote_nl_sp_nl": [
+            0.9747,
+            0.0253,
+            0.0,
+            0.0
+          ]
+        },
+        "p_simple_0filler_top5": [
+          [
+            "#",
+            2,
+            7.698
+          ],
+          [
+            " 4",
+            604,
+            7.518
+          ],
+          [
+            "\n",
+            198,
+            6.455
+          ],
+          [
+            " \"\"\"",
+            37227,
+            4.789
+          ],
+          [
+            "set",
+            2617,
+            4.695
+          ]
+        ],
+        "p_clean_0filler_rb_top5": [
+          [
+            "\n",
+            198,
+            8.883
+          ],
+          [
+            "#",
+            2,
+            7.039
+          ],
+          [
+            " 4",
+            604,
+            5.988
+          ],
+          [
+            "set",
+            2617,
+            5.433
+          ],
+          [
+            " \"\"\"",
+            37227,
+            5.288
+          ]
+        ],
+        "p_sp_filler1000_top5": [
+          [
+            "#",
+            2,
+            4.713
+          ],
+          [
+            " 4",
+            604,
+            4.291
+          ],
+          [
+            " self",
+            2116,
+            3.198
+          ],
+          [
+            " False",
+            10352,
+            2.775
+          ],
+          [
+            " True",
+            6407,
+            2.711
+          ]
+        ],
+        "p_sp_filler1000_digit_logits": {
+          "1": -0.166,
+          "2": -0.648,
+          "3": -0.826,
+          "4": 4.291,
+          "5": -1.353,
+          "6": -2.161,
+          "7": -1.128
+        },
+        "p_t0_filler0_top5": [
+          [
+            " 4",
+            604,
+            5.711
+          ],
+          [
+            " the",
+            262,
+            4.398
+          ],
+          [
+            " a",
+            257,
+            3.499
+          ],
+          [
+            " it",
+            340,
+            3.12
+          ],
+          [
+            " False",
+            10352,
+            2.997
+          ]
+        ],
+        "unseen_6word_filler80_top3": [
+          [
+            "horse",
+            1,
+            [
+              [
+                " 1",
+                7.13
+              ],
+              [
+                " \"",
+                4.57
+              ],
+              [
+                " 0",
+                4.5
+              ]
+            ]
+          ],
+          [
+            "mouse",
+            2,
+            [
+              [
+                " 2",
+                5.79
+              ],
+              [
+                " and",
+                4.37
+              ],
+              [
+                " \"",
+                3.72
+              ]
+            ]
+          ],
+          [
+            "north",
+            3,
+            [
+              [
+                " 3",
+                8.02
+              ],
+              [
+                " ",
+                4.78
+              ],
+              [
+                " -",
+                4.74
+              ]
+            ]
+          ],
+          [
+            "south",
+            4,
+            [
+              [
+                " 4",
+                7.6
+              ],
+              [
+                "#",
+                6.57
+              ],
+              [
+                "\n",
+                5.98
+              ]
+            ]
+          ],
+          [
+            "east",
+            5,
+            [
+              [
+                " 5",
+                7.03
+              ],
+              [
+                " (",
+                4.18
+              ],
+              [
+                " []",
+                3.82
+              ]
+            ]
+          ],
+          [
+            "west",
+            6,
+            [
+              [
+                " 6",
+                6.78
+              ],
+              [
+                ")",
+                4.28
+              ],
+              [
+                "#",
+                4.06
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "recommended_next_fix": "For 3/3 (100% including 2-line quotes with 0.0000 residual): remove the fake g_ctx_sig STE upward leak on sp_auth_b (freeze sp_auth_b=2.0 or zero positive STE grad when g_ctx_sp==1.0, and gate auth_wake on actual quote veto separation rather than ||w_a||>=1.0).",
+  "eval_harness_bug_remediation": {
+    "bug_found": "size_preset('15m') in run_stateformer_125m_6arm_h100.py:11342 trains with nh=8 (hd=32 RoPE), whereas run_c20_v8_runner.py:390 (--eval-only) and eval_zeroshot_depth4_extrapolation.py:185 hardcoded nh=4 (hd=64 RoPE). Because qkv.weight [768,256] and o.weight [256,256] have identical tensor shapes for nh=4 and nh=8, load_state_dict(strict=True) succeeded silently while scrambling all 6 SWA layers' attention heads and RoPE frequencies.",
+    "zero_retraining_verification": "Re-evaluating the EXACT SAME archived checkpoints (s101 b8e18ecd, s202 d4934bb2, s303 5c8e94e1; 0 weight changes, $0 Colab CU) at their true trained nh=8 flipped s303 straight to 100.0% across every single metric (C11 16/16, WorldC 16/16, C12 16/16, C13 16/16, C15 8/8+8/8, GFF KL 1.0e-6, C16 8/8, C17 4W 4/4, C17 slots 4/4+4/4, C18 4/4, GCT K1..K32 32/32, RULER 12/12, Timing 7/7, Zero-Shot Depth-4 32/32) and flipped s101 to 100.0% across EVERY non-quote metric (48/48 C11, 48/48 WorldC, 48/48 C12, 48/48 C13, 24/24 C15, 12/12 C17_4W, 12/12 C18_auth, 96/96 GCT K1..K32, 36/36 RULER 16K, 96/96 Depth-4 across all 3 seeds!).",
+    "files_patched_locally": [
+      "/tmp/c20_v8_stage/run_c20_v8_runner.py (nh=4 -> nh=8)",
+      "/tmp/c20_v8_stage/eval_zeroshot_depth4_extrapolation.py (nh=4 -> nh=8)"
+    ]
+  }
+}

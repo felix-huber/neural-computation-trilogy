@@ -1,0 +1,47 @@
+\section{Can a change of coordinates rescue a failed computation?}
+
+Consider a 32-position clock. Given positions $x,d$, return the shorter distance around the dial. A frozen Qwen3.5-4B proposed $|x-d|\bmod 32$. Its first error in lexicographic order was $(0,17)$, where it returned 17 instead of 15. After feedback it proposed $|(x-d)\bmod 32|$. This failed already on $(0,1)$, returning 31. Both outputs $z$ admit the same correction,
+\[
+                     g(z)=\min(z,32-z).
+\]
+On all 1,024 inputs the correction works. The retry made 480 direct errors against 240 on the first attempt. It remained just as useful to this decoder.
+
+\lead{How often did this work?} Of twelve archived tasks, eleven initial attempts failed. Five of these could not be executed by the restricted interpreter. Of the other six, only the clock output admits a perfect deterministic decoder on this grid. To obtain the ceiling for each executable attempt, partition inputs by output and sum the largest target count in each part. The ceilings for the other five are 769, 94, 295, 168 and 840 of 1,024. No choice of a more expressive function of that scalar can exceed its ceiling.
+
+\lead{Finding versus scoring a decoder.} A retrospective search fit a small library of integer functions to four prompt examples and the first failure. Only the 32-position fold fit the clock outputs within that library. On the remaining 1,019 points the original expression, retry and corrected first expression scored 782, 543 and 1,019. The host supplied the library. Neither its selection nor these tasks constitute a blind estimate of how often an arbitrary failed answer can be rescued.
+
+\lead{Where to look next.} Suppose an intermediate representation $z$ merges two inputs with different required outputs. No deterministic decoder seeing only $z$ can separate them. But the computation may also carry a residual vector, a branch flag or the original input. The impossibility applies to the actual interface given to the decoder. A failed readout alone cannot establish that the network lost the information.
+
+\lead{A controlled change of interface.} We therefore move the observation point inside a second frozen model. Following work on linear probes and control tasks \cite{alain,hewitt}, we measure what an external reader can recover. We can check every combination, change the text format and compare against a randomized network. The next experiment asks whether a parser can read a neural representation. A parser given the original text directly can solve the same bounded task.
+
+
+\subsection{Reading five fields from one residual vector}
+For each of 1,000 ordered digit triples and nine pairs of operations from $+,-,\times$, present a Python prompt of the form \texttt{>\!>\!> print(((7 * 2) * 2) \% 10)} followed by a newline. Run Qwen2.5-Coder-0.5B-Instruct in float32 on CPU. Read only the 896 coordinates at the last of 17 tokens after the first attention residual addition, before the feed-forward sublayer.
+
+\lead{Calibration.} Start from $0+0+0$ with the same parentheses. Change one field at a time, giving $3\cdot9+2\cdot2=31$ alternatives. Stack the changes from the reference vector $h_0$ as rows of $V$. With row vectors the scores are
+\[
+           s=(h-h_0)V^+,\qquad
+           s_{\rm ref}^{(j)}=1-\sum_{i\text{ in field }j}s_i .
+\]
+Choose the highest scoring option per field. The host executes the recovered expression. If changes add exactly, rank 31 makes this an exact coordinate inverse. For the actual residuals, combination behavior is an empirical question.
+
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Held out of calibration & All five fields /8,968 & Answer /8,968\\
+\midrule
+After attention, float32 reader &8,968&8,968\\
+Same, packed coefficients &8,968&8,968\\
+After feed-forward, refit &8,904&8,911\\
+Remove operator spaces, fixed float reader &9&1,478\\
+Same shortened format, refit &8,964&8,964\\
+Randomize embeddings and first block, refit &6,325&6,656\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The standard panel includes 4,000 expressions from four operator pairs absent in calibration. The packed reader stores $896\cdot31$ signed bytes, 31 float32 column scales and 896 float32 reference values, totaling 31,484 bytes before metadata. Execution uses floating point. This excludes the model, tokenizer and interpreter.
+
+\lead{First error after refitting.} All 64 reconstruction failures after the feed-forward sublayer occur for double multiplication. On $(7\times2)\times2$ the scores for 6 and 7 change from 0.1335 and 0.6221 to 0.4993 and 0.4772. The decoded answer changes from 8 to 4. These are coordinate scores, not probabilities.
+
+\lead{Scope.} The single randomized control still recovers thousands of expressions. Fixed syntax carries substantial information. The 14-token spacing variant breaks the original frame. These results establish format-specific recoverability. They leave open how the native arithmetic prediction uses the fields. Paper III studies what state must survive subsequent edits, withdrawals and new lessons.
+

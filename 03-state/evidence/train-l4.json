@@ -1,0 +1,175 @@
+{
+  "A_FullRoPE": {
+    "all_block_fallback_count": 0,
+    "all_finite": true,
+    "attn_backend": "sdpa_causal",
+    "kernel_id": "triton_hash_kolmo4t_delta_v2",
+    "peak_vram_mb": 19594.84,
+    "round_ms": [
+      723.174,
+      721.968,
+      725.41,
+      723.328,
+      728.505
+    ],
+    "step_ms_mean": 724.477,
+    "step_ms_min": 721.968,
+    "win_actual": 0
+  },
+  "B_SWA512": {
+    "all_block_fallback_count": 0,
+    "all_finite": true,
+    "attn_backend": "flex_attention",
+    "kernel_id": "triton_hash_kolmo4t_delta_v2",
+    "peak_vram_mb": 19594.83,
+    "round_ms": [
+      655.328,
+      653.407,
+      656.07,
+      656.367,
+      657.658
+    ],
+    "step_ms_mean": 655.766,
+    "step_ms_min": 653.407,
+    "win_actual": 128
+  },
+  "all_finite": true,
+  "bf16": true,
+  "chunk_size": 128,
+  "clip_grad_norm": 1.0,
+  "config": {
+    "b": 4,
+    "d": 768,
+    "dm": 64,
+    "hash_n_buckets": 32,
+    "nh": 12,
+    "nl": 12,
+    "ns": 16,
+    "sl": 4096,
+    "vocab": 50257,
+    "win": 128
+  },
+  "device": "cuda",
+  "git_sha": "cd1c17f",
+  "gpu_name": "NVIDIA L4",
+  "interleaved": true,
+  "key_table_bytes": 0,
+  "preset": "125m_4k",
+  "protect_occupied": true,
+  "ram_separate_grad_clip": false,
+  "rope_both_arms": true,
+  "schema_version": "profile_tsblock_125m_4k_v2",
+  "temp": 1.0,
+  "triton_available": true,
+  "variants": {
+    "hash_kolmo4t_swa512": {
+      "active_write_frac": 1.0,
+      "active_write_frac_soft": 1.0,
+      "all_block_fallback_count": 0,
+      "all_finite": true,
+      "arm_round_ms": [
+        807.119,
+        803.725,
+        804.823,
+        806.758,
+        806.576
+      ],
+      "attn_backend": "flex_attention",
+      "d_key": 64,
+      "e2e": {
+        "peak_vram_mb": 20695.07,
+        "step_ms_mean": 805.8,
+        "step_ms_min": 803.725
+      },
+      "hard_active_write_frac": 0.4146,
+      "hash_iso_gates": true,
+      "hash_kolmo": true,
+      "hash_local_wg": true,
+      "hash_residual_tx": true,
+      "hash_tied_tx": true,
+      "hash_write_lags": [
+        1,
+        2
+      ],
+      "kernel_id": "triton_hash_kolmo4t_delta_v2",
+      "key_mode": "ca49_past3",
+      "key_table_bytes": 0,
+      "kolmogorov_4t": true,
+      "overhead_vs_swa512_ms": 150.034,
+      "overhead_vs_swa_ms": 150.034,
+      "parallel_stream": false,
+      "precompute_rademacher": false,
+      "protect_occupied": true,
+      "ratio_vs_full_rope": 1.1123,
+      "rope_round_ms": [
+        723.174,
+        721.968,
+        725.41,
+        723.328,
+        728.505
+      ],
+      "stages_ms": {
+        "swa_trunk_total": 655.766
+      },
+      "temp": 1.0,
+      "use_direct_scan": true,
+      "vram_delta_vs_full_rope_mb": 1100.23,
+      "win_actual": 128
+    },
+    "hash_kolmo4t_swa512_par": {
+      "active_write_frac": 1.0,
+      "active_write_frac_soft": 1.0,
+      "all_block_fallback_count": 0,
+      "all_finite": true,
+      "arm_round_ms": [
+        897.783,
+        897.927,
+        909.291,
+        910.017,
+        909.733
+      ],
+      "attn_backend": "flex_attention",
+      "d_key": 64,
+      "e2e": {
+        "peak_vram_mb": 20692.32,
+        "step_ms_mean": 904.95,
+        "step_ms_min": 897.783
+      },
+      "hard_active_write_frac": 0.4299,
+      "hash_iso_gates": true,
+      "hash_kolmo": true,
+      "hash_local_wg": true,
+      "hash_residual_tx": true,
+      "hash_tied_tx": true,
+      "hash_write_lags": [
+        1,
+        2
+      ],
+      "kernel_id": "triton_hash_kolmo4t_delta_v2",
+      "key_mode": "ca49_past3",
+      "key_table_bytes": 0,
+      "kolmogorov_4t": true,
+      "overhead_vs_swa512_ms": 249.184,
+      "overhead_vs_swa_ms": 249.184,
+      "parallel_stream": true,
+      "precompute_rademacher": false,
+      "protect_occupied": true,
+      "ratio_vs_full_rope": 1.2491,
+      "rope_round_ms": [
+        723.174,
+        721.968,
+        725.41,
+        723.328,
+        728.505
+      ],
+      "stages_ms": {
+        "swa_trunk_total": 655.766
+      },
+      "temp": 1.0,
+      "use_direct_scan": true,
+      "vram_delta_vs_full_rope_mb": 1097.48,
+      "win_actual": 128
+    }
+  },
+  "wg_bias_override": 0.5
+}

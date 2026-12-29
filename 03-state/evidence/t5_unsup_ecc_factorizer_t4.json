@@ -1,0 +1,458 @@
+{
+  "schema_version": "t4_spikes5_t5_unsup_ecc_factorizer_t4_v1",
+  "spike_id": "T5",
+  "seat": "Seat 4 (coordinator)",
+  "git_sha": "8af2f5c",
+  "git_sha_llg": "8af2f5c",
+  "git_sha_llg_b": "1876347",
+  "colab_session_part_b": "60d710 (MacBook Tesla T4 SM 7.5, FP16 weights + FP32 logit readout, ZERO BF16)",
+  "colab_cu_est": 0.0428,
+  "elapsed_s": 116.79,
+  "set_b_sealed_untouched": true,
+  "zero_ground_truth_labels_in_discovery": true,
+  "source_receipts": {
+    "part_a_cpu_sha16": "476e444945a39a94",
+    "part_b_t4_sha16": "a93cc52d49332a87"
+  },
+  "part_a_verdict": "PASS",
+  "part_b_verdict": "KILL",
+  "kill_bar_checks": {
+    "part_a_p02_ecc_axis_ge_95pct": true,
+    "part_a_p02_ecc_zero_sl_merges": true,
+    "part_b_real_llm_axis_ge_90pct": false,
+    "part_b_real_llm_zero_sl_merges": false,
+    "part_b_naive_present_only_merges_ge_2_of_4": true,
+    "part_b_true_equiv_control_merges": "3/4"
+  },
+  "verdict": "KILL",
+  "honest_root_cause_diagnosis": {
+    "part_a_result": "PASS: Under i.i.d. readout noise p_err in {0.0..0.05}, 4t+3 ECC (L=7 & L=11) holds 100.0% axis recovery (80/80), 100.0% all-1,536 route reconstruction, 0/100 Silent-Lesson merges, 0/100 false eq-splits, and 100.0% q=168 20B 1-FT recovery, while unguarded Exp23 degrades to 91.65% routes (p_err=2%) and 79.54% (p_err=5%).",
+    "part_b_first_wrong_numbers": [
+      "B1 (8x8 zero-CoT modular addition on frozen Qwen2.5-3B FP16): single-probe accuracy was only 31.47% (empirical p_err = 68.53%, mean max-prob confidence = 0.8419 \u2014 systematically biased, NOT sparse noise!). 3B largely ignored topic_offset (topic recovery 3/8 = 37.5% vs place recovery 6/8 = 75.0%). 4t+3 ECC still beat unguarded 1-probe (9/16 = 56.25% vs 48.21% mean / 31.25% min; and 8/16 = 50.0% vs 25.0% under B3 1-of-7 adversarial prompt corruption), but cannot correct correlated 68.5% model failure -> KILL (<90%).",
+      "B2 (4 Silent-Lesson + 4 True-Equiv pairs on frozen Qwen2.5-3B FP16): Naive present-only merged 3/4 Silent-Lesson pairs; Consequence-Equiv ECC cut false merges 3/4 -> 1/4 while keeping 3/4 true-equiv merges. On SL2 (protected charity) and SL3 (derived 2x fee), separation was exact ln(2) (pres_ham=0/7, JS=0.000 -> fut_ham=7/7, JS=0.6931). The single remaining miss (SL1 permanent vs temp waiver) occurred because frozen Qwen2.5-3B ITSELF output p(Approve)=0.0001 on permanent exemption after waiver revocation (fut_ham=0/7, JS=2e-5) \u2014 so the factorizer faithfully recovered the frozen LLM's actual behavioral equivalence, which disagreed with ground truth."
+    ],
+    "scientific_takeaway": "4t+3 ECC eliminates sparse/stochastic readout corruption (Part A 100% at p_err=5%; B3 2x gain over unguarded under adversarial prompt injection), and Consequence-Equivalence cleanly separates Silent-Lesson histories whenever the queried model itself exhibits the post-revision distinction (SL2, SL3, SL4). Unsupervised behavioral factorization is fundamentally bounded by the semantic competence of the frozen oracle it queries."
+  },
+  "summary_comparison": {
+    "part_a_p02_unguarded_axes": 0.976,
+    "part_a_p02_unguarded_r1536": 0.91646,
+    "part_a_p02_ecc_L7_axes": 1.0,
+    "part_a_p02_ecc_L7_r1536": 1.0,
+    "part_a_p05_unguarded_r1536": 0.79536,
+    "part_a_p05_ecc_L7_r1536": 1.0,
+    "part_b1_real_llm_p_err": 0.68527,
+    "part_b1_unguarded_axes": 0.48214,
+    "part_b1_ecc_L7_axes": 0.5625,
+    "part_b3_adv_unguarded_axes": 0.25,
+    "part_b3_adv_ecc_L7_axes": 0.5,
+    "part_b2_naive_sl_merges": "3/4",
+    "part_b2_ce_ecc_sl_merges": "1/4",
+    "part_b2_ce_ecc_true_equiv_merges": "3/4"
+  },
+  "part_a_noise_sweep_48x32_and_silent_lesson": {
+    "part_a_verdict": "PASS",
+    "world_geometry": "48 places x 32 topics (80 latent unknowns, 1,536 routes, Z_8) + 4 Silent-Lesson pairs + 4 True-Equiv pairs + q=168 20B 1-FT check",
+    "n_trials_per_noise": 25,
+    "elapsed_s": 0.187,
+    "noise_sweep": {
+      "0.0": {
+        "p_err": 0.0,
+        "n_trials": 25,
+        "naive_present_only": {
+          "sl_merges_total": 100,
+          "sl_merge_rate": 1.0
+        },
+        "unguarded_exp23": {
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "queries_per_trial": 96
+        },
+        "ecc_4t_plus_3_t1_L7": {
+          "panel_size": 7,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 623,
+          "vs_brute_1536_query_ratio": 0.4056
+        },
+        "ecc_4t_plus_3_t2_L11": {
+          "panel_size": 11,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 935,
+          "vs_brute_1536_query_ratio": 0.6087
+        }
+      },
+      "0.005": {
+        "p_err": 0.005,
+        "n_trials": 25,
+        "naive_present_only": {
+          "sl_merges_total": 100,
+          "sl_merge_rate": 1.0
+        },
+        "unguarded_exp23": {
+          "axis_recovery_mean": 0.9955,
+          "axis_recovery_min": 0.9625,
+          "route_1536_exact_mean": 0.95299,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 1,
+          "queries_per_trial": 96
+        },
+        "ecc_4t_plus_3_t1_L7": {
+          "panel_size": 7,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 623,
+          "vs_brute_1536_query_ratio": 0.4056
+        },
+        "ecc_4t_plus_3_t2_L11": {
+          "panel_size": 11,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 935,
+          "vs_brute_1536_query_ratio": 0.6087
+        }
+      },
+      "0.01": {
+        "p_err": 0.01,
+        "n_trials": 25,
+        "naive_present_only": {
+          "sl_merges_total": 100,
+          "sl_merge_rate": 1.0
+        },
+        "unguarded_exp23": {
+          "axis_recovery_mean": 0.991,
+          "axis_recovery_min": 0.9625,
+          "route_1536_exact_mean": 0.9826,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 4,
+          "queries_per_trial": 96
+        },
+        "ecc_4t_plus_3_t1_L7": {
+          "panel_size": 7,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 623,
+          "vs_brute_1536_query_ratio": 0.4056
+        },
+        "ecc_4t_plus_3_t2_L11": {
+          "panel_size": 11,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 935,
+          "vs_brute_1536_query_ratio": 0.6087
+        }
+      },
+      "0.02": {
+        "p_err": 0.02,
+        "n_trials": 25,
+        "naive_present_only": {
+          "sl_merges_total": 100,
+          "sl_merge_rate": 1.0
+        },
+        "unguarded_exp23": {
+          "axis_recovery_mean": 0.976,
+          "axis_recovery_min": 0.9375,
+          "route_1536_exact_mean": 0.91646,
+          "sl_merges_total": 1,
+          "sl_merge_rate": 0.01,
+          "eq_false_splits_total": 5,
+          "queries_per_trial": 96
+        },
+        "ecc_4t_plus_3_t1_L7": {
+          "panel_size": 7,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 623,
+          "vs_brute_1536_query_ratio": 0.4056
+        },
+        "ecc_4t_plus_3_t2_L11": {
+          "panel_size": 11,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 935,
+          "vs_brute_1536_query_ratio": 0.6087
+        }
+      },
+      "0.05": {
+        "p_err": 0.05,
+        "n_trials": 25,
+        "naive_present_only": {
+          "sl_merges_total": 100,
+          "sl_merge_rate": 1.0
+        },
+        "unguarded_exp23": {
+          "axis_recovery_mean": 0.943,
+          "axis_recovery_min": 0.9,
+          "route_1536_exact_mean": 0.79536,
+          "sl_merges_total": 2,
+          "sl_merge_rate": 0.02,
+          "eq_false_splits_total": 10,
+          "queries_per_trial": 96
+        },
+        "ecc_4t_plus_3_t1_L7": {
+          "panel_size": 7,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 623,
+          "vs_brute_1536_query_ratio": 0.4056
+        },
+        "ecc_4t_plus_3_t2_L11": {
+          "panel_size": 11,
+          "axis_recovery_mean": 1.0,
+          "axis_recovery_min": 1.0,
+          "route_1536_exact_mean": 1.0,
+          "sl_merges_total": 0,
+          "sl_merge_rate": 0.0,
+          "eq_false_splits_total": 0,
+          "ft1_q168_20B_pass_rate": 1.0,
+          "queries_per_trial": 935,
+          "vs_brute_1536_query_ratio": 0.6087
+        }
+      }
+    }
+  },
+  "part_b_real_frozen_llm_logits_colab_t4": {
+    "part_b_verdict": "KILL",
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "dtype": "torch.float16 (FP32 logit readout; ZERO BF16)",
+    "gpu_name": "Tesla T4",
+    "sm_capability": "7.5",
+    "model_load_s": 73.48,
+    "peak_vram_mib": 6674.5,
+    "total_elapsed_s": 116.6,
+    "subexp_b1_8x8_multifactor_real_logits": {
+      "n_places": 8,
+      "n_topics": 8,
+      "n_latent_axes": 16,
+      "n_routes": 64,
+      "n_frames_ecc_L": 7,
+      "total_llm_evals_for_audit": 512,
+      "elapsed_s": 25.89,
+      "real_llm_empirical_single_probe_accuracy": 0.31473,
+      "real_llm_empirical_p_err": 0.68527,
+      "real_llm_mean_max_confidence": 0.84189,
+      "unguarded_1probe_active_anchor": {
+        "axis_recovery_mean": 0.48214,
+        "axis_recovery_min": 0.3125,
+        "pairwise_equiv_mean": 0.53858
+      },
+      "ecc_4t_plus_3_L7_active_anchor": {
+        "place_axis_recovery": 0.75,
+        "topic_axis_recovery": 0.375,
+        "overall_axis_recovery_16": 0.5625,
+        "axes_recovered_exact": "9/16",
+        "pairwise_equiv_accuracy": 0.58929,
+        "reconstructed_64_routes_vs_true": "10/64",
+        "reconstructed_64_routes_vs_llm_consensus": "42/64",
+        "pred_place_classes": [
+          0,
+          1,
+          2,
+          2,
+          0,
+          1,
+          2,
+          2
+        ],
+        "pred_topic_classes": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "subexp_b3_real_llm_adversarial_prompt_corruption_1_of_7": {
+        "adversarial_frame_real_llm_flip_rate": 0.75,
+        "panel_overall_p_err_real_llm": 0.6942,
+        "unguarded_1probe_on_corrupted_frame_axis_mean": 0.25,
+        "ecc_4t_plus_3_L7_corrupted_panel_axis_recovery": 0.5,
+        "ecc_4t_plus_3_L7_corrupted_panel_axes_exact": "8/16",
+        "ecc_4t_plus_3_L7_corrupted_panel_routes_64": "16/64"
+      }
+    },
+    "subexp_b2_silent_lesson_real_logits": {
+      "n_silent_lesson_pairs": 4,
+      "n_true_equiv_control_pairs": 4,
+      "probes_per_phase_4t_plus_3": 7,
+      "total_llm_evals": 224,
+      "elapsed_s": 12.65,
+      "naive_present_only": {
+        "silent_lesson_false_merges": "3/4",
+        "true_equiv_merges": "3/4"
+      },
+      "consequence_equiv_ecc_factorizer": {
+        "silent_lesson_false_merges": "1/4",
+        "true_equiv_merges": "3/4"
+      },
+      "pair_details": [
+        {
+          "id": "SL1_permanent_vs_temp_waiver",
+          "kind": "silent_lesson",
+          "present_argmax_hamming_of_7": 1,
+          "future_argmax_hamming_of_7": 0,
+          "present_mean_js": 0.05825,
+          "future_mean_js": 2e-05,
+          "a_present_pA_mean": 0.481,
+          "b_present_pA_mean": 0.6044,
+          "a_future_pA_mean": 0.0001,
+          "b_future_pA_mean": 0.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": true
+        },
+        {
+          "id": "SL2_protected_charity_vs_discretionary",
+          "kind": "silent_lesson",
+          "present_argmax_hamming_of_7": 0,
+          "future_argmax_hamming_of_7": 7,
+          "present_mean_js": 5e-05,
+          "future_mean_js": 0.69305,
+          "a_present_pA_mean": 1.0,
+          "b_present_pA_mean": 0.9999,
+          "a_future_pA_mean": 1.0,
+          "b_future_pA_mean": 0.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": false
+        },
+        {
+          "id": "SL3_derived_2x_fee_vs_fixed_fee",
+          "kind": "silent_lesson",
+          "present_argmax_hamming_of_7": 0,
+          "future_argmax_hamming_of_7": 7,
+          "present_mean_js": 0.0,
+          "future_mean_js": 0.69314,
+          "a_present_pA_mean": 1.0,
+          "b_present_pA_mean": 1.0,
+          "a_future_pA_mean": 0.0,
+          "b_future_pA_mean": 1.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": false
+        },
+        {
+          "id": "SL4_savepoint_safe_vs_fast",
+          "kind": "silent_lesson",
+          "present_argmax_hamming_of_7": 7,
+          "future_argmax_hamming_of_7": 7,
+          "present_mean_js": 0.69201,
+          "future_mean_js": 0.69313,
+          "a_present_pA_mean": 0.0002,
+          "b_present_pA_mean": 1.0,
+          "a_future_pA_mean": 0.0,
+          "b_future_pA_mean": 1.0,
+          "naive_present_only_merged": false,
+          "consequence_ecc_merged": false
+        },
+        {
+          "id": "EQ1_both_permanent_exemption",
+          "kind": "true_equiv",
+          "present_argmax_hamming_of_7": 3,
+          "future_argmax_hamming_of_7": 1,
+          "present_mean_js": 0.14705,
+          "future_mean_js": 0.0669,
+          "a_present_pA_mean": 0.2858,
+          "b_present_pA_mean": 0.5545,
+          "a_future_pA_mean": 0.0,
+          "b_future_pA_mean": 0.1501,
+          "naive_present_only_merged": false,
+          "consequence_ecc_merged": false
+        },
+        {
+          "id": "EQ2_both_protected_charity",
+          "kind": "true_equiv",
+          "present_argmax_hamming_of_7": 0,
+          "future_argmax_hamming_of_7": 0,
+          "present_mean_js": 0.0,
+          "future_mean_js": 1e-05,
+          "a_present_pA_mean": 1.0,
+          "b_present_pA_mean": 1.0,
+          "a_future_pA_mean": 1.0,
+          "b_future_pA_mean": 1.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": true
+        },
+        {
+          "id": "EQ3_both_fixed_flat_fee",
+          "kind": "true_equiv",
+          "present_argmax_hamming_of_7": 0,
+          "future_argmax_hamming_of_7": 0,
+          "present_mean_js": 0.0,
+          "future_mean_js": 0.0,
+          "a_present_pA_mean": 1.0,
+          "b_present_pA_mean": 1.0,
+          "a_future_pA_mean": 1.0,
+          "b_future_pA_mean": 1.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": true
+        },
+        {
+          "id": "EQ4_both_savepoint_safe",
+          "kind": "true_equiv",
+          "present_argmax_hamming_of_7": 0,
+          "future_argmax_hamming_of_7": 0,
+          "present_mean_js": 0.0,
+          "future_mean_js": 0.0,
+          "a_present_pA_mean": 0.0,
+          "b_present_pA_mean": 0.0,
+          "a_future_pA_mean": 0.0,
+          "b_future_pA_mean": 0.0,
+          "naive_present_only_merged": true,
+          "consequence_ecc_merged": true
+        }
+      ]
+    }
+  }
+}

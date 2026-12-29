@@ -1,0 +1,190 @@
+{
+  "model_meta": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "gpu_name": "Tesla T4",
+    "cuda_capability": [
+      7,
+      5
+    ],
+    "dtype": "4bit_nf4_fp16_compute",
+    "bf16_used": false,
+    "load_s": 205.45
+  },
+  "embedding_cache_s": {
+    "train": 1984.96,
+    "dev": 96.04
+  },
+  "few_shot_train_ids": [
+    "train-437",
+    "train-438",
+    "train-440"
+  ],
+  "selected": {
+    "best_armA_variant": "reason",
+    "best_armB_k": 4,
+    "best_armC_kind": "C_ind"
+  },
+  "dev_scores": {
+    "armA_direct": {
+      "variant": "direct",
+      "correct": 4,
+      "n": 199,
+      "em5": 0.0201,
+      "valid_json": 143,
+      "total_tokens": 135094,
+      "wall_s": 295.11
+    },
+    "armA_reason": {
+      "variant": "reason",
+      "correct": 9,
+      "n": 199,
+      "em5": 0.0452,
+      "valid_json": 109,
+      "total_tokens": 199790,
+      "wall_s": 682.86
+    },
+    "armB_k2": {
+      "k": 2,
+      "correct": 29,
+      "n": 199,
+      "em5": 0.1457,
+      "total_tokens": 181116,
+      "wall_s": 233.53
+    },
+    "armB_k4": {
+      "k": 4,
+      "correct": 37,
+      "n": 199,
+      "em5": 0.1859,
+      "total_tokens": 195857,
+      "wall_s": 251.05
+    },
+    "armC_ind": {
+      "arm": "C_ind",
+      "correct": 122,
+      "n": 199,
+      "em5": 0.6131,
+      "replay_exact": "199/199",
+      "intervention_opportunities": 0,
+      "intervention_opp_correct": 0
+    },
+    "armE_minus_shared_abs": {
+      "arm": "E_minus",
+      "correct": 118,
+      "n": 199,
+      "em5": 0.593,
+      "replay_exact": "199/199",
+      "intervention_opportunities": 0,
+      "intervention_opp_correct": 0
+    },
+    "armD_last_op": {
+      "arm": "D",
+      "correct": 136,
+      "n": 199,
+      "em5": 0.6834,
+      "replay_exact": "199/199",
+      "intervention_opportunities": 0,
+      "intervention_opp_correct": 0
+    },
+    "armE_paper3": {
+      "arm": "E",
+      "correct": 145,
+      "n": 199,
+      "em5": 0.7286,
+      "replay_exact": "199/199",
+      "intervention_opportunities": 0,
+      "intervention_opp_correct": 0
+    },
+    "armE_corrupt": {
+      "arm": "E_corrupt",
+      "correct": 103,
+      "n": 199,
+      "em5": 0.5176,
+      "replay_exact": "199/199",
+      "intervention_opportunities": 68,
+      "intervention_opp_correct": 5
+    }
+  },
+  "gaps_pp": {
+    "E_minus_A": 68.34,
+    "E_minus_B": 54.27,
+    "E_minus_bestC": 11.55,
+    "E_minus_D": 4.52,
+    "E_minus_Eminus_shared": 13.56,
+    "E_corrupt_opp_n": 68,
+    "E_corrupt_opp_clean_vs_corrupt": "47/68 vs 5/68",
+    "E_corrupt_opp_drop_pp": 61.76
+  },
+  "seed_logs": {
+    "C_ind": [
+      {
+        "seed": 17,
+        "best_dev_em5": 0.5829,
+        "best_epoch": 27,
+        "train_s": 43.84
+      },
+      {
+        "seed": 29,
+        "best_dev_em5": 0.598,
+        "best_epoch": 28,
+        "train_s": 42.28
+      },
+      {
+        "seed": 43,
+        "best_dev_em5": 0.5678,
+        "best_epoch": 9,
+        "train_s": 42.71
+      }
+    ],
+    "D": [
+      {
+        "seed": 17,
+        "best_dev_em5": 0.6834,
+        "best_epoch": 12,
+        "train_s": 44.56
+      },
+      {
+        "seed": 29,
+        "best_dev_em5": 0.6633,
+        "best_epoch": 8,
+        "train_s": 45.49
+      },
+      {
+        "seed": 43,
+        "best_dev_em5": 0.6533,
+        "best_epoch": 12,
+        "train_s": 44.66
+      }
+    ],
+    "E": [
+      {
+        "seed": 17,
+        "best_dev_em5": 0.7035,
+        "best_epoch": 6,
+        "train_s": 59.16
+      },
+      {
+        "seed": 29,
+        "best_dev_em5": 0.6985,
+        "best_epoch": 23,
+        "train_s": 58.65
+      },
+      {
+        "seed": 43,
+        "best_dev_em5": 0.7085,
+        "best_epoch": 12,
+        "train_s": 58.88
+      }
+    ]
+  },
+  "leakage_mutation_diffs": 0,
+  "dev_gate_check": {
+    "pass_E_ge_70": true,
+    "pass_gap_A_ge_8pp": true,
+    "pass_gap_B_ge_8pp": true,
+    "pass_gap_C_ge_8pp": true,
+    "pass_gap_D_ge_3pp": true,
+    "pass_leakage_zero": true
+  }
+}

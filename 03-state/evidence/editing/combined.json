@@ -1,0 +1,1224 @@
+{
+  "checkpoint": "94d91aa41c3a826568182c479413326f285dced4654f93273d43cc06fc590a5c",
+  "layer": "094d023c7b92afb02b5171e5d0c3f39e64d94e51",
+  "backbone": "8baab8ebbc6ac7da3280cc0d3a225479ea5b78de",
+  "buckets": 32,
+  "rows": [
+    {
+      "i": 0,
+      "a": "horse",
+      "b": "west",
+      "c": "outer",
+      "d": "glimpse",
+      "cos": 0.5624999403953552,
+      "bucket": 14,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.9771528925288292,
+        "max": 7.868471145629883,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.012309435384161488,
+        "max": 6.505380630493164,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.001278660277007071,
+        "update": 0.0016811763670226418
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 1,
+      "a": "mouse",
+      "b": "front",
+      "c": "first",
+      "d": "surrounding",
+      "cos": 0.4999999403953552,
+      "bucket": 4,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 1.4316229226566533,
+        "max": 8.601163864135742,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 2,
+        "kl": 0.02706412815225088,
+        "max": 4.949400901794434,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0010458728541073601,
+        "update": 0.0026926117654275036
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 2,
+      "a": "north",
+      "b": "right",
+      "c": "third",
+      "d": "valley",
+      "cos": 0.5624999403953552,
+      "bucket": 9,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.9553783048709898,
+        "max": 8.03044319152832,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.013337973477964787,
+        "max": 5.708746910095215,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.002453956248382405,
+        "update": 0.004366180342955089
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 3,
+      "a": "south",
+      "b": "upper",
+      "c": "clock",
+      "d": "blows",
+      "cos": 0.6249999403953552,
+      "bucket": 28,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.8547328724395397,
+        "max": 7.6742448806762695,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 4,
+        "kl": 0.015683645331711158,
+        "max": 4.2628493309021,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0021891003304592704,
+        "update": 0.003604304835233248
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": false,
+      "a512_ok": false,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 4,
+      "a": "east",
+      "b": "lower",
+      "c": "watch",
+      "d": "morbid",
+      "cos": 0.6249999403953552,
+      "bucket": 20,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 1,
+        "kl": 1.3157596233901168,
+        "max": 8.736345291137695,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.014303308636934886,
+        "max": 5.457586288452148,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.001494565527138573,
+        "update": 0.002867583552513581
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2
+    },
+    {
+      "i": 5,
+      "a": "west",
+      "b": "inner",
+      "c": "chain",
+      "d": "promo",
+      "cos": 0.6249999403953552,
+      "bucket": 5,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 1.1185518317537384,
+        "max": 10.222800254821777,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.021672445587733874,
+        "max": 4.834465980529785,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.002285893032760611,
+        "update": 0.0030069269756096938
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 6,
+      "a": "front",
+      "b": "outer",
+      "c": "wheel",
+      "d": "determin",
+      "cos": 0.6249999403953552,
+      "bucket": 7,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.7635567558895382,
+        "max": 7.665918350219727,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.01969178785134222,
+        "max": 5.151014804840088,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0013463195198923916,
+        "update": 0.0015218055761333045
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": false,
+      "a512_ok": false,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 7,
+      "a": "right",
+      "b": "first",
+      "c": "blade",
+      "d": "literacy",
+      "cos": 0.6874999403953552,
+      "bucket": 27,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.23299723593443378,
+        "max": 8.09328842163086,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 4,
+        "kl": 0.00895457610971629,
+        "max": 4.96622371673584,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0017254074994356161,
+        "update": 0.002730505000892015
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 8,
+      "a": "upper",
+      "b": "third",
+      "c": "arrow",
+      "d": "broadcaster",
+      "cos": 0.4374999701976776,
+      "bucket": 6,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.7372667363363435,
+        "max": 8.202534675598145,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.007420207822746083,
+        "max": 4.717832565307617,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0020382906451298366,
+        "update": 0.005460067205767485
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 9,
+      "a": "lower",
+      "b": "clock",
+      "c": "sword",
+      "d": "motto",
+      "cos": 0.4999999701976776,
+      "bucket": 12,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 1.1374812715445846,
+        "max": 9.218684196472168,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 3,
+        "kl": 0.013315138936936142,
+        "max": 5.215615272521973,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0017107041165914207,
+        "update": 0.00390840815326383
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 10,
+      "a": "inner",
+      "b": "watch",
+      "c": "staff",
+      "d": "vigilante",
+      "cos": 0.5624999403953552,
+      "bucket": 16,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.5807340399113537,
+        "max": 7.643497467041016,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.013586480595935186,
+        "max": 5.664643287658691,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0014457801248901386,
+        "update": 0.002544426239222056
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 11,
+      "a": "outer",
+      "b": "chain",
+      "c": "tower",
+      "d": "ancestor",
+      "cos": 0.5624999403953552,
+      "bucket": 27,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.6694464041217308,
+        "max": 8.507661819458008,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.02632133904884498,
+        "max": 5.552664756774902,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0014696907812298265,
+        "update": 0.001364605663357945
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 12,
+      "a": "first",
+      "b": "wheel",
+      "c": "forge",
+      "d": "smokes",
+      "cos": 0.5624999403953552,
+      "bucket": 26,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.6646273383976538,
+        "max": 8.627288818359375,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.005290941061003406,
+        "max": 3.3393259048461914,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.002291060155825142,
+        "update": 0.004128917335942188
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 13,
+      "a": "third",
+      "b": "blade",
+      "c": "ridge",
+      "d": "plunge",
+      "cos": 0.4999999403953552,
+      "bucket": 2,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.7394277421144668,
+        "max": 9.639062881469727,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.019176405841199694,
+        "max": 4.762633323669434,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0019171668224785238,
+        "update": 0.0037386643288528595
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 14,
+      "a": "clock",
+      "b": "arrow",
+      "c": "amber",
+      "d": "won",
+      "cos": 0.5624999403953552,
+      "bucket": 5,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 1.0830356215983215,
+        "max": 9.242815971374512,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.014639353359187772,
+        "max": 4.956084251403809,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.002378587468228166,
+        "update": 0.003358654755392704
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": true,
+      "a512_ok": true,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    },
+    {
+      "i": 15,
+      "a": "watch",
+      "b": "sword",
+      "c": "flame",
+      "d": "unp",
+      "cos": 0.6249999403953552,
+      "bucket": 14,
+      "events": [
+        [
+          7,
+          1
+        ],
+        [
+          222,
+          2
+        ]
+      ],
+      "depth": 0,
+      "state": true,
+      "raw": {
+        "n": 1,
+        "flips": 0,
+        "kl": 1.6302149466773697,
+        "max": 9.375986099243164,
+        "bits": false
+      },
+      "pending": {
+        "n": 1,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true
+      },
+      "gap0": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "pos_only": {
+        "n": 11,
+        "flips": 1,
+        "kl": 0.016308284725445443,
+        "max": 5.1431145668029785,
+        "bits": false,
+        "bank": false,
+        "pgrad": 0.0006621516280474082,
+        "update": 0.0014406367491268345
+      },
+      "edits_ops": [
+        [],
+        []
+      ],
+      "after512": {
+        "n": 11,
+        "flips": 0,
+        "kl": 0.0,
+        "max": 0.0,
+        "bits": true,
+        "bank": true,
+        "pgrad": 0.0,
+        "update": 0.0
+      },
+      "state512": true,
+      "immediate_ok": true,
+      "clean512_ok": false,
+      "a512_ok": false,
+      "b512_ok": true,
+      "clean_next": 2617,
+      "raw_next": 2617
+    }
+  ]
+}

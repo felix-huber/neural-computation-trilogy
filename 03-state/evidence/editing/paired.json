@@ -1,0 +1,548 @@
+{
+  "checkpoint": "94d91aa41c3a826568182c479413326f285dced4654f93273d43cc06fc590a5c",
+  "layer": "094d023",
+  "backbone": "3ae6c73",
+  "buckets": 32,
+  "rows": [
+    {
+      "i": 28,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 28,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 28,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 28,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 29,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 29,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 29,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "A",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "A",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "B",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "B",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "C",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "C",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 30,
+      "mode": "D",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": false,
+      "logits": false,
+      "update": false
+    },
+    {
+      "i": 30,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "E",
+      "scenario": "cycle",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 2,
+      "state": true,
+      "logits": true,
+      "update": true
+    },
+    {
+      "i": 30,
+      "mode": "E",
+      "scenario": "distinct",
+      "secret": 4,
+      "state": true,
+      "logits": true,
+      "update": true
+    }
+  ]
+}
